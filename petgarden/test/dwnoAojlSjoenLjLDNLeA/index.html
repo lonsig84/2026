@@ -2100,7 +2100,9 @@
         'azure-dragon/1', 'azure-dragon/2', 'azure-dragon/3', 'azure-dragon/4',
         'azure-dragon/5', 'azure-dragon/6', 'azure-dragon/7', 'azure-dragon/8',
         'unicorn/1', 'unicorn/2', 'unicorn/3', 'unicorn/4',
-        'unicorn/5', 'unicorn/6', 'unicorn/7', 'unicorn/8'
+        'unicorn/5', 'unicorn/6', 'unicorn/7', 'unicorn/8',
+        'gecko/1', 'gecko/2', 'gecko/3', 'gecko/4',
+        'gecko/5', 'gecko/6', 'gecko/7', 'gecko/8'
       ]);
       const isMotionEquipped = Boolean(equippedItems.motion);
       const hasAnimatedAsset = Boolean(student.petId && ANIMATED_AVATAR_SET.has(`${student.petId}/${currentLevel}`));
@@ -2109,7 +2111,7 @@
         ? `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}/avatar/${student.petId}/${currentLevel}.webp`
         : `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}/avatar/egg.webp`;
       const petImageUrl = isAnimatedPetActive
-        ? `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@e103d38/avatar-animated/${student.petId}/${currentLevel}.webp`
+        ? `https://cdn.jsdelivr.net/gh/${GITHUB_USER}/${GITHUB_REPO}@fd68f8a/avatar-animated/${student.petId}/${currentLevel}.webp`
         : staticPetImageUrl;
       const handlePetImageError = (e) => {
         const img = e.currentTarget;
