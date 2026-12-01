@@ -382,37 +382,14 @@
       <div class="book-list" id="bookList"></div>
       <div class="hint-box" id="hintBox" style="display:none">
         <strong>💡 Cara guna:</strong><br>
-        1. Tekan <strong>▶ Mula Membaca (3:00)</strong> untuk memulakan pemasa.<br>
-        2. Selepas 3 minit tamat, <strong>Rumusan &amp; Pengajaran</strong> akan dibuka.<br>
-        3. Klik dan <strong>seret / drag</strong> atau tekan <strong>📋 Salin</strong> ke laman web AINS.
+        1. Klik dan <strong>seret / drag</strong> atau tekan <strong>📋 Salin</strong> maklumat ke laman web AINS.<br>
+        2. Tekan <strong>▶ Mula Membaca (3:00)</strong> pada pemasa di bawah Pengajaran untuk mengira masa membaca anda.
       </div>
     </div>
   </div>
 
   <!-- RIGHT -->
   <div class="right-col">
-    <div class="timer-card" id="timerCard" style="display:none">
-      <div class="timer-hd">
-        <span>⏱️ Pemasa Bacaan (3 Minit)</span>
-        <span id="timerBadge">🔒 Terkunci</span>
-      </div>
-      <div class="timer-body">
-        <div class="timer-left">
-          <div class="timer-clock" id="timerClock">03:00</div>
-          <div>
-            <div class="timer-msg" id="timerMsg">Tekan "Mula Membaca" untuk memulakan kiraan detik 3 minit.</div>
-            <div class="timer-sub" id="timerSub">Rumusan &amp; Pengajaran akan dibuka secara automatik apabila masa tamat.</div>
-          </div>
-        </div>
-        <div class="timer-btns">
-          <button class="tbtn tbtn-start" id="btnStart" onclick="startTimer()">▶ Mula Membaca</button>
-          <button class="tbtn tbtn-pause" id="btnPause" onclick="pauseTimer()" style="display:none">⏸ Jeda</button>
-          <button class="tbtn tbtn-reset" id="btnReset" onclick="resetTimer()">🔄 Set Semula</button>
-        </div>
-        <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
-      </div>
-    </div>
-
     <div class="info-panel" id="infoPanel">
       <div class="info-hd">
         <span>📦 Maklumat Buku</span>
@@ -424,6 +401,28 @@
           <p>Pilih nama dan buku dahulu</p>
           <small>Maklumat akan muncul di sini untuk diseret</small>
         </div>
+      </div>
+    </div>
+
+    <div class="timer-card" id="timerCard" style="display:none">
+      <div class="timer-hd">
+        <span>⏱️ Pemasa Bacaan (3 Minit)</span>
+        <span id="timerBadge">⏱️ Sedia</span>
+      </div>
+      <div class="timer-body">
+        <div class="timer-left">
+          <div class="timer-clock" id="timerClock">03:00</div>
+          <div>
+            <div class="timer-msg" id="timerMsg">Tekan "Mula Membaca" untuk memulakan kiraan detik 3 minit.</div>
+            <div class="timer-sub" id="timerSub">Peringatan akan dipaparkan dan bunyi penggera akan berbunyi apabila masa tamat.</div>
+          </div>
+        </div>
+        <div class="timer-btns">
+          <button class="tbtn tbtn-start" id="btnStart" onclick="startTimer()">▶ Mula Membaca</button>
+          <button class="tbtn tbtn-pause" id="btnPause" onclick="pauseTimer()" style="display:none">⏸ Jeda</button>
+          <button class="tbtn tbtn-reset" id="btnReset" onclick="resetTimer()">🔄 Set Semula</button>
+        </div>
+        <div class="prog-wrap"><div class="prog-bar" id="progBar"></div></div>
       </div>
     </div>
   </div>
@@ -507,22 +506,22 @@ function updateTimerUI() {
   if (unlocked) {
     card.classList.add('done');
     clock.textContent = '00:00';
-    badge.textContent = '🔓 Dibuka';
+    badge.textContent = '✅ Tamat';
     msg.textContent = '🎉 Masa membaca 3 minit telah tamat!';
-    sub.textContent = 'Rumusan & Pengajaran kini dibuka. Sila seret atau salin ke AINS.';
+    sub.textContent = 'Syabas! Anda telah melengkapkan masa bacaan 3 minit untuk buku ini.';
     btnStart.style.display = 'none';
     btnPause.style.display = 'none';
     prog.style.width = '100%';
   } else {
     card.classList.remove('done');
     clock.textContent = formatMMSS(remainingSec);
-    badge.textContent = isRunning ? '⏳ Sedang Membaca...' : '🔒 Terkunci';
+    badge.textContent = isRunning ? '⏳ Sedang Membaca...' : '⏱️ Sedia';
     const pct = Math.min(100, Math.round(((READ_SECONDS - remainingSec) / READ_SECONDS) * 100));
     prog.style.width = pct + '%';
 
     if (isRunning) {
-      msg.textContent = '📖 Sedang membaca... Sila habiskan masa 3 minit.';
-      sub.textContent = 'Baki masa: ' + formatMMSS(remainingSec) + ' sebelum Rumusan & Pengajaran dibuka.';
+      msg.textContent = '📖 Sedang membaca... Baki masa: ' + formatMMSS(remainingSec);
+      sub.textContent = 'Teruskan membaca sehingga kiraan detik 3 minit tamat.';
       btnStart.style.display = 'none';
       btnPause.style.display = 'inline-flex';
     } else if (remainingSec < READ_SECONDS) {
@@ -533,18 +532,12 @@ function updateTimerUI() {
       btnPause.style.display = 'none';
     } else {
       msg.textContent = 'Tekan "Mula Membaca" untuk memulakan kiraan detik 3 minit.';
-      sub.textContent = 'Rumusan & Pengajaran akan dibuka secara automatik apabila masa tamat.';
+      sub.textContent = 'Peringatan akan dipaparkan dan bunyi penggera akan berbunyi apabila masa tamat.';
       btnStart.style.display = 'inline-flex';
       btnStart.textContent = '▶ Mula Membaca';
       btnPause.style.display = 'none';
     }
   }
-
-  // Update locked countdown text inside infoBody if present
-  const lockTimerText = document.getElementById('lockTimerText1');
-  const lockTimerText2 = document.getElementById('lockTimerText2');
-  if (lockTimerText) lockTimerText.textContent = formatMMSS(remainingSec);
-  if (lockTimerText2) lockTimerText2.textContent = formatMMSS(remainingSec);
 }
 
 function startTimer() {
@@ -560,9 +553,8 @@ function startTimer() {
       stopTimerInterval();
       markBookUnlocked(currentStu, currentBook.Tajuk);
       playFinishChime();
-      showToast('🎉 Masa 3 minit tamat! Rumusan & Pengajaran telah dibuka.');
+      showToast('🎉 Masa membaca 3 minit telah tamat!');
       refreshBookButtons();
-      renderInfo(currentBook);
       updateTimerUI();
     }
   }, 1000);
@@ -697,9 +689,9 @@ function renderInfo(bk) {
     { n:10, lbl:'Bahasa',             cls:'',      tall:false,
       val: `<div class="bhs-grp">${bhsBtns}</div>` },
     { n:11, lbl:'Rumusan',            cls:'',      tall:true,
-      val: unlocked ? dragRow(bk.Sinopsis) : lockedRow('lockTimerText1') },
+      val: dragRow(bk.Sinopsis) },
     { n:12, lbl:'Pengajaran',         cls:'',      tall:true,
-      val: unlocked ? dragRow(bk.Pengajaran) : lockedRow('lockTimerText2') },
+      val: dragRow(bk.Pengajaran) },
   ];
 
   let html = '<div class="row-list">';
