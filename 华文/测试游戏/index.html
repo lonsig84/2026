@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五年级华文：词语与句式大挑战（测试版）</title>
+<style>
+  :root {
+    --primary: #FF595E;
+    --secondary: #FFCA3A;
+    --accent: #8AC926;
+    --blue: #1982C4;
+    --purple: #6A4C93;
+    --dark: #1E1E24;
+    --card: #FFFFFF;
+  }
+  * { box-sizing: border-box; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+  body {
+    margin: 0;
+    padding: 20px;
+    background: radial-gradient(circle at top left, #FFE5EC, #FFF8E7 50%, #E0F7FA);
+    color: var(--dark);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .container {
+    width: 100%;
+    max-width: 720px;
+    background: var(--card);
+    border: 4px solid var(--dark);
+    border-radius: 24px;
+    box-shadow: 8px 8px 0 var(--dark);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--secondary);
+    border: 3px solid var(--dark);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-weight: 900;
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  h1 {
+    margin: 4px 0 12px;
+    font-size: 26px;
+    color: var(--primary);
+  }
+  .subtitle {
+    color: #555;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  .form-group { margin-bottom: 16px; }
+  label {
+    display: block;
+    font-weight: 800;
+    margin-bottom: 6px;
+    font-size: 15px;
+  }
+  select, input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 16px;
+    border: 3px solid var(--dark);
+    border-radius: 14px;
+    background: #FAFAFA;
+    outline: none;
+  }
+  select:focus, input[type="text"]:focus {
+    background: #FFFDF5;
+    border-color: var(--blue);
+  }
+  .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 18px;
+    font-weight: 900;
+    color: #FFF;
+    background: var(--blue);
+    border: 3px solid var(--dark);
+    border-radius: 16px;
+    box-shadow: 4px 4px 0 var(--dark);
+    cursor: pointer;
+    transition: transform 0.1s;
+    text-align: center;
+  }
+  .btn:hover { transform: translate(-1px, -1px); }
+  .btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--dark); }
+  .btn-green { background: var(--accent); color: var(--dark); }
+  .btn-orange { background: var(--primary); }
+  .hidden { display: none !important; }
+  .progress-bar {
+    height: 14px;
+    background: #EEE;
+    border: 3px solid var(--dark);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--secondary), var(--accent));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    font-weight: 800;
+  }
+  .q-box {
+    background: #F4F9FF;
+    border: 3px solid var(--dark);
+    border-radius: 18px;
+    padding: 18px;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 17px;
+    font-weight: 700;
+    background: #FFF;
+    border: 3px solid var(--dark);
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 var(--dark);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #FFF9DB;
+    transform: translateX(4px);
+  }
+  .opt-btn.correct {
+    background: #D8F3DC;
+    border-color: #2D6A4F;
+    color: #1B4332;
+  }
+  .opt-btn.wrong {
+    background: #FFE5EC;
+    border-color: #C9184A;
+    color: #800F2F;
+  }
+  .feedback {
+    margin-top: 16px;
+    padding: 14px;
+    border-radius: 14px;
+    border: 3px solid var(--dark);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .feedback.ok { background: #E9F5DB; }
+  .feedback.err { background: #FFF0F3; }
+  .score-circle {
+    width: 130px;
+    height: 130px;
+    margin: 10px auto 16px;
+    border-radius: 50%;
+    background: var(--secondary);
+    border: 4px solid var(--dark);
+    box-shadow: 5px 5px 0 var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: 900;
+  }
+  .score-num { font-size: 38px; color: var(--primary); line-height: 1; }
+  .status-box {
+    margin: 16px 0;
+    padding: 14px;
+    border-radius: 14px;
+    border: 3px dashed var(--blue);
+    background: #F0F8FF;
+    font-weight: 700;
+    text-align: center;
+  }
+  #confetti {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="container">
+  <div id="startScreen">
+    <div class="badge">🎮 五年级华文 · 互动测试关卡</div>
+    <h1>词语与句式大挑战</h1>
+    <p class="subtitle">共 5 道精选关卡题（满分 5 分）。完成后系统会自动将你的姓名与分数同步给黄老师！</p>
+
+    <div class="form-group">
+      <label for="studentSelect">👤 第一步：请选择你的姓名</label>
+      <select id="studentSelect" onchange="toggleCustomName()">
+        <option value="">-- 请点击选择你的名字 --</option>
+        <option value="CHAN SIN QI (陈欣琪)">CHAN SIN QI (陈欣琪)</option>
+        <option value="CHONG ZHI XUAN (张芷萱)">CHONG ZHI XUAN (张芷萱)</option>
+        <option value="GAN WEI CHEN (颜维辰)">GAN WEI CHEN (颜维辰)</option>
+        <option value="HYUNA ONG YU TONG (王语彤)">HYUNA ONG YU TONG (王语彤)</option>
+        <option value="JAYDEN LIM YONG SHEN (林詠森)">JAYDEN LIM YONG SHEN (林詠森)</option>
+        <option value="KIOW WEI XIAN (丘炜贤)">KIOW WEI XIAN (丘炜贤)</option>
+        <option value="LIM MIN DE (林明德)">LIM MIN DE (林明德)</option>
+        <option value="LIOW MIN HUI (廖敏慧)">LIOW MIN HUI (廖敏慧)</option>
+        <option value="LIOW MIN XUAN (廖敏萱)">LIOW MIN XUAN (廖敏萱)</option>
+        <option value="NUR QASEH (贾瑟)">NUR QASEH (贾瑟)</option>
+        <option value="ONG KHIM RU BERNICE (王锦茹)">ONG KHIM RU BERNICE (王锦茹)</option>
+        <option value="PUTERI DAFINA (妲菲娜)">PUTERI DAFINA (妲菲娜)</option>
+        <option value="TAN YUAN BIN (陈源彬)">TAN YUAN BIN (陈源彬)</option>
+        <option value="TRISTAN CHONG (张宸銁)">TRISTAN CHONG (张宸銁)</option>
+        <option value="WINSON TAN (陈伟胜)">WINSON TAN (陈伟胜)</option>
+        <option value="YONG ZHE YU (杨喆宇)">YONG ZHE YU (杨喆宇)</option>
+        <option value="__CUSTOM__">✏️ 其他（手动输入全名）</option>
+      </select>
+    </div>
+
+    <div class="form-group hidden" id="customNameGroup">
+      <label for="customNameInput">请输入你的全名：</label>
+      <input type="text" id="customNameInput" placeholder="例如：黄小明">
+    </div>
+
+    <div class="form-group">
+      <label for="classInput">🏫 班级</label>
+      <input type="text" id="classInput" value="五年级" readonly>
+    </div>
+
+    <button class="btn btn-green" onclick="startGame()">🚀 开始闯关！</button>
+  </div>
+
+  <div id="quizScreen" class="hidden">
+    <div class="q-header">
+      <span id="playerLabel">👤 玩家：-</span>
+      <span id="qCounter">第 1 / 5 题</span>
+      <span id="scoreBadge">⭐ 得分：0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="q-box" id="questionText">题目加载中...</div>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback hidden" id="feedbackBox"></div>
+    <button class="btn hidden" id="nextBtn" style="margin-top:16px;" onclick="nextQuestion()">下一题 ➡️</button>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <div class="badge">🏆 闯关完成</div>
+    <h1 id="resultTitle">太棒了！</h1>
+    <div class="score-circle">
+      <div class="score-num" id="finalScore">0</div>
+      <div style="font-size:13px;margin-top:4px;">满分 5 分</div>
+    </div>
+    <p id="resultSummary" style="text-align:center;font-weight:700;font-size:16px;"></p>
+    <div class="status-box" id="saveStatus">⏳ 正在自动保存成绩到黄老师的成绩表，请稍候...</div>
+    <button class="btn btn-orange" onclick="location.reload()">🔄 再挑战一次</button>
+  </div>
+</div>
+
+<script>
+  const EXEC_ID = "AKfycbwKbVER4EJ2LzDxKeaSeIeSL-3mJSSXIkcxKapAk22aQBNLM4w69b4g_oDQIkTf83S4RQ";
+  const GAS_URL = ["https://script.google.com", "macros", "s", EXEC_ID, "exec"].join("/");
+  const SHEET_ID = "1N-pNvjssDjkNCbGdB82B9Oa4LkfFAyuHgVxOufUm2E0";
+
+  const QUESTIONS = [
+    {
+      q: "【形近字辨析】伍连德医生在东北抗击鼠疫时，面对艰苦的环境依然坚持不懈，从不轻言放弃。下列哪一个词语的字形完全正确？",
+      options: ["A. 坚毅不拔", "B. 坚意不拔", "C. 艰毅不拔", "D. 坚义不拔"],
+      ans: 0,
+      exp: "正确字形为“坚毅不拔”（形容意志坚定、不可动摇）。"
+    },
+    {
+      q: "【成语运用】疫情突然暴发，当地居民都感到（　　），一时间街上人心惶惶。",
+      options: ["A. 司空见惯", "B. 猝不及防", "C. 风尘仆仆", "D. 义无反顾"],
+      ans: 1,
+      exp: "“猝不及防”形容事情来得突然，来不及防备，最符合疫情突然暴发的语境。"
+    },
+    {
+      q: "【关联词填空】（　　）前方危险重重，抗疫斗士们（　　）毫不退缩，坚守在最前线。",
+      options: ["A. 只要……就……", "B. 因为……所以……", "C. 即使……也……", "D. 不仅……而且……"],
+      ans: 2,
+      exp: "前后分句为假设让步关系，用“即使……也……”最恰当。"
+    },
+    {
+      q: "【修辞手法】“春风像母亲温暖的手，轻轻抚摸着大地。”这句话运用了什么修辞手法？",
+      options: ["A. 夸张", "B. 反问", "C. 比喻", "D. 排比"],
+      ans: 2,
+      exp: "把“春风”比作“母亲温暖的手”，运用了比喻修辞。"
+    },
+    {
+      q: "【古诗理解】王翰《凉州词》中“醉卧沙场君莫笑，古来征战几人回？”的“沙场”指的是什么？",
+      options: ["A. 海边的沙滩", "B. 战火纷飞的战场", "C. 卖葡萄的集市", "D. 学校的操场"],
+      ans: 1,
+      exp: "在古代边塞诗中，“沙场”专指战场。"
+    }
+  ];
+
+  let studentName = "";
+  let currentIdx = 0;
+  let score = 0;
+  let startTime = 0;
+  let wrongLogs = [];
+
+  function playTone(freq, type, duration) {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function playWinSound() {
+    [523.25, 659.25, 783.99, 1046.50].forEach((f, i) => {
+      setTimeout(() => playTone(f, 'triangle', 0.25), i * 110);
+    });
+  }
+
+  function toggleCustomName() {
+    const sel = document.getElementById('studentSelect').value;
+    const grp = document.getElementById('customNameGroup');
+    if (sel === '__CUSTOM__') grp.classList.remove('hidden');
+    else grp.classList.add('hidden');
+  }
+
+  function startGame() {
+    const sel = document.getElementById('studentSelect').value;
+    if (!sel) {
+      alert("请先选择你的姓名！");
+      return;
+    }
+    if (sel === '__CUSTOM__') {
+      const custom = document.getElementById('customNameInput').value.trim();
+      if (!custom) {
+        alert("请输入你的全名！");
+        return;
+      }
+      studentName = custom;
+    } else {
+      studentName = sel;
+    }
+
+    startTime = Date.now();
+    document.getElementById('startScreen').classList.add('hidden');
+    document.getElementById('quizScreen').classList.remove('hidden');
+    document.getElementById('playerLabel').textContent = "👤 " + studentName.split(' (')[0];
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const qObj = QUESTIONS[currentIdx];
+    document.getElementById('qCounter').textContent = "第 " + (currentIdx + 1) + " / " + QUESTIONS.length + " 题";
+    document.getElementById('scoreBadge').textContent = "⭐ 得分：" + score;
+    document.getElementById('progressFill').style.width = ((currentIdx / QUESTIONS.length) * 100) + "%";
+    document.getElementById('questionText').textContent = qObj.q;
+
+    const box = document.getElementById('optionsBox');
+    box.innerHTML = "";
+    document.getElementById('feedbackBox').classList.add('hidden');
+    document.getElementById('nextBtn').classList.add('hidden');
+
+    qObj.options.forEach((opt, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => selectAnswer(idx, btn);
+      box.appendChild(btn);
+    });
+  }
+
+  function selectAnswer(idx, clickedBtn) {
+    const qObj = QUESTIONS[currentIdx];
+    const buttons = document.querySelectorAll('.opt-btn');
+    buttons.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById('feedbackBox');
+    fb.classList.remove('hidden', 'ok', 'err');
+
+    if (idx === qObj.ans) {
+      score++;
+      clickedBtn.classList.add('correct');
+      fb.classList.add('ok');
+      fb.innerHTML = "✅ <b>回答正确！</b> " + qObj.exp;
+      playTone(880, 'sine', 0.2);
+    } else {
+      clickedBtn.classList.add('wrong');
+      buttons[qObj.ans].classList.add('correct');
+      fb.classList.add('err');
+      fb.innerHTML = "❌ <b>再想想哦！</b> " + qObj.exp;
+      wrongLogs.push("第" + (currentIdx + 1) + "题(选:" + qObj.options[idx] + ")");
+      playTone(220, 'sawtooth', 0.25);
+    }
+
+    document.getElementById('scoreBadge').textContent = "⭐ 得分：" + score;
+    const nextBtn = document.getElementById('nextBtn');
+    nextBtn.textContent = (currentIdx === QUESTIONS.length - 1) ? "🎉 完成并提交成绩" : "下一题 ➡️";
+    nextBtn.classList.remove('hidden');
+  }
+
+  function nextQuestion() {
+    currentIdx++;
+    if (currentIdx < QUESTIONS.length) {
+      renderQuestion();
+    } else {
+      finishGame();
+    }
+  }
+
+  function finishGame() {
+    document.getElementById('quizScreen').classList.add('hidden');
+    document.getElementById('resultScreen').classList.remove('hidden');
+    document.getElementById('finalScore').textContent = score;
+    document.getElementById('resultTitle').textContent = studentName + "，闯关成功！";
+
+    const elapsedSec = Math.max(1, Math.round((Date.now() - startTime) / 1000));
+    const mins = Math.floor(elapsedSec / 60);
+    const secs = elapsedSec % 60;
+    const timeStr = (mins > 0 ? mins + "分" : "") + secs + "秒";
+    const rate = Math.round((score / QUESTIONS.length) * 100) + "%";
+
+    document.getElementById('resultSummary').textContent = "正确率：" + rate + " ｜ 用时：" + timeStr;
+    playWinSound();
+    launchConfetti();
+
+    const payload = {
+      sheetId: SHEET_ID,
+      name: studentName,
+      className: "五年级",
+      score: score,
+      total: QUESTIONS.length,
+      rate: rate,
+      duration: timeStr,
+      wrong: wrongLogs.length > 0 ? wrongLogs.join("; ") : "全对！"
+    };
+
+    const statusBox = document.getElementById('saveStatus');
+    fetch(GAS_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      statusBox.style.borderColor = "#2D6A4F";
+      statusBox.style.background = "#D8F3DC";
+      statusBox.style.color = "#1B4332";
+      statusBox.textContent = "✅ 成绩已成功同步到黄老师的 Google Sheet 成绩表！";
+    })
+    .catch((err) => {
+      statusBox.style.borderColor = "#C9184A";
+      statusBox.style.background = "#FFE5EC";
+      statusBox.style.color = "#800F2F";
+      statusBox.textContent = "⚠️ 成绩发送异常，请截图发给老师：" + err.message;
+    });
+  }
+
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const pieces = Array.from({length: 80}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      c: ['#FF595E','#FFCA3A','#8AC926','#1982C4','#6A4C93'][Math.floor(Math.random()*5)],
+      v: Math.random() * 3 + 2
+    }));
+    let frames = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        ctx.fillStyle = p.c;
+        ctx.fillRect(p.x, p.y, p.r, p.r * 1.5);
+        p.y += p.v;
+      });
+      if (++frames < 150) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
+  }
+</script>
+</body>
+</html>
