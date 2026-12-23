@@ -4267,28 +4267,20 @@
 
         : staticPetImageUrl;
 
+      const petImageRawFallbackUrl = isAnimatedPetActive
+        ? `https://raw.githubusercontent.com/${GITHUB_USER}/${GITHUB_REPO}/main/avatar-animated/${student.petId}/${currentLevel}.webp`
+        : staticPetImageUrl;
       const handlePetImageError = (e) => {
-
         const img = e.currentTarget;
-
         if (isAnimatedPetActive && img.dataset.fallbackDone !== '1') {
-
-          if (img.dataset.retried !== '1') {
-
-            img.dataset.retried = '1';
-
-            setTimeout(() => { img.src = `${petImageUrl}?retry=1`; }, 1200);
-
+          if (img.dataset.rawTried !== '1') {
+            img.dataset.rawTried = '1';
+            img.src = petImageRawFallbackUrl;
             return;
-
           }
-
           img.dataset.fallbackDone = '1';
-
           img.src = staticPetImageUrl;
-
         }
-
       };
 
       const canFeed = student.unfedFood > 0 && !isGraduated && student.petId;
