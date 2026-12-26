@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>不要强行叫醒执迷的人 · 翡翠孔雀互动笔记</title>
+<style>
+  :root {
+    --bg: #051c20;
+    --card: #0a2d33;
+    --card-2: #0f3d44;
+    --emerald: #00e5a0;
+    --amber: #ffb830;
+    --coral: #ff6b52;
+    --cyan: #38e8ff;
+    --text: #eefcf9;
+    --muted: #a2c7c4;
+    --border: rgba(255, 255, 255, 0.14);
+    --font-scale: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(0, 229, 160, 0.22), transparent 36%),
+      radial-gradient(circle at 88% 14%, rgba(255, 184, 48, 0.20), transparent 36%),
+      radial-gradient(circle at 50% 90%, rgba(255, 107, 82, 0.14), transparent 40%),
+      var(--bg);
+    color: var(--text); line-height: 1.78;
+    font-size: calc(16px * var(--font-scale));
+    min-height: 100vh; padding-bottom: 64px;
+  }
+  .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.08); z-index: 1000; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--amber), var(--coral)); }
+  .topbar {
+    position: sticky; top: 4px; z-index: 900; backdrop-filter: blur(14px);
+    background: rgba(5, 28, 32, 0.85); border-bottom: 1px solid var(--border); padding: 10px 16px;
+  }
+  .topbar-inner { max-width: 920px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand {
+    font-weight: 900; font-size: 0.96rem;
+    background: linear-gradient(90deg, var(--emerald), var(--amber), var(--coral));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: 0.2s ease;
+  }
+  .pill-btn:hover { transform: translateY(-1px); border-color: var(--amber); color: var(--amber); }
+  .pill-btn.primary { background: linear-gradient(135deg, var(--emerald), #00b884); border-color: transparent; color: #04211b; font-weight: 800; }
+  .font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .font-group button { background: var(--card-2); color: var(--text); border: none; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 700; }
+  .font-group button.active { background: var(--amber); color: #241600; }
+
+  .container { max-width: 920px; margin: 0 auto; padding: 20px 16px 0; }
+  .hero {
+    border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 184, 48, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48); margin-bottom: 24px; background: var(--card);
+  }
+  .hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .hero-body { padding: 24px 24px 26px; background: linear-gradient(180deg, rgba(10,45,51,0.96), rgba(5,28,32,0.99)); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge.em { background: rgba(0,229,160,0.18); color: #8affdc; border: 1px solid rgba(0,229,160,0.45); }
+  .badge.am { background: rgba(255,184,48,0.2); color: #ffe09a; border: 1px solid rgba(255,184,48,0.5); }
+  .badge.co { background: rgba(255,107,82,0.2); color: #ffb5a8; border: 1px solid rgba(255,107,82,0.5); }
+  h1 {
+    font-size: clamp(1.7rem, 4vw, 2.45rem); line-height: 1.24; font-weight: 900; margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff, var(--amber), var(--emerald));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--cyan); }
+  .meta-line a { color: var(--amber); }
+
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 1.32rem; font-weight: 900; margin: 32px 0 14px; }
+  .sec-title .dot { width: 12px; height: 28px; border-radius: 6px; background: linear-gradient(180deg, var(--emerald), var(--amber), var(--coral)); }
+
+  .quote-card {
+    background: linear-gradient(135deg, #0d3a42, #07262b);
+    border: 1px solid rgba(255, 184, 48, 0.45);
+    border-radius: 20px; padding: 24px 22px; text-align: center;
+  }
+  .quote-text { font-size: clamp(1.1rem, 2.2vw, 1.34rem); font-weight: 800; color: var(--amber); min-height: 3.1em; display: flex; align-items: center; justify-content: center; }
+  .quote-src { color: var(--emerald); font-size: 0.86rem; margin-top: 8px; font-weight: 700; }
+  .quote-controls { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  .point-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden; margin-bottom: 18px;
+  }
+  .point-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .point-body { padding: 20px 22px; }
+  .point-body h3 { font-size: 1.25rem; font-weight: 900; color: var(--emerald); margin-bottom: 8px; }
+  .motto {
+    margin-top: 12px; padding: 12px 16px; border-radius: 12px;
+    background: rgba(255, 184, 48, 0.14); border-left: 4px solid var(--amber);
+    color: #ffe8b3; font-weight: 700;
+  }
+
+  .checklist { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 6px; border-bottom: 1px dashed rgba(255,255,255,0.12); cursor: pointer; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { width: 19px; height: 19px; margin-top: 4px; accent-color: var(--emerald); cursor: pointer; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  .check-stat { font-size: 0.88rem; color: var(--amber); font-weight: 700; margin-top: 8px; }
+
+  .quiz-box { background: var(--card); border: 1px solid rgba(0, 229, 160, 0.35); border-radius: 22px; padding: 20px 22px; }
+  .q-item { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .q-item:last-of-type { border-bottom: none; }
+  .q-title { font-weight: 800; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    text-align: left; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 0.92rem;
+  }
+  .q-opt:hover { border-color: var(--amber); }
+  .q-opt.selected { background: rgba(0, 229, 160, 0.18); border-color: var(--emerald); color: #9effe0; font-weight: 700; }
+  .quiz-result { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(255,184,48,0.16); border: 1px solid var(--amber); display: none; }
+
+  .transcript-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; }
+  .tr-line { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 8px 4px; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 0.94rem; }
+  .tr-line:last-child { border-bottom: none; }
+  .tr-ts { color: var(--amber); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tag { font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--cyan); border: 1px solid var(--border); }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--amber); color: #241600; font-weight: 800;
+    padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">✦ 不强行叫醒 · 助人边界</div>
+    <div class="top-actions">
+      <a class="pill-btn primary" href="https://www.facebook.com/share/r/1ATH42j2rH/" target="_blank" rel="noopener">↗ Facebook 原视频</a>
+      <a class="pill-btn" href="#points">核心拆解</a>
+      <a class="pill-btn" href="#quiz">自测</a>
+      <a class="pill-btn" href="#transcript">逐字原稿</a>
+      <div class="font-group">
+        <button onclick="setFont(0.92, this)">A-</button>
+        <button onclick="setFont(1, this)" class="active">A</button>
+        <button onclick="setFont(1.12, this)">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <img src="./images/01_cover.jpg" alt="医生从不主动敲门治病" />
+    <div class="hero-body">
+      <div class="badges">
+        <span class="badge em">人性洞察 · 边界感</span>
+        <span class="badge am">翡翠孔雀琥珀风</span>
+        <span class="badge co">00:41 · 完整校对稿</span>
+      </div>
+      <h1>《不要强行叫醒执迷的人》</h1>
+      <p class="hero-sub">他没准备好，你的好心就是冒犯 —— 医生从不主动敲门治病，天雨虽宽，不润无根之草。</p>
+      <div class="meta-line">
+        <span>🎬 UP主：Joey Tong</span>
+        <span>📅 归档日期：2026-12-26</span>
+        <span>🔗 <a href="https://www.facebook.com/share/r/1ATH42j2rH/" target="_blank" rel="noopener">点击直达原视频</a></span>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec-title"><span class="dot"></span>清醒金句轮播</h2>
+  <section class="quote-card">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-src" id="quoteSrc"></div>
+    <div class="quote-controls">
+      <button class="pill-btn" onclick="prevQuote()">← 上一句</button>
+      <button class="pill-btn primary" onclick="copyQuote()">复制金句</button>
+      <button class="pill-btn" onclick="nextQuote()">下一句 →</button>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="points"><span class="dot"></span>三大清醒洞察</h2>
+
+  <article class="point-card">
+    <div class="point-body">
+      <h3>一、主动教人，就是结仇的开始（00:00 – 00:17）</h3>
+      <p>你鼓励执迷的人继续执迷，他会感激你；但如果你试图帮他走出执迷，对他来说却是<strong>赤裸裸的侵犯</strong>。</p>
+      <div class="motto">你以为你在帮他，他觉得你在俯视他。</div>
+    </div>
+  </article>
+
+  <article class="point-card">
+    <img src="./images/02_rain.jpg" alt="天雨虽宽不润无根之草" />
+    <div class="point-body">
+      <h3>二、医生从不主动敲门治病：不痛不改（00:17 – 00:30）</h3>
+      <p>人性最大的弱点叫作<strong>「不痛不改」</strong>。<strong>天雨虽宽，不润无根之草</strong>——只有自己扎下根、痛到主动求救，外界的帮助才真正起作用。</p>
+      <div class="motto">一个人如果没有痛到自己跪下来求救，你的出现就不叫拯救，而是冒犯。</div>
+    </div>
+  </article>
+
+  <article class="point-card">
+    <div class="point-body">
+      <h3>三、强行拉一把，恩情容易变仇怨（00:30 – 00:41）</h3>
+      <p>打断他本该承受的人生历练，强行替他扛下结果；一旦跌倒，他往往会把失败的怨气全撒在你身上。</p>
+      <div class="motto">尊重他人的功课与历练，别让原本的一片恩情，最后变成了仇怨。</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title"><span class="dot"></span>每日「克制说教」自检打卡</h2>
+  <section class="checklist" id="checklist">
+    <label class="check-item"><input type="checkbox" data-key="w1" /><span>对方没主动开口求教前，先管住嘴不乱给建议。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="w2" /><span>别人发牢骚时只做倾听者，不当「人生导师」。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="w3" /><span>尊重每个人都有自己要痛过、悟过的历练。</span></label>
+    <div class="check-stat" id="checkStat">今日进度：0 / 3</div>
+  </section>
+
+  <h2 class="sec-title" id="quiz"><span class="dot"></span>3 题小测：你会不会「好心办坏事」？</h2>
+  <section class="quiz-box">
+    <div class="q-item" data-q="0">
+      <div class="q-title">1. 朋友没问你意见，却在明显走弯路，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">立刻长篇分析他的错误，劝他回头</button>
+        <button class="q-opt" data-score="1">委婉提醒一句，不再纠缠</button>
+        <button class="q-opt" data-score="2">保持尊重，等他主动问起再真诚分享</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="1">
+      <div class="q-title">2. 当别人只是想抱怨发泄情绪时，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">马上开导并列出 1-2-3 解决方案</button>
+        <button class="q-opt" data-score="1">先听一半再忍不住支招</button>
+        <button class="q-opt" data-score="2">安静倾听、给足空间，不主动当老师</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="2">
+      <div class="q-title">3. 你认为什么时候出手帮人最有效？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">我一眼看出他快犯错的那一刻</button>
+        <button class="q-opt" data-score="1">旁边亲友都催我去劝他的时候</button>
+        <button class="q-opt" data-score="2">他自己真正意识到问题并开口求救的时候</button>
+      </div>
+    </div>
+    <button class="pill-btn primary" onclick="calcQuiz()">查看测评结果</button>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+
+  <h2 class="sec-title" id="transcript"><span class="dot"></span>校对版完整逐字原稿（00:00 – 00:41）</h2>
+  <div class="transcript-wrap" id="transcriptWrap"></div>
+
+  <div class="tags-row">
+    <span class="tag">#处世智慧</span>
+    <span class="tag">#边界感</span>
+    <span class="tag">#人性洞察</span>
+    <span class="tag">#视频笔记</span>
+    <span class="tag">#自我成长</span>
+    <span class="tag">#2026</span>
+  </div>
+</main>
+<div class="toast" id="toast">已复制到剪贴板</div>
+<script>
+  const quotes = [
+    { text: "主动教人，就是结仇的开始；你以为你在帮他，他觉得你在俯视他。", src: "核心洞察 01" },
+    { text: "为什么医生从来不会主动敲门去治病？因为人性最大的弱点叫作不痛不改。", src: "核心洞察 02" },
+    { text: "天雨虽宽，不润无根之草。", src: "古训箴言" },
+    { text: "没痛到自己求救，你的出现就不叫拯救，而是冒犯。", src: "边界铁律" },
+    { text: "打断他本该承受的历练，最后恩情变成了仇怨。", src: "核心洞察 03" }
+  ];
+  let qIdx = 0;
+  function showQuote() {
+    document.getElementById('quoteText').textContent = '“' + quotes[qIdx].text + '”';
+    document.getElementById('quoteSrc').textContent = '—— ' + quotes[qIdx].src + '（' + (qIdx+1) + '/' + quotes.length + '）';
+  }
+  function nextQuote() { qIdx = (qIdx + 1) % quotes.length; showQuote(); }
+  function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; showQuote(); }
+  function copyQuote() {
+    const txt = quotes[qIdx].text;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('已复制金句！'));
+    else toast('请长按复制');
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1800);
+  }
+  function setFont(scale, btn) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+    document.querySelectorAll('.font-group button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progressBar').style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100).toFixed(1) + '%';
+  });
+  const LS_KEY = 'dontwake_checklist_v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) {}
+  function updateCheck() {
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    let done = 0;
+    boxes.forEach(b => {
+      const l = b.closest('.check-item');
+      if (b.checked) { done++; l.classList.add('done'); } else l.classList.remove('done');
+    });
+    document.getElementById('checkStat').textContent = '今日进度：' + done + ' / ' + boxes.length + (done === boxes.length ? ' ✨ 边界清醒达成！' : '');
+  }
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(b => {
+    if (saved[b.dataset.key]) b.checked = true;
+    b.addEventListener('change', () => {
+      saved[b.dataset.key] = b.checked;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch (e) {}
+      updateCheck();
+    });
+  });
+  updateCheck();
+
+  const ans = {};
+  document.querySelectorAll('.q-item').forEach(item => {
+    const q = item.dataset.q;
+    item.querySelectorAll('.q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        item.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected'); ans[q] = Number(opt.dataset.score);
+      });
+    });
+  });
+  function calcQuiz() {
+    if (Object.keys(ans).length < 3) { toast('请先答完 3 题'); return; }
+    const s = Object.values(ans).reduce((a, b) => a + b, 0);
+    const box = document.getElementById('quizResult');
+    const msg = s >= 5 ? '👑 清醒克制型（' + s + '/6）：你懂得不打扰他人的因果，帮在刀刃上！' : (s >= 3 ? '🌿 进阶边界中（' + s + '/6）：你已有分寸感，再少一点“忍不住提醒”会更轻松。' : '💡 热情救世主预警（' + s + '/6）：容易好心反成冒犯，先记住“医生不主动敲门”。');
+    box.innerHTML = '<strong style="color:var(--amber);">' + msg + '</strong>';
+    box.style.display = 'block';
+  }
+
+  const trData = [{"ts": "00:00", "text": "主动教人，就是结仇的开始。你鼓励愚蠢的人继续愚蠢，他才会感激你。"}, {"ts": "00:07", "text": "但是你试图帮他走出愚蠢，那对他来说就是赤裸裸的侵犯。"}, {"ts": "00:13", "text": "你以为你在帮他，他觉得你在俯视他。"}, {"ts": "00:17", "text": "为什么医生从来不会主动敲门去治病？因为人性最大的弱点，就叫做不痛不改。"}, {"ts": "00:23", "text": "天雨虽宽，不润无根之草。一个人如果没有痛到自己跪下来求救，你的出现就不叫拯救，而是冒犯。"}, {"ts": "00:30", "text": "你打断了他本该承受的人生历练，强行拉他一把；他如果跌倒了，绝对会把失败的怨气全都撒在你身上，最后恩情变成了仇怨。"}];
+  document.getElementById('transcriptWrap').innerHTML = trData.map(r => '<div class="tr-line"><span class="tr-ts">' + r.ts + '</span><span>' + r.text + '</span></div>').join('');
+  showQuote();
+</script>
+</body>
+</html>
