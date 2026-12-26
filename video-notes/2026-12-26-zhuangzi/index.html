@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>莊子：藏好自己 · 互动视频笔记</title>
+<style>
+  :root {
+    --bg: #0b1026;
+    --bg-2: #141a3a;
+    --card: #1a2148;
+    --card-2: #21295a;
+    --coral: #ff5f45;
+    --coral-light: #ff8c6b;
+    --emerald: #00e5a0;
+    --emerald-deep: #00b884;
+    --gold: #ffd166;
+    --cyan: #38bdf8;
+    --text: #f4f7ff;
+    --muted: #b2bce0;
+    --border: rgba(255, 255, 255, 0.14);
+    --font-scale: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255, 95, 69, 0.22), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(0, 229, 160, 0.20), transparent 34%),
+      radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.16), transparent 40%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: calc(16px * var(--font-scale));
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+  /* Top progress bar */
+  .progress-wrap {
+    position: fixed; top: 0; left: 0; width: 100%; height: 4px;
+    background: rgba(255,255,255,0.08); z-index: 1000;
+  }
+  .progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--coral), var(--gold), var(--emerald));
+    transition: width 0.1s linear;
+  }
+  /* Sticky toolbar */
+  .topbar {
+    position: sticky; top: 4px; z-index: 900;
+    backdrop-filter: blur(14px);
+    background: rgba(11, 16, 38, 0.82);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+  }
+  .topbar-inner {
+    max-width: 980px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .brand {
+    font-weight: 800; letter-spacing: 0.5px; font-size: 0.95rem;
+    background: linear-gradient(90deg, var(--coral-light), var(--gold), var(--emerald));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card-2); color: var(--text);
+    border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: 0.2s ease;
+  }
+  .pill-btn:hover { transform: translateY(-1px); border-color: var(--emerald); color: var(--emerald); }
+  .pill-btn.primary {
+    background: linear-gradient(135deg, var(--coral), #ff3d68);
+    border-color: transparent; color: #fff;
+  }
+  .pill-btn.primary:hover { filter: brightness(1.1); color: #fff; }
+  .font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .font-group button {
+    background: var(--card-2); color: var(--text); border: none;
+    padding: 5px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 700;
+  }
+  .font-group button.active { background: var(--emerald); color: #062119; }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 0; }
+
+  /* Hero */
+  .hero {
+    position: relative; border-radius: 24px; overflow: hidden;
+    border: 1px solid rgba(255, 209, 102, 0.35);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    margin-bottom: 24px; background: var(--card);
+  }
+  .hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .hero-overlay {
+    padding: 26px 24px 28px;
+    background: linear-gradient(180deg, rgba(20, 26, 58, 0.96), rgba(11, 16, 38, 0.99));
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge {
+    padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.4px;
+  }
+  .badge.coral { background: rgba(255, 95, 69, 0.22); color: #ffb3a6; border: 1px solid rgba(255, 95, 69, 0.5); }
+  .badge.emerald { background: rgba(0, 229, 160, 0.18); color: #7fffe0; border: 1px solid rgba(0, 229, 160, 0.45); }
+  .badge.gold { background: rgba(255, 209, 102, 0.18); color: #ffe7a3; border: 1px solid rgba(255, 209, 102, 0.45); }
+  .hero h1 {
+    font-size: clamp(1.85rem, 4.4vw, 2.75rem);
+    line-height: 1.2; font-weight: 900; margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff, var(--gold), var(--emerald));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); font-size: 0.98rem; margin-bottom: 14px; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.86rem; color: var(--cyan); }
+  .meta-line a { color: var(--gold); text-decoration: underline; }
+
+  /* Intro quote box */
+  .callout {
+    background: linear-gradient(135deg, rgba(255, 95, 69, 0.16), rgba(0, 229, 160, 0.12));
+    border-left: 5px solid var(--coral);
+    border-radius: 16px; padding: 18px 20px; margin: 22px 0;
+  }
+  .callout strong { color: var(--gold); }
+
+  /* Section title */
+  .sec-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 1.35rem; font-weight: 900; margin: 34px 0 14px;
+  }
+  .sec-title .dot {
+    width: 12px; height: 28px; border-radius: 6px;
+    background: linear-gradient(180deg, var(--coral), var(--emerald));
+  }
+
+  /* Quote carousel */
+  .quote-card {
+    background: linear-gradient(135deg, #1f275c, #171d44);
+    border: 1px solid rgba(0, 229, 160, 0.38);
+    border-radius: 20px; padding: 24px 22px; text-align: center;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+  }
+  .quote-text {
+    font-size: clamp(1.1rem, 2.3vw, 1.35rem);
+    font-weight: 800; color: var(--gold); min-height: 3.4em;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .quote-src { color: var(--emerald); font-size: 0.88rem; margin-top: 8px; font-weight: 700; }
+  .quote-controls { margin-top: 16px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  /* Four Cang Tabs */
+  .tabs {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px;
+  }
+  @media (max-width: 640px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+  .tab-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 16px; padding: 12px 10px; cursor: pointer; font-weight: 800;
+    transition: 0.2s ease; text-align: center;
+  }
+  .tab-btn .num { display: block; font-size: 0.74rem; opacity: 0.8; margin-bottom: 2px; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--coral), #ff3d68);
+    color: #fff; border-color: transparent;
+    box-shadow: 0 10px 24px rgba(255, 95, 69, 0.35);
+    transform: translateY(-2px);
+  }
+  .panel {
+    display: none; background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; overflow: hidden;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.35);
+    animation: fadeIn 0.25s ease;
+  }
+  .panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .panel img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .panel-body { padding: 22px 22px 24px; }
+  .panel-head {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .panel-head h3 { font-size: 1.45rem; font-weight: 900; color: var(--emerald); }
+  .panel-time { font-size: 0.84rem; color: var(--gold); font-weight: 700; }
+  .story-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 14px 0;
+  }
+  .story-box {
+    background: var(--card-2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .story-box h4 { color: var(--coral-light); font-size: 0.96rem; margin-bottom: 6px; }
+  .story-box p { font-size: 0.92rem; color: #e8eeff; }
+  .motto {
+    margin-top: 14px; padding: 12px 16px; border-radius: 12px;
+    background: rgba(0, 229, 160, 0.12); border: 1px solid rgba(0, 229, 160, 0.4);
+    color: #98ffe2; font-weight: 700;
+  }
+
+  /* Checklist */
+  .checklist {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 18px 20px; margin-top: 12px;
+  }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 8px; border-bottom: 1px dashed rgba(255,255,255,0.12); cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input {
+    width: 19px; height: 19px; margin-top: 4px; accent-color: var(--emerald); cursor: pointer;
+  }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  .check-stat { font-size: 0.88rem; color: var(--gold); font-weight: 700; margin-top: 8px; }
+
+  /* Quiz */
+  .quiz-box {
+    background: var(--card); border: 1px solid rgba(255, 209, 102, 0.3);
+    border-radius: 22px; padding: 20px 22px;
+  }
+  .q-item { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .q-item:last-of-type { border-bottom: none; }
+  .q-title { font-weight: 800; margin-bottom: 10px; color: #fff; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    text-align: left; border-radius: 12px; padding: 10px 14px; cursor: pointer;
+    font-size: 0.92rem; transition: 0.15s ease;
+  }
+  .q-opt:hover { border-color: var(--gold); }
+  .q-opt.selected { background: rgba(0, 229, 160, 0.2); border-color: var(--emerald); color: #9effe4; font-weight: 700; }
+  .quiz-result {
+    margin-top: 14px; padding: 16px 18px; border-radius: 14px;
+    background: linear-gradient(135deg, rgba(0, 229, 160, 0.18), rgba(56, 189, 248, 0.16));
+    border: 1px solid var(--emerald); display: none;
+  }
+
+  /* Outro */
+  .outro-card {
+    background: var(--card); border: 1px solid rgba(255, 95, 69, 0.4);
+    border-radius: 22px; overflow: hidden; margin-top: 14px;
+  }
+  .outro-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .outro-body { padding: 20px 22px; }
+
+  /* Transcript */
+  .transcript-controls {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center;
+  }
+  .search-input {
+    flex: 1 1 220px; background: var(--card-2); border: 1px solid var(--border);
+    color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; outline: none;
+  }
+  .search-input:focus { border-color: var(--emerald); }
+  .transcript-wrap {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 14px 16px; max-height: 460px; overflow-y: auto;
+  }
+  .transcript-wrap.collapsed { display: none; }
+  .tr-line {
+    display: grid; grid-template-columns: 62px 1fr; gap: 10px;
+    padding: 8px 4px; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 0.92rem;
+  }
+  .tr-line:last-child { border-bottom: none; }
+  .tr-ts { color: var(--coral-light); font-weight: 800; font-variant-numeric: tabular-nums; }
+  mark { background: var(--gold); color: #1b1300; border-radius: 4px; padding: 0 3px; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tag {
+    font-size: 0.8rem; padding: 4px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); color: var(--cyan); border: 1px solid var(--border);
+  }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--emerald); color: #052017; font-weight: 800;
+    padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: 0.25s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">✦ 莊子 · 藏好自己</div>
+    <div class="top-actions">
+      <a class="pill-btn primary" href="https://www.facebook.com/share/v/1ANSK172fj/" target="_blank" rel="noopener">↗ Facebook 原视频</a>
+      <a class="pill-btn" href="#four">四藏心法</a>
+      <a class="pill-btn" href="#quiz">自测</a>
+      <a class="pill-btn" href="#transcript">逐字原稿</a>
+      <div class="font-group" aria-label="字号切换">
+        <button onclick="setFont(0.92, this)">A-</button>
+        <button onclick="setFont(1, this)" class="active">A</button>
+        <button onclick="setFont(1.12, this)">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <img src="./images/01_cover.jpg" alt="庄子藏好自己主视觉插画" />
+    <div class="hero-overlay">
+      <div class="badges">
+        <span class="badge coral">处世智慧 · 庄子</span>
+        <span class="badge emerald">热带霓虹撞色版</span>
+        <span class="badge gold">08:21 · 完整校对稿</span>
+      </div>
+      <h1>《莊子：藏好自己》</h1>
+      <p class="hero-sub">不当世命而大穷乎天下，深根宁极而待，此存身之道也 —— 用“藏言 · 藏器 · 藏锋 · 藏念”四重修炼，稳中取胜。</p>
+      <div class="meta-line">
+        <span>🎬 原创：经典木读（转载：念佛學佛行佛）</span>
+        <span>📅 整理日期：2026-12-26</span>
+        <span>🔗 <a href="https://www.facebook.com/share/v/1ANSK172fj/" target="_blank" rel="noopener">点击直达原视频</a></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="callout">
+    <strong>开篇核心（00:00–00:36）：</strong>
+    人立身处世、安身立命，必须懂得一个<strong>「藏」</strong>字。木秀于林，风必摧之；行高于人，众必非之。凡事太过外露必然招致灾祸，唯有<strong>藏好自己，引而不显</strong>，方可稳健致远。
+  </div>
+
+  <h2 class="sec-title"><span class="dot"></span>核心金句轮播</h2>
+  <section class="quote-card">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-src" id="quoteSrc"></div>
+    <div class="quote-controls">
+      <button class="pill-btn" onclick="prevQuote()">← 上一句</button>
+      <button class="pill-btn primary" onclick="copyQuote()">复制金句</button>
+      <button class="pill-btn" onclick="nextQuote()">下一句 →</button>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="four"><span class="dot"></span>「四藏」心法 · 图文详解</h2>
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('cangyan', this)"><span class="num">PART 01 · 00:36</span>一、藏言</button>
+    <button class="tab-btn" onclick="switchTab('cangqi', this)"><span class="num">PART 02 · 02:18</span>二、藏器</button>
+    <button class="tab-btn" onclick="switchTab('cangfeng', this)"><span class="num">PART 03 · 04:13</span>三、藏锋</button>
+    <button class="tab-btn" onclick="switchTab('cangnian', this)"><span class="num">PART 04 · 06:06</span>四、藏念</button>
+  </div>
+
+  <article class="panel active" id="panel-cangyan">
+    <img src="./images/02_cangyan.jpg" alt="藏言插画：知北游" />
+    <div class="panel-body">
+      <div class="panel-head">
+        <h3>一、藏言 —— 知者不言，言者不知</h3>
+        <span class="panel-time">⏱ 00:36 – 02:18</span>
+      </div>
+      <div class="story-grid">
+        <div class="story-box">
+          <h4>📖 《庄子·知北游》寓言</h4>
+          <p>知先生向北求道：<strong>无为谓</strong>微笑不语（真懂道），<strong>狂屈</strong>憋红脸说不出（似懂道），而高谈阔论的人差得更远。</p>
+        </div>
+        <div class="story-box">
+          <h4>💡 现实启发</h4>
+          <p>饭桌上从头说到尾的人，散场后大家只记得他“话多”；偶尔说一句、句句在点上的人，大家反而琢磨半天。</p>
+        </div>
+      </div>
+      <div class="motto">古训：万言万当，不如一默。学会闭口不言，才是一个人开智的开始。</div>
+    </div>
+  </article>
+
+  <article class="panel" id="panel-cangqi">
+    <img src="./images/03_cangqi.jpg" alt="藏器插画：大鹏蓄势待风起" />
+    <div class="panel-body">
+      <div class="panel-head">
+        <h3>二、藏器 —— 君子藏器于身，待时而动</h3>
+        <span class="panel-time">⏱ 02:18 – 04:13</span>
+      </div>
+      <div class="story-grid">
+        <div class="story-box">
+          <h4>🦅 《逍遥游》大鹏鸟</h4>
+          <p>平时风太小，大鹏便在低调中蓄力，无视寒蝉和小斑鸠的嘲笑，直到六月大风起才直上九万里高空。</p>
+        </div>
+        <div class="story-box">
+          <h4>👑 楚庄王一鸣惊人</h4>
+          <p>三年不发政令暗中积蓄力量，联合贤才革新吏治，终成春秋五霸。“三年不飞，飞将冲天；三年不鸣，鸣将惊人。”</p>
+        </div>
+      </div>
+      <div class="motto">《菜根谭》：君子之才华，玉韫珠藏，不可使人易知。你手里有牌，别一上来全打出去，留几张后面才有得打。</div>
+    </div>
+  </article>
+
+  <article class="panel" id="panel-cangfeng">
+    <img src="./images/04_cangfeng.jpg" alt="藏锋插画：呆若木鸡" />
+    <div class="panel-body">
+      <div class="panel-head">
+        <h3>三、藏锋 —— 胸有惊雷，而面如平湖</h3>
+        <span class="panel-time">⏱ 04:13 – 06:06</span>
+      </div>
+      <div class="story-grid">
+        <div class="story-box">
+          <h4>🐓 纪渻子训斗鸡（呆若木鸡）</h4>
+          <p>从骄傲浮躁练到“望之似木鸡矣，其德全矣”——不会乱叫、毫无破绽，别的斗鸡根本不敢迎战。</p>
+        </div>
+        <div class="story-box">
+          <h4>♟️ 司马懿装病瞒曹爽</h4>
+          <p>喝粥顺嘴角流、装作病重让对手放松警惕，待时机成熟果断反击，一举定乾坤。</p>
+        </div>
+      </div>
+      <div class="motto">曾国藩：好胜人者，必无胜人之处；能胜人，自不居胜。你越张扬人家越防你，越不吭声人家越摸不透你。</div>
+    </div>
+  </article>
+
+  <article class="panel" id="panel-cangnian">
+    <img src="./images/05_cangnian.jpg" alt="藏念插画：走出影子与精神内耗" />
+    <div class="panel-body">
+      <div class="panel-head">
+        <h3>四、藏念 —— 停下精神内耗，回归平和</h3>
+        <span class="panel-time">⏱ 06:06 – 07:56</span>
+      </div>
+      <div class="story-grid">
+        <div class="story-box">
+          <h4>👤 畏影恶迹（《庄子·渔父》）</h4>
+          <p>把自己的影子和足迹当鬼怪拼命逃跑，越跑影子追得越紧，最后力竭而亡——杀死他的不是鬼，而是念头。</p>
+        </div>
+        <div class="story-box">
+          <h4>👻 齐桓公疑鬼成疾（《达生》）</h4>
+          <p>眼前一花怀疑撞邪，身旁管仲却什么都没看见；回宫后越想越病。思虑太过，如同给自己的精神上刑。</p>
+        </div>
+      </div>
+      <div class="motto">林清玄：常想一二，不思八九。你晚上躺床上翻来覆去想的事，十件有八件不会发生，可你为它们熬的夜是真的。</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title"><span class="dot"></span>每日「四藏」修炼打卡</h2>
+  <section class="checklist" id="checklist">
+    <label class="check-item"><input type="checkbox" data-key="c1" /><span><strong>藏言：</strong>今天开会或聊天时，先听完对方说，少抢话、少无意义抱怨，只说一句在点上的话。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="c2" /><span><strong>藏器：</strong>正在筹备的计划或底牌先默默打磨，不急着在结果出来前到处炫耀。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="c3" /><span><strong>藏锋：</strong>遇到争辩或挑衅时，深呼吸 3 秒，稳住情绪面如平湖，不争一时口舌之快。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="c4" /><span><strong>藏念：</strong>睡前把焦虑放下：十件担心的事有八件不会发生，把思绪转回今天一件美好小事。</span></label>
+    <div class="check-stat" id="checkStat">今日进度：0 / 4</div>
+  </section>
+
+  <h2 class="sec-title" id="quiz"><span class="dot"></span>情景自测：你的「藏锋与反内耗指数」</h2>
+  <section class="quiz-box" id="quizBox">
+    <div class="q-item" data-q="0">
+      <div class="q-title">1. 饭局上大家在讨论你非常擅长的领域，有人说错了细节，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">立刻打断并长篇大论科普，证明自己最专业</button>
+        <button class="q-opt" data-score="1">先微笑倾听，等合适时机简短点出最关键的一句</button>
+        <button class="q-opt" data-score="2">非原则性小事一笑了之，守住分寸留有余地</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="1">
+      <div class="q-title">2. 你正在准备一个重要机会，但目前还八字没一撇，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">先发朋友圈和告诉所有朋友，提前收获祝福</button>
+        <button class="q-opt" data-score="1">只和一两位最信任的人讨论细节</button>
+        <button class="q-opt" data-score="2">默默蓄力、低调打磨，等落地后再说</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="2">
+      <div class="q-title">3. 职场上遇到对方明显情绪化、故意激怒你，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">当场硬刚，一定要争出个对错输赢</button>
+        <button class="q-opt" data-score="1">压住火气，先冷处理后再书面/私下沟通</button>
+        <button class="q-opt" data-score="2">面如平湖，不被对方带节奏，专注把局面对自己有利的底牌握稳</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="3">
+      <div class="q-title">4. 晚上躺床上突然想到明天一件不确定的事，你通常会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">越想越坏，反复推演各种糟透的可能直到失眠</button>
+        <button class="q-opt" data-score="1">拿手机查资料试图安抚焦虑</button>
+        <button class="q-opt" data-score="2">写下一行明天要做的事，告诉自己“十件有八件不会发生”，安心入睡</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="4">
+      <div class="q-title">5. 如果最近运势偏低、进展很慢，你的第一反应是？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">烦躁焦虑，四处吐槽并频繁乱换方向</button>
+        <button class="q-opt" data-score="1">勉强维持节奏，但心里一直怀疑自己</button>
+        <button class="q-opt" data-score="2">接受蛰伏期，深根宁极、锻炼身体与技能，静待风起</button>
+      </div>
+    </div>
+    <button class="pill-btn primary" onclick="calcQuiz()">查看我的测评结果</button>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+
+  <h2 class="sec-title"><span class="dot"></span>结语：深藏不露，稳中取胜</h2>
+  <section class="outro-card">
+    <img src="./images/06_outro.jpg" alt="结语插画：执棋守心" />
+    <div class="outro-body">
+      <p><strong>《箴言集》有言：</strong>“深藏不露，是一种卓越的才能。”聪明外露者德薄，辞华太盛者浮浅；唯有谦虚低调者，才能谋得高远，走得长久。</p>
+      <p style="margin-top:8px; color: var(--gold); font-weight:700;">在往后的日子里，请藏好自己的底，也藏好自己的心。不论人生境遇如何，愿你我都能持心自守，稳中取胜，走好人生的每一步棋。</p>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="transcript"><span class="dot"></span>校对版完整逐字原稿（00:00 – 08:21）</h2>
+  <div class="transcript-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索关键词（如：大鹏、司马懿、林清玄、内耗）" oninput="renderTranscript()" />
+    <button class="pill-btn" onclick="filterTr('all')">全部</button>
+    <button class="pill-btn" onclick="filterTr('intro')">开篇</button>
+    <button class="pill-btn" onclick="filterTr('cangyan')">藏言</button>
+    <button class="pill-btn" onclick="filterTr('cangqi')">藏器</button>
+    <button class="pill-btn" onclick="filterTr('cangfeng')">藏锋</button>
+    <button class="pill-btn" onclick="filterTr('cangnian')">藏念</button>
+    <button class="pill-btn" onclick="filterTr('outro')">结语</button>
+    <button class="pill-btn primary" id="toggleTrBtn" onclick="toggleTranscript()">折叠原稿</button>
+  </div>
+  <div class="transcript-wrap" id="transcriptWrap"></div>
+
+  <div class="tags-row">
+    <span class="tag">#处世智慧</span>
+    <span class="tag">#庄子</span>
+    <span class="tag">#国学古训</span>
+    <span class="tag">#视频笔记</span>
+    <span class="tag">#自我成长</span>
+    <span class="tag">#2026</span>
+  </div>
+</main>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+  const quotes = [
+    { text: "不当世命而大穷乎天下，深根宁极而待，此存身之道也。", src: "《庄子 · 缮性》" },
+    { text: "知者不言，言者不知；万言万当，不如一默。", src: "一、藏言 · 《庄子 · 知北游》" },
+    { text: "三年不飞，飞将冲天；三年不鸣，鸣将惊人。", src: "二、藏器 · 楚庄王" },
+    { text: "你手里有牌，别一上来就全打出去，留几张后面才有的打。", src: "二、藏器 · 现实箴言" },
+    { text: "望之似木鸡矣，其德全矣；异鸡无敢应者，反走矣。", src: "三、藏锋 · 呆若木鸡" },
+    { text: "你越张扬，人家越防你；你越不吭声，人家越摸不透你。", src: "三、藏锋 · 处世洞察" },
+    { text: "你晚上躺床上翻来覆去想的那些事，十件有八件不会发生，可你为它们熬的夜是真的。", src: "四、藏念 · 反内耗金句" },
+    { text: "藏好自己的底，也藏好自己的心，稳中取胜，走好人生的每一步棋。", src: "结语 · 《庄子：藏好自己》" }
+  ];
+  let qIdx = 0;
+  function showQuote() {
+    document.getElementById('quoteText').textContent = '“' + quotes[qIdx].text + '”';
+    document.getElementById('quoteSrc').textContent = '—— ' + quotes[qIdx].src + '（' + (qIdx + 1) + '/' + quotes.length + '）';
+  }
+  function nextQuote() { qIdx = (qIdx + 1) % quotes.length; showQuote(); }
+  function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; showQuote(); }
+  function copyQuote() {
+    const txt = quotes[qIdx].text + ' —— ' + quotes[qIdx].src;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast('已复制金句！')).catch(() => fallbackCopy(txt));
+    } else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt) {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('已复制金句！');
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1800);
+  }
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+
+  function setFont(scale, btn) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+    document.querySelectorAll('.font-group button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+    document.getElementById('progressBar').style.width = pct.toFixed(1) + '%';
+  });
+
+  // Checklist with safe localStorage
+  const LS_KEY = 'zhuangzi_cang_checklist_v1';
+  let savedChecks = {};
+  try { savedChecks = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { savedChecks = {}; }
+  function updateCheckStat() {
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    let done = 0;
+    boxes.forEach(b => {
+      const lbl = b.closest('.check-item');
+      if (b.checked) { done++; lbl.classList.add('done'); } else lbl.classList.remove('done');
+    });
+    document.getElementById('checkStat').textContent = '今日进度：' + done + ' / ' + boxes.length + (done === boxes.length ? ' 🎉 今日四藏达成！' : '');
+  }
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(b => {
+    const k = b.dataset.key;
+    if (savedChecks[k]) b.checked = true;
+    b.addEventListener('change', () => {
+      savedChecks[k] = b.checked;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(savedChecks)); } catch (e) {}
+      updateCheckStat();
+    });
+  });
+  updateCheckStat();
+
+  // Quiz
+  const answers = {};
+  document.querySelectorAll('.q-item').forEach(item => {
+    const q = item.dataset.q;
+    item.querySelectorAll('.q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        item.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        answers[q] = Number(opt.dataset.score);
+      });
+    });
+  });
+  function calcQuiz() {
+    if (Object.keys(answers).length < 5) { toast('请先答完 5 题再查看结果'); return; }
+    const score = Object.values(answers).reduce((a, b) => a + b, 0);
+    const box = document.getElementById('quizResult');
+    let title, desc;
+    if (score >= 8) {
+      title = '🏆 深藏不露 · 高段位修心者（' + score + ' / 10 分）';
+      desc = '你已经深谙“藏言、藏器、藏锋、藏念”之道，情绪稳、底牌藏得住、不易内耗，继续保持“深根宁极”的节奏即可！';
+    } else if (score >= 5) {
+      title = '🌿 稳中带锋 · 进阶修炼中（' + score + ' / 10 分）';
+      desc = '你已具备不错的内敛意识，但在部分压力场景或夜间思虑上偶尔仍会放不下。可以重点练习“十件有八件不会发生”和“先听后说”。';
+    } else {
+      title = '🔥 锋芒外露 · 易受内耗影响（' + score + ' / 10 分）';
+      desc = '你性格直爽、执行力强，但也更容易被别人看透或被念头消耗。建议从今天起每天打卡一项“四藏”，先把锋芒收进鞘里。';
+    }
+    box.innerHTML = '<strong style="color:var(--gold);font-size:1.05rem;">' + title + '</strong><p style="margin-top:6px;">' + desc + '</p>';
+    box.style.display = 'block';
+  }
+
+  // Transcript
+  const transcriptData = [{"ts": "00:00", "sec": "intro", "text": "《庄子：藏好自己》。《庄子·缮性》篇里写道：“不当世命而大穷乎天下，深根宁极而待，此存身之道也。”"}, {"ts": "00:08", "sec": "intro", "text": "意思是说，在时运不济的时候，应向下扎根，藏好自己，以待时运的到来，这才是保全自身的方法。"}, {"ts": "00:16", "sec": "intro", "text": "在《庄子》看来，人立身处世、安身立命，必须懂得一个“藏”字。"}, {"ts": "00:21", "sec": "intro", "text": "他曾不止一次劝诫世人，应当光华内敛，低调藏锋。否则，木秀于林，风必摧之；行高于人，众必非之。"}, {"ts": "00:30", "sec": "intro", "text": "凡事太过外露必然招致灾祸，唯有藏好自己，引而不显，方可行稳致远。"}, {"ts": "00:36", "sec": "cangyan", "text": "一、藏言。《庄子·知北游》中讲过一个故事。从前有一个叫知先生的人想搞清楚什么是道，于是他一路向北，逢人便请教。"}, {"ts": "00:47", "sec": "cangyan", "text": "途中他遇到一个叫无为谓的人，便向其请教：先生，如何才能知道、安道、得道呢？"}, {"ts": "00:54", "sec": "cangyan", "text": "可无为谓却始终一言不发，只是面带微笑地看着他。"}, {"ts": "00:58", "sec": "cangyan", "text": "知先生感觉自己受到了戏耍，拂袖而去。"}, {"ts": "01:02", "sec": "cangyan", "text": "走了不久，他遇到一个叫狂屈的人，于是他又提出了那三个问题。"}, {"ts": "01:06", "sec": "cangyan", "text": "狂屈说：这个不难，我且给你细细道来。"}, {"ts": "01:10", "sec": "cangyan", "text": "可当知先生准备洗耳恭听时，对方却憋红了脸，半天吐不出一个字来。"}, {"ts": "01:16", "sec": "cangyan", "text": "知先生大失所望，头也不回地离开了。"}, {"ts": "01:19", "sec": "cangyan", "text": "后来他见到了黄帝，张口就抱怨，无为谓和狂屈是两个骗子。"}, {"ts": "01:24", "sec": "cangyan", "text": "黄帝却说：“彼无为谓真是也，狂屈似之；我与汝终不近也。”"}, {"ts": "01:29", "sec": "cangyan", "text": "在黄帝看来，无为谓是真懂道，狂屈只是似懂道；懂道者不谈论道，谈论道者不懂道。"}, {"ts": "01:37", "sec": "cangyan", "text": "而我们这些在背后高谈阔论的人，差得就更远了。"}, {"ts": "01:41", "sec": "cangyan", "text": "庄子借黄帝之口告诉世人一个道理：知者不言，言者不知。"}, {"ts": "01:46", "sec": "cangyan", "text": "很多时候，不说比能说、会说要高明得多，就像古人所说的：万言万当，不如一默。"}, {"ts": "01:53", "sec": "cangyan", "text": "说得越多，越容易凸显出一个人的浅薄。真正高境界的人都喜欢沉默。"}, {"ts": "01:59", "sec": "cangyan", "text": "所以与其毫无分寸地直言不讳，事无巨细地表达自己，不如保持沉默。"}, {"ts": "02:05", "sec": "cangyan", "text": "学会闭口不言，才是一个人开智的开始。"}, {"ts": "02:08", "sec": "cangyan", "text": "你想想，饭桌上那个从头说到尾的人，散场后大家记得他什么？只记得他话多。"}, {"ts": "02:14", "sec": "cangyan", "text": "那个偶尔说一句、句句在点上的人，大家反而琢磨半天。"}, {"ts": "02:18", "sec": "cangqi", "text": "二、藏器。《周易》中说：君子藏器于身，待时而动。"}, {"ts": "02:23", "sec": "cangqi", "text": "在局势不明朗，或实力不足的情况下，欲成大事的人，必然会经历一段长时间的蛰伏。"}, {"ts": "02:30", "sec": "cangqi", "text": "这个过程既是藏器，也是蓄势。"}, {"ts": "02:33", "sec": "cangqi", "text": "《庄子·逍遥游》的开篇，就讲到一只大鹏鸟。"}, {"ts": "02:36", "sec": "cangqi", "text": "它想飞上九万里的高空，可平时的风太小，根本不足以支撑它飞往那么高的地方。"}, {"ts": "02:42", "sec": "cangqi", "text": "为此，它只能在低调中保存实力，在蛰伏中修炼自己。"}, {"ts": "02:47", "sec": "cangqi", "text": "期间，还总有一些寒蝉和小斑鸠，嘲笑它不知天高地厚。"}, {"ts": "02:52", "sec": "cangqi", "text": "大鹏鸟却充耳不闻，直到六月刮起大风时，它才张开双翼，乘风翱翔，直上九天之上。"}, {"ts": "02:59", "sec": "cangqi", "text": "天地之气有升降，君子之道有行藏。"}, {"ts": "03:03", "sec": "cangqi", "text": "在时机不成熟时，唯有潜蓄力量，你才能抵达你想去的地方。"}, {"ts": "03:08", "sec": "cangqi", "text": "昔日楚庄王少年登基，朝政混乱，他力量太弱，根本无法改变什么。"}, {"ts": "03:13", "sec": "cangqi", "text": "为了稳住朝局，他三年不发政令，不理朝政，在暗中积蓄力量等待时机。"}, {"ts": "03:19", "sec": "cangqi", "text": "别人以为他是个昏君，他也不解释，该喝酒喝酒，该打猎打猎。"}, {"ts": "03:24", "sec": "cangqi", "text": "几年之后，他在一帮贤才的辅佐下，清除奸佞，革新吏治。"}, {"ts": "03:29", "sec": "cangqi", "text": "很快，楚国上下为之一心，国力蒸蒸日上，而他也在不久后问鼎中原，成为春秋五霸之一。"}, {"ts": "03:37", "sec": "cangqi", "text": "楚庄王曾以鸟比喻自己：三年不飞，飞将冲天；三年不鸣，鸣将惊人。"}, {"ts": "03:44", "sec": "cangqi", "text": "在这复杂的世间，只有一个能藏住本事的人，才能躲过所有暗害，等来自己的时机。"}, {"ts": "03:50", "sec": "cangqi", "text": "《菜根谭》也说：君子之才华，玉韫珠藏，不可使人易知。"}, {"ts": "03:55", "sec": "cangqi", "text": "恃才彰显，只会为你引来非议和攻击。"}, {"ts": "03:58", "sec": "cangqi", "text": "锋芒毕露，甚至还可能为你招来杀身之祸。只有藏器于身，韬光养晦，你才能保全自己，"}, {"ts": "04:06", "sec": "cangqi", "text": "而后暗处发力，谋得长远的发展。"}, {"ts": "04:09", "sec": "cangqi", "text": "你手里有牌，别一上来就全打出去，留几张后面才有的打。"}, {"ts": "04:13", "sec": "cangfeng", "text": "三、藏锋。《庄子》里有个故事，叫呆若木鸡，讲的是周宣王酷爱斗鸡，便请斗鸡高手纪渻子来给自己训练斗鸡。"}, {"ts": "04:24", "sec": "cangfeng", "text": "训了十来天，周宣王去询问训练成果。"}, {"ts": "04:27", "sec": "cangfeng", "text": "纪渻子说：现在不行，它还太骄傲了，出去必打败仗。"}, {"ts": "04:31", "sec": "cangfeng", "text": "又过了十天，周宣王又去询问。"}, {"ts": "04:34", "sec": "cangfeng", "text": "纪渻子说：还是不行，听见响声就叫，看见影子就跳，太过浮躁了。"}, {"ts": "04:40", "sec": "cangfeng", "text": "又过了一段时间，周宣王又去询问。"}, {"ts": "04:43", "sec": "cangfeng", "text": "纪渻子说：差不多了。"}, {"ts": "04:45", "sec": "cangfeng", "text": "“鸡虽有鸣者，已无变矣，望之似木鸡矣，其德全矣；异鸡无敢应者，反走矣。”"}, {"ts": "04:52", "sec": "cangfeng", "text": "意思是，这只鸡虽不会鸣叫，看上去像木鸡一样，"}, {"ts": "04:56", "sec": "cangfeng", "text": "但这样的鸡才厉害，别的鸡根本不敢迎战。"}, {"ts": "05:00", "sec": "cangfeng", "text": "其实，不论是斗鸡也好，人也罢，一开始就锋芒毕露，结局一定会很悲惨。"}, {"ts": "05:05", "sec": "cangfeng", "text": "知收敛、懂藏锋，才能于不动声色中逆风翻盘，占得上风。"}, {"ts": "05:11", "sec": "cangfeng", "text": "三国时期，魏明帝驾崩，司马懿和曹爽一同辅政。"}, {"ts": "05:15", "sec": "cangfeng", "text": "当时，魏国的兵权由曹爽一人把持。"}, {"ts": "05:18", "sec": "cangfeng", "text": "司马懿自知敌不过，为了暂时保存实力，他谎称生病回家休养。"}, {"ts": "05:23", "sec": "cangfeng", "text": "曹爽派人来探他虚实，他躺在床上，喝粥顺着嘴角流，话也说不利索，"}, {"ts": "05:29", "sec": "cangfeng", "text": "装得跟真病了一样。"}, {"ts": "05:31", "sec": "cangfeng", "text": "渐渐地，曹爽放松了警惕。"}, {"ts": "05:33", "sec": "cangfeng", "text": "见时机成熟，司马懿果断发动兵变，诛杀了曹爽及其党羽，独揽朝中大权。"}, {"ts": "05:40", "sec": "cangfeng", "text": "曾国藩曾说：好胜人者，必无胜人之处；能胜人，自不居胜。"}, {"ts": "05:45", "sec": "cangfeng", "text": "愚蠢的人没有多少实力，却总是示人以强，结果遭人忌惮，被人打压。"}, {"ts": "05:51", "sec": "cangfeng", "text": "而真正有雄才大略的人，即使胸有惊雷，也依然面如平湖。"}, {"ts": "05:56", "sec": "cangfeng", "text": "只有这样的人才能于示弱中击垮他人的防备，一举定乾坤。"}, {"ts": "06:01", "sec": "cangfeng", "text": "你越张扬，人家越防你；你越不吭声，人家越摸不透你。"}, {"ts": "06:06", "sec": "cangnian", "text": "四、藏念。《庄子·渔父》里讲过一个故事。"}, {"ts": "06:10", "sec": "cangnian", "text": "有个人在路上行走，无意间看见自己的影子和足迹，以为是鬼怪，非常害怕。"}, {"ts": "06:16", "sec": "cangnian", "text": "他吓得飞快跑起来，不料跑得越快，足迹就越多，影子追得越紧。"}, {"ts": "06:21", "sec": "cangnian", "text": "于是他更加拼命狂奔，最后筋疲力尽而死。"}, {"ts": "06:25", "sec": "cangnian", "text": "杀死这个人的并非所谓的鬼怪，而是他的念头。"}, {"ts": "06:29", "sec": "cangnian", "text": "正如《新唐书》里所说：有心者有所累。"}, {"ts": "06:32", "sec": "cangnian", "text": "庄子早在几千年前就看穿了，这世上最消耗人的东西，其实就是人的心念。"}, {"ts": "06:38", "sec": "cangnian", "text": "他在《达生》篇里也说过类似的故事。"}, {"ts": "06:41", "sec": "cangnian", "text": "有一次，齐桓公乘坐马车去山林打猎。"}, {"ts": "06:44", "sec": "cangnian", "text": "在半途中，他突然感觉眼前一花，好像有什么东西闪过。"}, {"ts": "06:49", "sec": "cangnian", "text": "他以为遇见了鬼，心中慌乱不已，连忙让车停下来，然后询问身旁的管仲："}, {"ts": "06:55", "sec": "cangnian", "text": "仲父，你刚刚有看到奇怪的东西吗？"}, {"ts": "06:57", "sec": "cangnian", "text": "管仲摇了摇头：我什么都没看见。"}, {"ts": "07:00", "sec": "cangnian", "text": "听了这话，齐桓公更加深信自己遇见了邪祟，"}, {"ts": "07:04", "sec": "cangnian", "text": "不然为何他人见不到，自己却看见了呢？"}, {"ts": "07:07", "sec": "cangnian", "text": "回到宫中后，他越想越不安，饭也吃不下，觉也睡不好。"}, {"ts": "07:11", "sec": "cangnian", "text": "很快他就病倒了，还整日失魂呓语，如同草丛里受惊的走兔一般。"}, {"ts": "07:17", "sec": "cangnian", "text": "庄子说：“为外刑者，金与木也；为内刑者，动与过也。”"}, {"ts": "07:22", "sec": "cangnian", "text": "凡是思得太多、虑得太过，就如同给自己的精神上刑，必然会伤及自身。"}, {"ts": "07:28", "sec": "cangnian", "text": "唯有藏起多余的念头，摆脱过重的心绪，我们才能逃离精神苦役，让内心回归平和。"}, {"ts": "07:35", "sec": "cangnian", "text": "林清玄也说：“常想一二，不思八九。”人生诸多烦恼，你将它藏在意识深处，不去看不去想，"}, {"ts": "07:43", "sec": "cangnian", "text": "尽量把思绪转移到身边一些美好的人和事。"}, {"ts": "07:46", "sec": "cangnian", "text": "时间久了，你自然就会将它们遗忘。"}, {"ts": "07:49", "sec": "cangnian", "text": "你晚上躺床上翻来覆去想的那些事，十件有八件不会发生，可你为它们熬的夜是真的。"}, {"ts": "07:56", "sec": "outro", "text": "《箴言集》有言：深藏不露，是一种卓越的才能。"}, {"ts": "08:00", "sec": "outro", "text": "见识过的人越多，我们就越会发现，聪明外露者德薄，辞华太盛者浮浅。"}, {"ts": "08:05", "sec": "outro", "text": "唯有谦虚低调者，才能谋得高远，走得长久。"}, {"ts": "08:09", "sec": "outro", "text": "在往后的日子里，请藏好自己的底，也藏好自己的心。"}, {"ts": "08:14", "sec": "outro", "text": "不论人生境遇如何，愿你我都能持心自守，稳中取胜，走好人生的每一步棋。"}];
+  let curFilter = 'all';
+  function filterTr(sec) { curFilter = sec; renderTranscript(); }
+  function toggleTranscript() {
+    const w = document.getElementById('transcriptWrap');
+    const b = document.getElementById('toggleTrBtn');
+    w.classList.toggle('collapsed');
+    b.textContent = w.classList.contains('collapsed') ? '展开原稿' : '折叠原稿';
+  }
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+  function renderTranscript() {
+    const q = (document.getElementById('searchInput').value || '').trim();
+    const wrap = document.getElementById('transcriptWrap');
+    const rows = transcriptData.filter(r => {
+      if (curFilter !== 'all' && r.sec !== curFilter) return false;
+      if (q && !r.text.includes(q)) return false;
+      return true;
+    });
+    if (!rows.length) {
+      wrap.innerHTML = '<p style="color:var(--muted);padding:12px;">没有匹配的原稿片段。</p>';
+      return;
+    }
+    wrap.innerHTML = rows.map(r => {
+      let t = escHtml(r.text);
+      if (q) {
+        const eq = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        t = t.replace(new RegExp(eq, 'g'), m => '<mark>' + m + '</mark>');
+      }
+      return '<div class="tr-line"><span class="tr-ts">' + r.ts + '</span><span>' + t + '</span></div>';
+    }).join('');
+  }
+
+  showQuote();
+  renderTranscript();
+</script>
+</body>
+</html>
