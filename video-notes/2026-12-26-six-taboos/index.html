@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>人生六條大忌 · 赛博落日互动笔记</title>
+<style>
+  :root {
+    --bg: #120924;
+    --card: #1d1036;
+    --card-2: #28164a;
+    --magenta: #ff2e93;
+    --sunset: #ff9e44;
+    --cyan: #00e5ff;
+    --gold: #ffd466;
+    --text: #fff5fc;
+    --muted: #cbbad9;
+    --border: rgba(255, 255, 255, 0.14);
+    --font-scale: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 15% 10%, rgba(255, 46, 147, 0.25), transparent 36%),
+      radial-gradient(circle at 86% 18%, rgba(255, 158, 68, 0.20), transparent 34%),
+      radial-gradient(circle at 50% 88%, rgba(0, 229, 255, 0.16), transparent 42%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: calc(16px * var(--font-scale));
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+  .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.08); z-index: 1000; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--magenta), var(--sunset), var(--cyan)); }
+  .topbar {
+    position: sticky; top: 4px; z-index: 900; backdrop-filter: blur(14px);
+    background: rgba(18, 9, 36, 0.84); border-bottom: 1px solid var(--border); padding: 10px 16px;
+  }
+  .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand {
+    font-weight: 900; font-size: 0.96rem;
+    background: linear-gradient(90deg, var(--magenta), var(--sunset), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: 0.2s ease;
+  }
+  .pill-btn:hover { transform: translateY(-1px); border-color: var(--cyan); color: var(--cyan); }
+  .pill-btn.primary { background: linear-gradient(135deg, var(--magenta), var(--sunset)); border-color: transparent; color: #fff; }
+  .font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .font-group button { background: var(--card-2); color: var(--text); border: none; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 700; }
+  .font-group button.active { background: var(--cyan); color: #051c24; }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 0; }
+  .hero {
+    border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 46, 147, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); margin-bottom: 24px; background: var(--card);
+  }
+  .hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .hero-body { padding: 24px 24px 26px; background: linear-gradient(180deg, rgba(29,16,54,0.95), rgba(18,9,36,0.99)); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge.mag { background: rgba(255,46,147,0.22); color: #ff99cb; border: 1px solid rgba(255,46,147,0.55); }
+  .badge.sun { background: rgba(255,158,68,0.2); color: #ffd09c; border: 1px solid rgba(255,158,68,0.55); }
+  .badge.cyn { background: rgba(0,229,255,0.16); color: #8af4ff; border: 1px solid rgba(0,229,255,0.45); }
+  h1 {
+    font-size: clamp(1.8rem, 4.2vw, 2.65rem); line-height: 1.2; font-weight: 900; margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff, var(--sunset), var(--magenta));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--cyan); }
+  .meta-line a { color: var(--gold); }
+
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 1.32rem; font-weight: 900; margin: 34px 0 14px; }
+  .sec-title .dot { width: 12px; height: 28px; border-radius: 6px; background: linear-gradient(180deg, var(--magenta), var(--sunset), var(--cyan)); }
+
+  .quote-card {
+    background: linear-gradient(135deg, #27134d, #1c0e38);
+    border: 1px solid rgba(255, 158, 68, 0.45);
+    border-radius: 20px; padding: 24px 22px; text-align: center;
+  }
+  .quote-text { font-size: clamp(1.08rem, 2.2vw, 1.32rem); font-weight: 800; color: var(--gold); min-height: 3.2em; display: flex; align-items: center; justify-content: center; }
+  .quote-src { color: var(--cyan); font-size: 0.86rem; margin-top: 8px; font-weight: 700; }
+  .quote-controls { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 640px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+  .tab-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 16px; padding: 11px 10px; cursor: pointer; font-weight: 800; transition: 0.2s ease;
+  }
+  .tab-btn .num { display: block; font-size: 0.72rem; opacity: 0.85; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--magenta), var(--sunset));
+    color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(255, 46, 147, 0.35);
+    transform: translateY(-2px);
+  }
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 42px rgba(0,0,0,0.4); }
+  .panel.active { display: block; }
+  .panel img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .panel-body { padding: 20px 22px 24px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .panel-head h3 { font-size: 1.4rem; font-weight: 900; color: var(--sunset); }
+  .panel-time { font-size: 0.84rem; color: var(--cyan); font-weight: 700; }
+  .motto {
+    margin-top: 12px; padding: 12px 16px; border-radius: 12px;
+    background: rgba(255, 46, 147, 0.14); border: 1px solid rgba(255, 46, 147, 0.45);
+    color: #ffb8dc; font-weight: 700;
+  }
+
+  /* Nine no argue grid */
+  .grid-9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 640px) { .grid-9 { grid-template-columns: repeat(2, 1fr); } }
+  .chip-card {
+    background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px; text-align: center;
+  }
+  .chip-card .who { font-size: 0.82rem; color: var(--cyan); font-weight: 700; }
+  .chip-card .what { font-size: 1rem; color: var(--gold); font-weight: 900; margin-top: 2px; }
+
+  .checklist { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 6px; border-bottom: 1px dashed rgba(255,255,255,0.12); cursor: pointer; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { width: 19px; height: 19px; margin-top: 4px; accent-color: var(--magenta); cursor: pointer; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  .check-stat { font-size: 0.88rem; color: var(--gold); font-weight: 700; margin-top: 8px; }
+
+  .quiz-box { background: var(--card); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: 22px; padding: 20px 22px; }
+  .q-item { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .q-item:last-of-type { border-bottom: none; }
+  .q-title { font-weight: 800; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    text-align: left; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 0.92rem;
+  }
+  .q-opt:hover { border-color: var(--sunset); }
+  .q-opt.selected { background: rgba(0, 229, 255, 0.18); border-color: var(--cyan); color: #9ff7ff; font-weight: 700; }
+  .quiz-result { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(255,46,147,0.16); border: 1px solid var(--magenta); display: none; }
+
+  .transcript-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .search-input { flex: 1 1 220px; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; outline: none; }
+  .transcript-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; max-height: 440px; overflow-y: auto; }
+  .transcript-wrap.collapsed { display: none; }
+  .tr-line { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 8px 4px; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 0.92rem; }
+  .tr-ts { color: var(--sunset); font-weight: 800; font-variant-numeric: tabular-nums; }
+  mark { background: var(--gold); color: #1b1300; border-radius: 4px; padding: 0 3px; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tag { font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--cyan); border: 1px solid var(--border); }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--cyan); color: #051c24; font-weight: 800;
+    padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">✦ 人生六條大忌 · 避坑指南</div>
+    <div class="top-actions">
+      <a class="pill-btn primary" href="https://www.facebook.com/share/v/1ECtFuKHCF/" target="_blank" rel="noopener">↗ Facebook 原视频</a>
+      <a class="pill-btn" href="#taboos">六大忌</a>
+      <a class="pill-btn" href="#matrix">九不争四不说</a>
+      <a class="pill-btn" href="#quiz">自测</a>
+      <a class="pill-btn" href="#transcript">逐字原稿</a>
+      <div class="font-group">
+        <button onclick="setFont(0.92, this)">A-</button>
+        <button onclick="setFont(1, this)" class="active">A</button>
+        <button onclick="setFont(1.12, this)">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <img src="./images/01_no_soft.jpg" alt="人生六条大忌封面：边界盾" />
+    <div class="hero-body">
+      <div class="badges">
+        <span class="badge mag">边界感 · 避坑</span>
+        <span class="badge sun">赛博落日洋红风</span>
+        <span class="badge cyn">02:58 · 完整校对稿</span>
+      </div>
+      <h1>《人生六條大忌，聽懂讓你少走彎路》</h1>
+      <p class="hero-sub">不心软、不依赖、不操心、九不争、四不说、三不过度 —— 用清醒的边界感守护自己，越来越好。</p>
+      <div class="meta-line">
+        <span>🎬 UP主：徐梅人生智慧</span>
+        <span>📅 归档日期：2026-12-26</span>
+        <span>🔗 <a href="https://www.facebook.com/share/v/1ECtFuKHCF/" target="_blank" rel="noopener">点击观看原视频</a></span>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec-title"><span class="dot"></span>清醒金句轮播</h2>
+  <section class="quote-card">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-src" id="quoteSrc"></div>
+    <div class="quote-controls">
+      <button class="pill-btn" onclick="prevQuote()">← 上一句</button>
+      <button class="pill-btn primary" onclick="copyQuote()">复制金句</button>
+      <button class="pill-btn" onclick="nextQuote()">下一句 →</button>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="taboos"><span class="dot"></span>六条人生大忌 · 图文拆解</h2>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('t1', this)"><span class="num">大忌 01</span>不要太心软</button>
+    <button class="tab-btn" onclick="switchTab('t2', this)"><span class="num">大忌 02</span>不期待靠山</button>
+    <button class="tab-btn" onclick="switchTab('t3', this)"><span class="num">大忌 03</span>不操心别人</button>
+    <button class="tab-btn" onclick="switchTab('t4', this)"><span class="num">大忌 04</span>人生九不争</button>
+    <button class="tab-btn" onclick="switchTab('t5', this)"><span class="num">大忌 05</span>人生四不说</button>
+    <button class="tab-btn" onclick="switchTab('t6', this)"><span class="num">大忌 06</span>三不过度</button>
+  </div>
+
+  <article class="panel active" id="panel-t1">
+    <img src="./images/01_no_soft.jpg" alt="大忌一：不要太心软" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>一、做人不要太心软</h3><span class="panel-time">⏱ 00:00 – 00:46</span></div>
+      <p>心软者命苦，懂事者委屈。你习惯性体谅所有人，却没有人体谅你的难；一辈子为别人让步，最后往往只换来得寸进尺、满身伤痕。</p>
+      <div class="motto">慈悲不分人，就是对自己的残忍；善良无尺度，就是对自我的消耗。该翻脸时翻脸，该断联时断联。</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-t2">
+    <img src="./images/02_self_mountain.jpg" alt="大忌二：不期待靠山" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>二、永远不要期待任何人成为你的靠山</h3><span class="panel-time">⏱ 00:46 – 01:02</span></div>
+      <p>人只会因为<strong>有价值</strong>而被爱，不会因为你缺爱而被爱。世界的本质是交换，关系的底色是互惠。</p>
+      <div class="motto">成为自己的山，拥有自己的光，这是成年人最大的清醒。</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-t3">
+    <img src="./images/03_let_go.jpg" alt="大忌三：不随便操心别人" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>三、不要随便操心别人（哪怕是亲人）</h3><span class="panel-time">⏱ 01:02 – 01:34</span></div>
+      <p>人很难被几句话叫醒，只有亲身经历过才会醒。苦口婆心反而被嫌多事，最后只气坏自己。做到<strong>不指点、不说教、不反驳、不好为人师</strong>。</p>
+      <div class="motto">放下助人情结，尊重他人命运。你同情谁，就会背负谁的命运。</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-t4">
+    <img src="./images/04_nine_no_argue.jpg" alt="大忌四：人生九不争" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>四、人生有「九不争」</h3><span class="panel-time">⏱ 01:34 – 01:52</span></div>
+      <p>把精力留给真正值得的事，不必在消耗情绪的关系里争输赢。</p>
+      <div class="motto">跟父母不争口舌 · 朋友不争面子 · 领导不争高低 · 小人不争道理 · 伴侣不争对错 · 亲戚不争穷富 · 贵人不争名望 · 孩子不争脾气 · 自己不争得失。</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-t5">
+    <img src="./images/05_four_no_say.jpg" alt="大忌五：人生四不说" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>五、人生「四不说」</h3><span class="panel-time">⏱ 01:52 – 02:34</span></div>
+      <p>不说太累、不说心里苦、不说自己穷、不说太富有。脆弱、困境与隐私要学会保护；你可以找真正信任的人倾诉，但不要毫无保留摊给所有人。</p>
+      <div class="motto">说得越多，暴露得越多。沉默不是心冷，而是一种边界。</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-t6">
+    <img src="./images/06_three_balance.jpg" alt="大忌六：三不过度" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>六、事/人/情「三不过度」</h3><span class="panel-time">⏱ 02:34 – 02:58</span></div>
+      <p><strong>事不能想太多</strong>（想太多心就乱了）· <strong>人不能看太轻</strong>（看太轻心就凉了）· <strong>情不能陷太深</strong>（陷太深心就痛了）。</p>
+      <div class="motto">人活一世，想开了就是幸福，想不开就是痛苦。对自己说一句：越来越好！</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title" id="matrix"><span class="dot"></span>「九不争 × 四不说」速查卡</h2>
+  <div class="grid-9">
+    <div class="chip-card"><div class="who">跟父母</div><div class="what">不争口舌</div></div>
+    <div class="chip-card"><div class="who">跟朋友</div><div class="what">不争面子</div></div>
+    <div class="chip-card"><div class="who">跟领导</div><div class="what">不争高低</div></div>
+    <div class="chip-card"><div class="who">跟小人</div><div class="what">不争道理</div></div>
+    <div class="chip-card"><div class="who">跟伴侣</div><div class="what">不争对错</div></div>
+    <div class="chip-card"><div class="who">跟亲戚</div><div class="what">不争穷富</div></div>
+    <div class="chip-card"><div class="who">跟贵人</div><div class="what">不争名望</div></div>
+    <div class="chip-card"><div class="who">跟孩子</div><div class="what">不争脾气</div></div>
+    <div class="chip-card"><div class="who">跟自己</div><div class="what">不争得失</div></div>
+  </div>
+  <div class="grid-9" style="grid-template-columns: repeat(4, 1fr); margin-top: 12px;">
+    <div class="chip-card" style="border-color:rgba(255,46,147,0.45);"><div class="who">不说</div><div class="what">太累</div></div>
+    <div class="chip-card" style="border-color:rgba(255,46,147,0.45);"><div class="who">不说</div><div class="what">心里苦</div></div>
+    <div class="chip-card" style="border-color:rgba(255,46,147,0.45);"><div class="who">不说</div><div class="what">自己穷</div></div>
+    <div class="chip-card" style="border-color:rgba(255,46,147,0.45);"><div class="who">不说</div><div class="what">太富有</div></div>
+  </div>
+
+  <h2 class="sec-title"><span class="dot"></span>每日避坑自检打卡</h2>
+  <section class="checklist" id="checklist">
+    <label class="check-item"><input type="checkbox" data-key="k1" /><span>拒绝了一次无理请求，善良守住了尺度。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="k2" /><span>把注意力放回提升自身价值，不指望别人救场。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="k3" /><span>忍住没对别人的选择说教，尊重对方命运。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="k4" /><span>避开了一次无意义的口舌之争（九不争）。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="k5" /><span>守住了隐私边界，没向外人倒苦水或炫富（四不说）。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="k6" /><span>今晚默念“想开了就是幸福，越来越好”。</span></label>
+    <div class="check-stat" id="checkStat">今日避坑进度：0 / 6</div>
+  </section>
+
+  <h2 class="sec-title" id="quiz"><span class="dot"></span>情景自测：你的「边界感清醒度」</h2>
+  <section class="quiz-box">
+    <div class="q-item" data-q="0">
+      <div class="q-title">1. 有人屡次占你便宜还装可怜，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">继续忍让心软，怕伤和气</button>
+        <button class="q-opt" data-score="1">心里不舒服，但还是勉强答应</button>
+        <button class="q-opt" data-score="2">果断亮明底线，必要时及时止损断联</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="1">
+      <div class="q-title">2. 亲戚朋友明明不听劝却反复踩坑，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">急得不行，苦口婆心非要叫醒他</button>
+        <button class="q-opt" data-score="1">简单提一句就停下来</button>
+        <button class="q-opt" data-score="2">放下助人情结，尊重对方命运</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="2">
+      <div class="q-title">3. 遇到完全讲不通道理的人抬杠，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">据理力争到底，必须赢回道理</button>
+        <button class="q-opt" data-score="1">生气但憋着走开</button>
+        <button class="q-opt" data-score="2">一笑而过，跟小人不争道理</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="3">
+      <div class="q-title">4. 最近手头紧或压力特别大，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">见人就诉苦、发朋友圈求安慰</button>
+        <button class="q-opt" data-score="1">偶尔在群里吐槽几句</button>
+        <button class="q-opt" data-score="2">不乱暴露脆弱，只与真正信任的人商量对策</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="4">
+      <div class="q-title">5. 你认为长久稳固的关系靠什么维系？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">我单方面掏心掏肺付出</button>
+        <button class="q-opt" data-score="1">看对方良心和运气</button>
+        <button class="q-opt" data-score="2">彼此有价值、懂互惠，有清晰边界</button>
+      </div>
+    </div>
+    <button class="pill-btn primary" onclick="calcQuiz()">查看测评结果</button>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+
+  <h2 class="sec-title" id="transcript"><span class="dot"></span>校对版完整逐字原稿（00:00 – 02:58）</h2>
+  <div class="transcript-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索关键词（如：心软、九不争、靠山、边界）" oninput="renderTranscript()" />
+    <button class="pill-btn primary" id="toggleTrBtn" onclick="toggleTranscript()">折叠原稿</button>
+  </div>
+  <div class="transcript-wrap" id="transcriptWrap"></div>
+
+  <div class="tags-row">
+    <span class="tag">#处世智慧</span>
+    <span class="tag">#人生感悟</span>
+    <span class="tag">#边界感</span>
+    <span class="tag">#修行</span>
+    <span class="tag">#视频笔记</span>
+    <span class="tag">#2026</span>
+  </div>
+</main>
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+  const quotes = [
+    { text: "慈悲不分人，就是对自己的残忍；善良无尺度，就是对自我的消耗。", src: "第一忌 · 不要太心软" },
+    { text: "世界的本质是交换，关系的底色是互惠，这是成年人最大的清醒。", src: "第二忌 · 不期待靠山" },
+    { text: "放下助人情结，尊重他人命运；你同情谁，就会背负谁的命运。", src: "第三忌 · 不操心别人" },
+    { text: "沉默不是心冷，而是一种边界。", src: "第五忌 · 人生四不说" },
+    { text: "事不能想太多，人不能看太轻，情不能陷太深。想开了就是幸福！", src: "第六忌 · 越来越好" }
+  ];
+  let qIdx = 0;
+  function showQuote() {
+    document.getElementById('quoteText').textContent = '“' + quotes[qIdx].text + '”';
+    document.getElementById('quoteSrc').textContent = '—— ' + quotes[qIdx].src + '（' + (qIdx+1) + '/' + quotes.length + '）';
+  }
+  function nextQuote() { qIdx = (qIdx + 1) % quotes.length; showQuote(); }
+  function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; showQuote(); }
+  function copyQuote() {
+    const txt = quotes[qIdx].text + ' —— ' + quotes[qIdx].src;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast('已复制金句！')).catch(() => fallbackCopy(txt));
+    } else fallbackCopy(txt);
+  }
+  function fallbackCopy(txt) {
+    const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta);
+    ta.select(); document.execCommand('copy'); document.body.removeChild(ta); toast('已复制金句！');
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1800);
+  }
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+  function setFont(scale, btn) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+    document.querySelectorAll('.font-group button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progressBar').style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100).toFixed(1) + '%';
+  });
+  const LS_KEY = 'six_taboos_checklist_v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) { saved = {}; }
+  function updateCheck() {
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    let done = 0;
+    boxes.forEach(b => {
+      const lbl = b.closest('.check-item');
+      if (b.checked) { done++; lbl.classList.add('done'); } else lbl.classList.remove('done');
+    });
+    document.getElementById('checkStat').textContent = '今日避坑进度：' + done + ' / ' + boxes.length + (done === boxes.length ? ' 🎉 边界感满分！' : '');
+  }
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(b => {
+    if (saved[b.dataset.key]) b.checked = true;
+    b.addEventListener('change', () => {
+      saved[b.dataset.key] = b.checked;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch (e) {}
+      updateCheck();
+    });
+  });
+  updateCheck();
+
+  const ans = {};
+  document.querySelectorAll('.q-item').forEach(item => {
+    const q = item.dataset.q;
+    item.querySelectorAll('.q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        item.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected'); ans[q] = Number(opt.dataset.score);
+      });
+    });
+  });
+  function calcQuiz() {
+    if (Object.keys(ans).length < 5) { toast('请先答完 5 题再查看结果'); return; }
+    const s = Object.values(ans).reduce((a, b) => a + b, 0);
+    const box = document.getElementById('quizResult');
+    let t, d;
+    if (s >= 8) { t = '👑 人间清醒 · 边界感王者（' + s + ' / 10）'; d = '你非常懂得保护自己，不乱消耗、不盲目讨好，继续保持，越来越好！'; }
+    else if (s >= 5) { t = '✨ 稳步觉醒中（' + s + ' / 10）'; d = '你已经有不错的选择性善良与分寸感，偶尔在亲近关系里再多留一点空间会更轻松。'; }
+    else { t = '💡 心太软预警（' + s + ' / 10）'; d = '你很容易把委屈往肚子里咽，建议收藏「九不争 × 四不说」，从今天起练一次温和而坚定地说“不”。'; }
+    box.innerHTML = '<strong style="color:var(--gold);">' + t + '</strong><p style="margin-top:6px;">' + d + '</p>';
+    box.style.display = 'block';
+  }
+
+  const trData = [{"ts": "00:00", "sec": "t1", "text": "千万不能犯的六条人生大忌，一条都不要去做。如果你一旦犯了这些大忌，那你很有可能会变得很悲惨，点赞收藏起来，时刻提醒自己。"}, {"ts": "00:12", "sec": "t1", "text": "第一，做人不要太心软。你要记住：心软者命苦，懂事者委屈，太过善良的人本身就是一种错误。"}, {"ts": "00:22", "sec": "t1", "text": "你习惯性地体谅所有的人，但是没有人体谅你的难，没人珍惜你的好。你一辈子都在为别人着想、为别人让步，最后换来的只有得寸进尺、满身伤痕。"}, {"ts": "00:35", "sec": "t1", "text": "牢记这句狠人真言：慈悲不分人，就是对自己的残忍；善良无尺度，就是对自我的消耗。该翻脸时翻脸，该断联时断联。"}, {"ts": "00:46", "sec": "t2", "text": "第二，永远不要期待任何人能成为你的靠山。人只会因为有价值而被爱，不会因为你缺爱而被爱。世界的本质是交换，关系的底色是互惠，这是成年人最大的清醒。"}, {"ts": "01:02", "sec": "t3", "text": "第三，不要随便操心别人，哪怕对方是你的亲人。一个人多年形成的认知，不是你几句话就能改变的。人是很难被叫醒的，只有自己亲身经历过才能够醒来。"}, {"ts": "01:16", "sec": "t3", "text": "你苦口婆心，对方嫌你多事，最后只会气坏自己。不指点、不说教、不反驳、不好为人师，因为聪明的人不用教，愚蠢的人教不会。"}, {"ts": "01:28", "sec": "t3", "text": "放下助人情结，尊重他人命运。你同情谁，就会背负谁的命运。"}, {"ts": "01:34", "sec": "t4", "text": "第四，人生有「九不争」：跟父母不争口舌，跟朋友不争面子，跟领导不争高低，跟小人不争道理，跟伴侣不争对错，跟亲戚不争穷富，跟贵人不争名望，跟孩子不争脾气，跟自己不争得失。"}, {"ts": "01:52", "sec": "t5", "text": "第五，人生「四不说」：不说太累，不说心里苦，不说自己穷，不说太富有。"}, {"ts": "02:00", "sec": "t5", "text": "人越成熟，话反而越少。不是没有故事，而是知道不是所有故事都值得讲给别人听；尤其是自己的脆弱、困境和隐私，更要懂得保护。"}, {"ts": "02:10", "sec": "t5", "text": "你可以找真正信任的人倾诉，但不要把自己的生活毫无保留地摊在所有人面前，因为不是所有人都希望你过得好，也不是所有人都有能力理解你的经历。"}, {"ts": "02:24", "sec": "t5", "text": "有时候说得越多，暴露得越多。而真正有智慧的人懂得给自己的生活留一点空间。沉默不是心冷，而是一种边界。"}, {"ts": "02:34", "sec": "t6", "text": "第六，事不能想太多，想太多心就乱了；人不能看太轻，看太轻心就凉了；情不能陷太深，陷太深心就痛了。"}, {"ts": "02:48", "sec": "t6", "text": "人活一世，想开了就是幸福，想不开就是痛苦。如果你觉得这些话对你有用，再对自己说一句话：越来越好。"}];
+  function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function toggleTranscript() {
+    const w = document.getElementById('transcriptWrap');
+    const b = document.getElementById('toggleTrBtn');
+    w.classList.toggle('collapsed');
+    b.textContent = w.classList.contains('collapsed') ? '展开原稿' : '折叠原稿';
+  }
+  function renderTranscript() {
+    const q = (document.getElementById('searchInput').value || '').trim();
+    const wrap = document.getElementById('transcriptWrap');
+    const rows = trData.filter(r => !q || r.text.includes(q));
+    if (!rows.length) { wrap.innerHTML = '<p style="color:var(--muted);padding:12px;">没有匹配的原稿片段。</p>'; return; }
+    wrap.innerHTML = rows.map(r => {
+      let t = escHtml(r.text);
+      if (q) {
+        const eq = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        t = t.replace(new RegExp(eq, 'g'), m => '<mark>' + m + '</mark>');
+      }
+      return '<div class="tr-line"><span class="tr-ts">' + r.ts + '</span><span>' + t + '</span></div>';
+    }).join('');
+  }
+  showQuote();
+  renderTranscript();
+</script>
+</body>
+</html>
