@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>若以色见我，以音声求我（金刚经）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Serif SC",serif;line-height:1.85;padding:0;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+.hero{padding:48px 34px;border-radius:20px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.3;margin-bottom:12px}
+.hero .sub{font-size:16px;opacity:.9}
+.meta{margin-top:16px;font-size:13px;opacity:.75}
+.video-box{border-radius:16px;overflow:hidden;margin:24px 0 32px;background:#000;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.video-box video{width:100%;max-height:540px;display:block}
+.card{border-radius:16px;padding:26px 28px;margin-bottom:22px}
+.card h2{font-size:21px;margin-bottom:14px}
+.card h3{font-size:17px;margin:14px 0 8px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gf-fig{margin:22px 0}
+.gf-frame img{width:100%;border-radius:14px;display:block;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.gf-placeholder{flex-direction:column;gap:8px;padding:20px;border-radius:14px;border:1.5px dashed rgba(128,128,128,.45);background:rgba(128,128,128,.08)}
+.gf-ph-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.gf-ph-title{font-weight:700;font-size:15px}
+.gf-ph-style{font-size:13px;opacity:.85}
+.gf-prompt{white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px;line-height:1.55;padding:12px;border-radius:8px;background:rgba(0,0,0,.12);max-height:150px;overflow:auto}
+.gf-copy{align-self:flex-start;padding:7px 14px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;background:#2563eb;color:#fff}
+figcaption{font-size:12.5px;opacity:.75;margin-top:8px;text-align:center}
+blockquote{padding:16px 20px;border-left:4px solid currentColor;border-radius:0 10px 10px 0;margin:14px 0;font-size:16px;background:rgba(128,128,128,.08)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left;vertical-align:top}
+.chk-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:8px;background:rgba(128,128,128,.07);transition:.2s}
+.chk-item.checked{opacity:.58;text-decoration:line-through}
+.chk-box{width:22px;height:22px;border:2px solid currentColor;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:13px}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.flip-card{perspective:900px;cursor:pointer;min-height:170px}
+.flip-inner{position:relative;width:100%;height:170px;transition:transform .55s;transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.flip-back{transform:rotateY(180deg)}
+.footer{text-align:center;font-size:12.5px;opacity:.65;margin-top:40px}
+body{background:#0f1218;color:#ede9e0}.hero{background:linear-gradient(135deg,#1d2330,#3d3320);border:1px solid #c9a85c;color:#fdf6e3}.card{background:#181d26;border:1px solid rgba(201,168,92,.25)}
+
+.transcript-card{margin-top:26px;border-radius:16px;padding:24px 28px;background:rgba(128,128,128,.07);border:1px solid rgba(128,128,128,.25)}
+.transcript-card details summary{cursor:pointer;font-size:19px;font-weight:700;padding:4px 0;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.transcript-card details summary::-webkit-details-marker{display:none}
+.ts-badge{font-size:12px;opacity:.75;font-weight:400;padding:2px 10px;border-radius:999px;background:rgba(128,128,128,.18)}
+.ts-body{margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.2);font-size:15px;line-height:1.95}
+.ts-body p{margin-bottom:14px;text-align:justify}
+.ts-body .ts-sec{font-weight:700;font-size:15.5px;margin:18px 0 8px;padding:4px 10px;border-left:3px solid currentColor;background:rgba(128,128,128,.1);border-radius:0 6px 6px 0}
+.ts-time{font-family:Consolas,monospace;font-size:12px;opacity:.6;margin-right:6px}
+.ts-actions{display:flex;gap:10px;margin:12px 0 4px}
+.ts-btn{padding:6px 14px;border:none;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:600;background:#475569;color:#fff}
+
+
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px;background:rgba(128,128,128,.18)}
+.story-card{border-radius:14px;padding:18px 20px;margin:14px 0;background:rgba(128,128,128,.08);border-left:4px solid currentColor}
+.story-card h3{margin:0 0 8px;font-size:17px}
+.step-list{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.step-row{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:rgba(128,128,128,.07)}
+.step-num{min-width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:rgba(212,175,55,.22)}
+.callout{padding:14px 18px;border-radius:12px;margin:14px 0;background:rgba(128,128,128,.1);font-size:14.5px}
+.ill-card{border-radius:14px;padding:18px 20px;margin:14px 0;background:rgba(128,128,128,.06);border:1px solid rgba(128,128,128,.2)}
+.ill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px;font-size:14px}
+.ill-box{padding:10px 12px;border-radius:10px;background:rgba(128,128,128,.08)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>若以色见我，以音声求我（金刚经）</h1>
+    <div class="sub">念佛學佛行佛 · 愿你拥有不被世俗定义的强大力</div>
+    <div class="meta">来源：Facebook · 如是海叔 / 念佛學佛行佛 ｜ 时长 4:09 ｜ 风格：玄墨金光 · 破相极简画册风</div>
+  </header>
+  <div class="video-box">
+    <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+  </div>
+  
+<div class="card">
+  <h2>一、经文两层真义：为什么 90% 的人只听懂皮毛？</h2>
+  <blockquote><strong>「若以色见我，以音声求我，是人行邪道，不能见如来。」</strong><br>——《金刚经》</blockquote>
+  <div class="grid-2">
+    <div class="ill-box"><h3>第一层：破形式（入门）</h3><p>别执着寺院泥塑金身、读诵念唱的仪轨外壳，更别把拜佛当交换欲望的筹码（求财求名求利）。越抓外在形象，离觉悟越远。</p></div>
+    <div class="ill-box"><h3>第二层：破定义（核心）</h3><p><strong>「色」</strong>＝职位、存款、车房、品牌等一切有形包装；<br><strong>「音声」</strong>＝他人评价、社会标准、世俗成功模板。把定义自己的权力双手奉给外界，就是背叛本心。</p></div>
+  </div>
+  <div class="callout"><strong>什么是「见如来」？</strong>如来不是殿堂里的塑像，是<strong>「如其本来」</strong>——剥掉所有身份、财富与评价标签后，那个不增不减、不垢不净、一直静静看着你演完人生戏却不随剧情起伏的本来面目。</div>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/00_img.jpg" alt="剥离标签后的金光本心"></div><figcaption>剥离标签后的金光本心 · <em>敦煌飞天金线风</em></figcaption></figure>
+
+<div class="card">
+  <h2>二、三招落地心法：升级你与世界的关系</h2>
+  <p>《金刚经》从不是叫你躺平或放弃生活，而是教你换一种清醒的关系去赚钱、去生活、去相处：</p>
+  <div class="step-list">
+    <div class="step-row"><div class="step-num">1</div><div><strong>物是工具，不是你</strong><br>车房名利是使用的工具，职位身份是扮演的角色。它们便利人生，却定义不了你的价值。得失可以有情绪波动，但别动摇根本——这道缝隙，就是心灵自由的呼吸口。</div></div>
+    <div class="step-row"><div class="step-num">2</div><div><strong>评价如天气，不定义天空</strong><br>赞美是晴天，享受就好，别以为太阳因你升起；诋毁是雨天，避一避就好。外界声音来来去去，永远碰不到你内心那片辽阔晴空。</div></div>
+    <div class="step-row"><div class="step-num">3</div><div><strong>法是舟楫，不是枷锁</strong><br>学经典、悟智慧，是为度己度人，不是为了炫耀学识、轻视他人，更不是用道理反过来捆绑自己。</div></div>
+  </div>
+  <blockquote>像渴了喝海水，越向外求安全感越渴。你本自具足，不必外求——全世界赞美不令你狂，全世界诋毁不令你垮。</blockquote>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/01_img.jpg" alt="镜面天空与云雨"></div><figcaption>镜面天空与云雨 · <em>超现实光影镜面风</em></figcaption></figure>
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/02_img.jpg" alt="本自具足的静水空舟"></div><figcaption>本自具足的静水空舟 · <em>日系侘寂木版画风</em></figcaption></figure>
+
+  <div class="transcript-card" id="full-transcript">
+  <details open>
+    <summary><span>📜 完整逐字原稿（一字不漏 · 含时间戳）</span><span class="ts-badge">点击收起/展开 · 4:09</span></summary>
+    <div class="ts-actions">
+      <button class="ts-btn" onclick="copyText('ts-raw-content', this)">一键复制全文原稿</button>
+      <a class="ts-btn" style="text-decoration:none;display:inline-block" href="逐字原稿.txt" download>下载 逐字原稿.txt</a>
+    </div>
+    <div class="ts-body" id="ts-raw-content">
+      <div class="ts-sec">开篇：90% 的人只听懂了皮毛</div>
+<p><span class="ts-time">[00:00]</span>《金刚经》里面有一句极狠的话，很多人都听过，但 90% 的人只听懂了皮毛。真正能救你于焦虑、自卑、无尽内耗的，是它藏在文字背后的真义，不说破，你可能一辈子都悟不透。搞懂它，等于按下你烦恼的总开关。这句话就是：「若以色见我，以音声求我，是人行邪道，不能见如来。」</p>
+<div class="ts-sec">第一层：破除拜佛与仪轨的形式执着</div>
+<p><span class="ts-time">[00:30]</span>先讲第一层，这是佛陀给众生最清醒的一棒。别执着寺院里的泥塑金身，别困在读诵念唱的形式，更别把拜佛当成交换欲望的筹码——求财、求名、求利，越是执着外在形象，离觉悟越远。但这只是入门。</p>
+<div class="ts-sec">第二层：拆透「色」与「音声」的真正含义</div>
+<p><span class="ts-time">[00:50]</span>最扎心、最治愈的，是这最核心的第二层：要拆透「色」与我、「音声」与求。这里的「色」不只是容颜，而是一切有形之物——你的职位、存款、车子、房子、衣着品牌。我们太习惯用这些包装自我，以为贴满标签就更有价值，拼命粉刷外壳，却忘了滋养真正的自己。</p>
+<p><span class="ts-time">[01:18]</span>这里的「音声」是他人的评价、社会的标准、世俗的成功模板。别人夸你就飘，别人贬你就崩，刷到几句焦虑文案就彻夜难眠——这就是「以音声求我」，把定义自己的权利双手奉给了外界。佛陀说这是「人行邪道」，不是骂你走错路，是心疼你背叛了自己的本心，永远见不到那个不生不灭的本来面目。</p>
+<div class="ts-sec">什么是「见如来」？</div>
+<p><span class="ts-time">[01:45]</span>什么是「见如来」？如来不是殿堂里的塑像，是「如其本来」，是你剥掉身份、财富、评价后，那个纯粹、清净、自由的本质。它不增不减，不垢不净；你得意时它不大，失意时它不小，赞美不增光，诋毁不减色。它一直静静看着你演完人生这场戏，不随剧情起伏。</p>
+<div class="ts-sec">三招落地心法：升级你与世界的关系</div>
+<p><span class="ts-time">[02:10]</span>有人会问：我要生活、要养家，难道要放弃一切吗？《金刚经》从不是叫你躺平，而是升级你和世界的关系。送你三招落地心法，立即可用：</p>
+<p><span class="ts-time">[02:23]</span>第一，物是工具，不是你。努力赚钱、好好生活都没错，但心里要清晰：车房名利是你使用的工具，职位身份是你扮演的角色。它们便利你的人生，却定义不了你的价值。得失可以情绪波动，但别动摇根本。这道缝隙，就是你心灵自由的呼吸口。</p>
+<p><span class="ts-time">[02:47]</span>第二，评价如天气，不定义天空。他人赞美是晴天，享受就好，别以为太阳因你升起；他人诋毁是雨天，避一避就好。别把自己当成云雨，外界的声音来来去去，影响心情，却永远触碰不到你内心那片辽阔晴空——那就是你的如来。</p>
+<p><span class="ts-time">[03:11]</span>第三，法是舟楫，不是枷锁。学习经典、领悟智慧，是为度己度人，不是为了炫耀学识、轻视他人，更不是用道理捆绑自己。智慧是用来解脱的，不是用来制造新的执念。</p>
+<div class="ts-sec">结尾：本自具足，不必外求</div>
+<p><span class="ts-time">[03:28]</span>佛家有云：「凡所有相，皆是虚妄；若见诸相非相，即见如来。」我们痛苦，是因为总向外求安全感，向名利要价值，向评价要认可——像渴了喝海水，越喝越渴。《金刚经》告诉你：你本自具足，不必外求。当你不再以「色」证明自己，再多名利困不住你，再清贫定义不了你；当你不再以「音声」肯定自己，全世界赞美不令你狂，全世界诋毁不令你垮。这才是真正的强大，真正的觉醒，真正的见如来，真正的见自己。</p>
+
+    </div>
+  </details>
+</div>
+  <div class="footer">义乐华小 · 个人知识库 HTML 典藏版 · 2026-12-20</div>
+</div>
+
+<script>
+function copyText(id, btn){
+  const el = document.getElementById(id);
+  const txt = el ? el.innerText : '';
+  navigator.clipboard.writeText(txt).then(()=>{
+    const old = btn.innerText; btn.innerText='已复制 ✓';
+    setTimeout(()=>btn.innerText=old, 1600);
+  });
+}
+function toggleCheck(el){
+  el.classList.toggle('checked');
+  const box = el.querySelector('.chk-box');
+  if(box) box.innerText = el.classList.contains('checked') ? '✓' : '';
+}
+</script>
+
+</body>
+</html>
