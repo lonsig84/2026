@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>抗发炎的方法，就在生活的小细节里 · 瑞士生物医学杂志</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f7f8;
+      --bg-card: rgba(255, 255, 255, 0.82);
+      --bg-elev: rgba(244, 249, 250, 0.9);
+      --text: #0f2027;
+      --muted: #4b616a;
+      --soft: #758b94;
+      --primary: #0f766e;       /* 深青医学绿 */
+      --primary-soft: rgba(15, 118, 110, 0.11);
+      --accent: #d97706;        /* 警示琥珀 */
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.09);
+      --border: rgba(15, 32, 39, 0.1);
+      --border-strong: rgba(15, 32, 39, 0.18);
+      --shadow: 0 18px 46px rgba(15, 32, 39, 0.07);
+      --shadow-h: 0 26px 62px rgba(15, 32, 39, 0.13);
+      --glow1: rgba(15, 118, 110, 0.14);
+      --glow2: rgba(14, 165, 233, 0.12);
+      --glow3: rgba(217, 119, 6, 0.08);
+    }
+    html[data-theme="dark"] {
+      --bg: #081216;
+      --bg-card: rgba(14, 28, 34, 0.82);
+      --bg-elev: rgba(18, 36, 44, 0.86);
+      --text: #e7f1f4;
+      --muted: #9eb6bf;
+      --soft: #6f8993;
+      --primary: #2dd4bf;
+      --primary-soft: rgba(45, 212, 191, 0.13);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --border: rgba(231, 241, 244, 0.11);
+      --border-strong: rgba(231, 241, 244, 0.22);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+      --shadow-h: 0 30px 72px rgba(0, 0, 0, 0.6);
+      --glow1: rgba(45, 212, 191, 0.12);
+      --glow2: rgba(56, 189, 248, 0.12);
+      --glow3: rgba(245, 158, 11, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.35s ease, color 0.3s ease;
+    }
+    body::before {
+      content: "";
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 12% 10%, var(--glow1), transparent 44%),
+        radial-gradient(circle at 88% 22%, var(--glow2), transparent 42%),
+        radial-gradient(circle at 50% 88%, var(--glow3), transparent 48%);
+    }
+    .wrap { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 22px 92px; }
+
+    /* 顶部悬浮玻璃栏 */
+    .topbar {
+      position: sticky; top: 14px; z-index: 40;
+      max-width: 1140px; margin: 14px auto 0; padding: 10px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      border-radius: 999px;
+      background: var(--bg-card); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; font-size: 14px; }
+    .dot-logo {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--primary), #0284c7);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 14px; box-shadow: 0 6px 14px rgba(15, 118, 110, 0.25);
+    }
+    .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav a, .pill {
+      font-size: 12.5px; padding: 6px 13px; border-radius: 999px;
+      color: var(--muted); text-decoration: none; border: 1px solid transparent;
+      background: transparent; cursor: pointer; font-family: inherit; transition: all 0.2s ease;
+    }
+    .nav a:hover, .pill:hover { color: var(--text); background: var(--primary-soft); border-color: var(--border); }
+
+    /* Hero */
+    .hero {
+      margin-top: 34px; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 34px; align-items: center;
+      padding: 38px; border-radius: 28px;
+      background: var(--bg-card); backdrop-filter: blur(22px);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 14px;
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 2px; background: var(--primary); border-radius: 2px; }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; line-height: 1.22; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .hero h1 span { color: var(--primary); }
+    .lead { font-size: 15px; color: var(--muted); margin-bottom: 22px; max-width: 540px; }
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .kpi {
+      padding: 12px 14px; border-radius: 16px;
+      background: var(--bg-elev); border: 1px solid var(--border);
+    }
+    .kpi strong { display: block; font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.15; }
+    .kpi.warn strong { color: var(--accent); }
+    .kpi small { font-size: 11.5px; color: var(--soft); }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 10px 20px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none;
+      border: 1px solid var(--border-strong); transition: all 0.2s ease; font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    html[data-theme="dark"] .btn-primary { color: #05201e; }
+    .btn-ghost { background: transparent; color: var(--text); }
+
+    .art {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--bg-elev);
+    }
+    .art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+    .art:hover img { transform: scale(1.03); }
+    .art-caption {
+      position: absolute; bottom: 10px; left: 10px; right: auto;
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: rgba(8, 18, 22, 0.68); color: #f1f7f8; backdrop-filter: blur(8px);
+    }
+
+    /* 区块标题 */
+    .sec-head { margin: 58px 0 22px; display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .sec-head h2 { font-size: clamp(21px, 2.8vw, 28px); font-weight: 800; letter-spacing: -0.01em; }
+    .sec-head p { font-size: 13px; color: var(--muted); }
+
+    /* 视频剧场 */
+    .panel {
+      padding: 24px; border-radius: 24px;
+      background: var(--bg-card); backdrop-filter: blur(20px);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+    }
+    .video-grid { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 22px; }
+    video { width: 100%; border-radius: 16px; background: #071014; aspect-ratio: 16 / 9; display: block; }
+    .chap-list { display: flex; flex-direction: column; gap: 8px; }
+    .chap-btn {
+      display: flex; align-items: center; gap: 10px; padding: 11px 14px; text-align: left;
+      border-radius: 12px; border: 1px solid var(--border); background: transparent;
+      color: var(--text); cursor: pointer; font-family: inherit; transition: all 0.2s ease;
+    }
+    .chap-btn:hover { background: var(--primary-soft); border-color: var(--primary); transform: translateX(3px); }
+    .chap-time { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+
+    /* 交互切换：急性 vs 慢性发炎 */
+    .seg { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--bg-elev); border: 1px solid var(--border); margin-bottom: 16px; }
+    .seg button {
+      border: none; background: transparent; padding: 7px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; font-family: inherit; transition: all 0.2s;
+    }
+    .seg button.active { background: var(--primary); color: #fff; }
+    html[data-theme="dark"] .seg button.active { color: #05201e; }
+
+    /* 2 列杂志卡片 */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .card {
+      border-radius: 24px; padding: 22px;
+      background: var(--bg-card); backdrop-filter: blur(20px);
+      border: 1px solid var(--border); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px;
+      transition: transform 0.26s ease, box-shadow 0.26s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-h); }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .tag {
+      font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--border);
+    }
+    .tag.amber { background: var(--accent-soft); color: var(--accent); }
+    .card h3 { font-size: 19.5px; font-weight: 800; line-height: 1.3; }
+    .card p, .card li { font-size: 14px; color: var(--muted); }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+    .chain-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .chain {
+      padding: 11px 13px; border-radius: 14px; background: var(--danger-soft); border: 1px solid rgba(220,38,38,0.16);
+      font-size: 12.8px; color: var(--text);
+    }
+    .chain b { color: var(--danger); display: block; margin-bottom: 2px; }
+
+    /* 今日抗发炎 5 项打卡 */
+    .habit-bar { display: grid; grid-template-columns: auto 1fr; gap: 26px; align-items: center; }
+    .ring { position: relative; width: 92px; height: 92px; flex-shrink: 0; }
+    .ring svg { transform: rotate(-90deg); width: 92px; height: 92px; }
+    .ring circle.bg { fill: none; stroke: var(--border-strong); stroke-width: 7; }
+    .ring circle.fg { fill: none; stroke: var(--primary); stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset 0.4s ease; }
+    .ring-txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 800; font-size: 19px; line-height: 1; }
+    .ring-txt small { font-size: 10.5px; color: var(--soft); font-weight: 500; margin-top: 3px; }
+    .habit-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .habit-btn {
+      padding: 9px 15px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      border: 1px solid var(--border-strong); background: transparent; color: var(--text);
+      cursor: pointer; font-family: inherit; transition: all 0.2s ease;
+    }
+    .habit-btn:hover { background: var(--primary-soft); }
+    .habit-btn.done { background: var(--primary); color: #fff; border-color: var(--primary); }
+    html[data-theme="dark"] .habit-btn.done { color: #05201e; }
+
+    /* 耶鲁研究高亮块 */
+    .study-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+    .study-stat { padding: 14px; border-radius: 16px; background: var(--primary-soft); border: 1px solid var(--border); text-align: center; }
+    .study-stat strong { display: block; font-size: 20px; font-weight: 800; color: var(--primary); }
+    .study-stat span { font-size: 12px; color: var(--muted); }
+
+    /* 折叠逐字原稿 */
+    details.tx summary {
+      cursor: pointer; list-style: none; font-size: 15px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; padding: 6px 2px;
+    }
+    details.tx summary::-webkit-details-marker { display: none; }
+    .tx-body {
+      margin-top: 14px; white-space: pre-wrap; font-size: 13.6px; color: var(--muted);
+      line-height: 1.88; padding: 18px; border-radius: 16px; background: var(--bg-elev);
+      border: 1px solid var(--border); max-height: 440px; overflow-y: auto;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--text); color: var(--bg); padding: 9px 18px; border-radius: 999px;
+      font-size: 12.5px; opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer { text-align: center; margin-top: 64px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--soft); }
+    @media (max-width: 900px) {
+      .hero, .video-grid, .grid-2, .habit-bar { grid-template-columns: 1fr; }
+      .kpi-strip, .study-grid, .chain-grid { grid-template-columns: 1fr; }
+      .topbar { border-radius: 18px; flex-wrap: wrap; justify-content: center; }
+      .habit-bar { justify-items: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="dot-logo">🧬</span><span>抗发炎生活医学特辑</span></a>
+    <nav class="nav">
+      <a href="#video">原片剧场</a>
+      <a href="#science">机制与研究</a>
+      <a href="#habits">日常抗炎</a>
+      <a href="#yale">七八分饱</a>
+      <a href="#transcript">逐字原稿</a>
+      <button class="pill" id="themeBtn" type="button">🌙 深海青暗色</button>
+    </nav>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Swiss BioMed Editorial · 再生醫學-黃鼎殷醫師</div>
+        <h1>抗发炎的方法，<br/>就在生活的<span>小细节里</span></h1>
+        <p class="lead">
+          长期慢性发炎像「温水煮青蛙」，甚至可能唤醒休眠癌细胞。结合 <strong>PNAS</strong>、<strong>IARC</strong> 与<strong>耶鲁医学院《Nature Aging》</strong>研究，带你用 5 个日常小习惯给免疫系统降降温、逆转老化路径。
+        </p>
+        <div class="kpi-strip">
+          <div class="kpi warn"><strong>1 / 6</strong><small>全球癌症与感染发炎相关</small></div>
+          <div class="kpi"><strong>-14%</strong><small>每日轻减热量（约 7–8 分饱）</small></div>
+          <div class="kpi"><strong>&gt; 6 / 12</strong><small>核心老化路径被显著抑制</small></div>
+        </div>
+        <div class="btn-row">
+          <a href="#yale" class="btn btn-primary">🥗 看核心秘诀：七八分饱</a>
+          <a href="#habits" class="btn btn-ghost">✅ 今日抗发炎打卡</a>
+        </div>
+      </div>
+      <div class="art">
+        <img src="./images/00_img.jpg" alt="抗发炎生活医学封面" />
+        <span class="art-caption">电影级自然晨光静物写实摄影风</span>
+      </div>
+    </section>
+
+    <!-- 视频剧场 -->
+    <div class="sec-head" id="video">
+      <div><h2>原片剧场 · 点击章节直达</h2><p>点击右侧时间点，跳转观看对应医学解析（时长 03:34）</p></div>
+    </div>
+    <section class="panel video-grid">
+      <div>
+        <div style="border-radius:16px;padding:34px 22px;text-align:center;background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:230px;"><div style="font-size:36px;">🎬</div><div style="font-size:18px;font-weight:800;">原片视频（离线不占云端空间）</div><p style="font-size:13px;color:var(--muted);max-width:340px;">为保持手帐秒开流畅，未上传 .mp4 视频本体。可点下方前往原片观看。</p><a href="https://www.facebook.com/share/v/193YtZkF5s/" target="_blank" class="btn btn-primary">🔗 前往 Facebook 原片</a></div>
+      </div>
+      <div class="chap-list" id="chapList"></div>
+    </section>
+
+    <!-- 核心机制与研究 -->
+    <div class="sec-head" id="science">
+      <div><h2>为什么慢性发炎如此危险？</h2><p>两项权威研究揭示发炎与复发、癌变的深层关联</p></div>
+    </div>
+    <section class="grid-2">
+      <article class="card">
+        <div class="card-meta"><span class="tag amber">01 · 温水煮青蛙</span><span class="tag">3D 精密医学显微渲染风</span></div>
+        <div class="art">
+          <img src="./images/01_img.jpg" alt="慢性发炎与休眠癌细胞显微渲染" />
+          <span class="art-caption">3D Biomedical Microscopy</span>
+        </div>
+        <h3>潜伏的火苗：唤醒休眠癌细胞</h3>
+        <div class="seg" role="tablist">
+          <button type="button" class="active" data-mode="chronic">慢性发炎（危险）</button>
+          <button type="button" data-mode="acute">急性发炎（警报）</button>
+        </div>
+        <p id="inflamDesc">
+          不像急性发炎那样剧烈，慢性发炎像<strong>温水煮青蛙</strong>，悄无声息持续损伤细胞并破坏修复机制。<strong>《美国国家科学院院刊》（PNAS）</strong>指出：发炎会唤醒潜伏在其他器官里的<strong>休眠癌细胞</strong>，即使原病灶已切除，仍可能引发复发与远端转移。
+        </p>
+      </article>
+
+      <article class="card">
+        <div class="card-meta"><span class="tag amber">02 · IARC 数据</span><span class="tag">复古解剖科学插画风</span></div>
+        <div class="art">
+          <img src="./images/02_img.jpg" alt="四大器官慢性发炎转化链插画" />
+          <span class="art-caption">Vintage Anatomical Engraving</span>
+        </div>
+        <h3>1/6 癌症与感染发炎有关</h3>
+        <p>国际癌症研究机构（IARC）指出，全球约六分之一癌症由细菌/病毒感染引起的慢性发炎诱发，促使细胞异常增生：</p>
+        <div class="chain-grid">
+          <div class="chain"><b>🫁 支气管炎 → 肺癌</b>抽烟长期刺激气道黏膜</div>
+          <div class="chain"><b>🫃 胃炎 → 胃癌</b>慢性胃黏膜损伤与修复失衡</div>
+          <div class="chain"><b>🌀 溃疡性大肠炎 → 大肠癌</b>肠道长期反复发炎</div>
+          <div class="chain"><b>🫀 慢性肝炎 → 肝癌</b>肝细胞持续受损纤维化</div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 基础 4 招 + 打卡环 -->
+    <div class="sec-head" id="habits">
+      <div><h2>生活里的抗发炎处方 · 今日打卡</h2><p>点击标签记录今天做到的习惯，进度环自动保存</p></div>
+    </div>
+    <section class="panel habit-bar" style="margin-bottom:22px;">
+      <div class="ring">
+        <svg viewBox="0 0 92 92">
+          <circle class="bg" cx="46" cy="46" r="39" />
+          <circle class="fg" id="ringFg" cx="46" cy="46" r="39" stroke-dasharray="245.04" stroke-dashoffset="245.04" />
+        </svg>
+        <div class="ring-txt"><span id="ringVal">0/5</span><small>今日抗炎</small></div>
+      </div>
+      <div>
+        <h3 style="font-size:18px;font-weight:800;">✨ 每天守住这 5 件小事，给免疫系统降降温</h3>
+        <div class="habit-chips" id="habitChips"></div>
+      </div>
+    </section>
+
+    <section class="grid-2" id="yale">
+      <article class="card">
+        <div class="card-meta"><span class="tag">03 · 日常基础 4 招</span><span class="tag">日系温暖水彩绘本风</span></div>
+        <div class="art">
+          <img src="./images/03_img.jpg" alt="日常四招抗发炎水彩插画" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:18px;text-align:center;background:linear-gradient(135deg,var(--primary-soft),var(--accent-soft));color:var(--muted);font-size:13px;"><strong style="color:var(--text);">🌿 日常 4 招水彩插画槽位（images/03_fourhabits.jpg）</strong><span>AI 生图服务器 503 满载暂缺，可稍后重试或用 Google Flow 生成后放入</span></div>
+          <span class="art-caption">Japanese Healing Watercolor</span>
+        </div>
+        <h3>稳住底盘的 4 个生活习惯</h3>
+        <ul>
+          <li><strong>减轻压力：</strong>避免长期皮质醇过高刺激免疫失衡。</li>
+          <li><strong>睡饱一点：</strong>充足睡眠是细胞夜间的抗炎修复窗。</li>
+          <li><strong>调整肠道菌相：</strong>补充好菌，重建健康的肠道屏障环境。</li>
+          <li><strong>适度有氧运动：</strong>快走、慢跑、跳绳、跳舞、游泳等中等强度有氧为主。</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-meta"><span class="tag amber">04 · 被低估的王牌</span><span class="tag">极简北欧美食摄影风</span></div>
+        <div class="art">
+          <img src="./images/04_img.jpg" alt="每餐七八分饱北欧俯拍" />
+          <span class="art-caption">Nordic Overhead Flat-Lay</span>
+        </div>
+        <h3>每餐少吃几口：吃「七八分饱」</h3>
+        <p>正常饮食下每天温和减少约 <strong>14% 热量</strong>（吃到七八分饱）：<strong>不需要刻意节食，也不会觉得饿</strong>，却是最容易长期坚持、最划算的抗发炎法。</p>
+        <div class="study-stat" style="text-align:left;padding:12px 16px;">
+          <span style="color:var(--text);font-weight:600;">💡 实操口诀：</span>
+          <span>饭吃到「还可以再吃几口，但停下来也舒服」的瞬间，放下筷子。</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 耶鲁研究总结大图 -->
+    <section class="panel" style="margin-top:22px;">
+      <div class="grid-2" style="align-items:center;">
+        <div class="art">
+          <img src="./images/05_img.jpg" alt="耶鲁自然老化研究数据艺术" />
+          <span class="art-caption">Futuristic Glass Data Art</span>
+        </div>
+        <div>
+          <span class="tag">耶鲁大学医学院 · 《Nature Aging》</span>
+          <h3 style="font-size:23px;font-weight:800;margin:10px 0 8px;">连续 2 年吃七八分饱，身体发生了什么？</h3>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">
+            研究显示，轻度热量限制能让容易误伤自身的免疫系统降温，从源头改善慢性发炎，并逆转多项核心老化路径：
+          </p>
+          <div class="study-grid">
+            <div class="study-stat"><strong>↓ CRP / TNF</strong><span>促发炎与补体蛋白下降</span></div>
+            <div class="study-stat"><strong>0 / 12</strong><span>老化路径出现加速</span></div>
+            <div class="study-stat"><strong>&gt; 50%</strong><span>老化路径被显著抑制逆转</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 完整逐字原稿 -->
+    <div class="sec-head" id="transcript">
+      <div><h2>完整带时间戳逐字原稿</h2><p>整理自原片完整人声（00:00 – 03:34）</p></div>
+      <button class="btn btn-ghost" id="copyTxBtn" type="button">📋 复制全文</button>
+    </div>
+    <section class="panel">
+      <details class="tx" open>
+        <summary><span>展开 / 收起完整逐字稿</span><span style="color:var(--primary);font-size:12.5px;">点击切换</span></summary>
+        <div class="tx-body" id="txBox"></div>
+      </details>
+    </section>
+
+    <footer>
+      <p><strong>温馨提醒：</strong>本笔记整理自科普视频，仅作日常健康参考，不能替代医生诊断或处方治疗。</p>
+      <p style="margin-top:6px;">
+        原片来源：<a href="https://www.facebook.com/share/v/193YtZkF5s/" target="_blank" style="color:var(--primary);">Facebook · 再生醫學-黃鼎殷醫師</a>
+      </p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">已提示</div>
+
+  <script>
+    const safeStorage = (() => {
+      const mem = {};
+      try {
+        const k = "__t__";
+        window.localStorage.setItem(k, "1");
+        window.localStorage.removeItem(k);
+        return {
+          get: (key) => { try { return window.localStorage.getItem(key); } catch { return mem[key] ?? null; } },
+          set: (key, val) => { try { window.localStorage.setItem(key, val); } catch { mem[key] = val; } }
+        };
+      } catch {
+        return { get: (key) => mem[key] ?? null, set: (key, val) => { mem[key] = val; } };
+      }
+    })();
+
+    const CHAPTERS = [
+      { sec: 0, label: "00:00", title: "慢性发炎可能演变成癌症" },
+      { sec: 10, label: "00:10", title: "温水煮青蛙 & 唤醒休眠癌细胞（PNAS）" },
+      { sec: 61, label: "01:01", title: "1/6 癌症与感染发炎相关（IARC）" },
+      { sec: 100, label: "01:40", title: "基础 4 招：减压/睡饱/护肠/有氧" },
+      { sec: 124, label: "02:04", title: "王牌秘诀：每餐少吃几口（7–8分饱）" },
+      { sec: 137, label: "02:17", title: "耶鲁《Nature Aging》：逆转 >6/12 老化路径" }
+    ];
+
+    const HABITS = [
+      { id: "stress", label: "😌 适度减压" },
+      { id: "sleep", label: "😴 睡饱一点" },
+      { id: "gut", label: "🦠 护肠补好菌" },
+      { id: "cardio", label: "🏃 中等有氧运动" },
+      { id: "eight", label: "🥗 每餐七八分饱" }
+    ];
+
+    const TX = `[00:00] 我之前说过，长期的慢性发炎最后可能会演变成癌症。今天不只跟大家讲清楚背后的原因，还要分享一个预防慢性发炎非常实用的方法。
+
+【一、慢性发炎为何危险：「温水煮青蛙」与唤醒休眠癌细胞（00:10–01:01）】
+长期的慢性发炎之所以危险，就是因为它通常不会像急性发炎那样出现「红、肿、热、痛」这种很剧烈、很急性的症状，而是慢慢地像温水煮青蛙一样，一点一点地影响我们身体健康。
+最近有一项最新研究发现：长期的发炎会唤醒休眠的癌细胞。很多癌症病友在开刀之后，原本的肿瘤病灶明明已经切除干净了，却还是在几个月甚至几年后出现复发或转移——这通常是因为潜伏在其他器官里那些休眠的癌细胞被唤醒。
+刊登在《美国国家科学院院刊》（PNAS）的一项最新研究指出：发炎可以唤醒远端转移处于休眠状态的癌细胞，进而引发癌症的转移和复发。
+
+【二、1/6 癌症与慢性发炎感染相关（01:01–01:40）】
+国际癌症研究机构（IARC）也表示：全球大约有六分之一（1/6）的癌症是由细菌或病毒感染所引起的。这些感染（慢性发炎）会通过慢性、持续的伤害正常细胞，促使细胞异常增生，并破坏身体原本的修复机制，最后诱发癌细胞的形成和扩散。
+常见转化链：
+• 抽烟引起的支气管炎 → 可能演变成肺癌
+• 胃炎 → 可能导致胃癌
+• 慢性溃疡性大肠炎 → 可能变成大肠癌
+• 慢性肝炎 → 导致肝癌的发生
+
+【三、日常降低慢性发炎的基础 4 招（01:40–02:04）】
+1. 减轻压力
+2. 睡饱一点
+3. 调整肠道菌相、补充好菌，重建健康肠道环境
+4. 适度运动：以中等强度有氧运动为主（快走、慢跑、跳绳、跳舞、游泳等）
+
+【四、被低估的超简单抗发炎秘诀：每餐吃七八分饱（02:04–03:34）】
+其实还有一个被低估但超简单的抗发炎方法，就是「每一餐少吃几口」——发炎降下来了，老化也会跟着变慢。
+连续两年吃八分饱，身体会出现什么变化呢？耶鲁大学医学院在《自然老化》（Nature Aging）期刊发表的一项研究显示：连续两年适度少吃、控制热量摄取，能有效抑制身体的慢性发炎，甚至逆转多个核心的老化现象。
+• 连续 2 年每天少摄取约 14% 的热量（大概就是吃到七八分饱），属于正常饮食下的轻微减量，完全不需要刻意节食，也不会觉得饿。
+• 血液中参与发炎反应的「补体蛋白」明显减少——相当于帮这套容易误伤自己的免疫系统降降温。
+• 有效降低 C 反应蛋白（CRP）、肿瘤坏死因子（TNF）等多项体内促发炎指标，从源头改善慢性发炎。
+• 研究分析了热量限制对人体 12 大核心老化路径的影响：所有的老化路径都没有出现加速老化的情形，其中甚至有超过一半（>6/12）的老化路径被显著抑制，达到了有效逆转的效果。`;
+
+    const H_KEY = "anti_inflam_habits_v1";
+    const T_KEY = "anti_inflam_theme_v1";
+    let done = JSON.parse(safeStorage.get(H_KEY) || "[]");
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => el.classList.remove("show"), 1900);
+    }
+
+    function jumpVideo(sec, title) {
+      const v = document.getElementById("mainVideo");
+      if (v) { v.currentTime = sec; v.play().catch(() => {}); }
+      toast(`跳转至「${title}」`);
+    }
+
+    function renderChapters() {
+      document.getElementById("chapList").innerHTML = CHAPTERS.map(c => `
+        <button class="chap-btn" type="button" onclick="jumpVideo(${c.sec}, '${c.title}')">
+          <span class="chap-time">${c.label}</span>
+          <span style="font-size:13px;">${c.title}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderHabits() {
+      document.getElementById("habitChips").innerHTML = HABITS.map(h => `
+        <button class="habit-btn ${done.includes(h.id) ? "done" : ""}" type="button" onclick="toggleHabit('${h.id}')">
+          ${done.includes(h.id) ? "✓ " : ""}${h.label}
+        </button>
+      `).join("");
+      const circ = 245.04;
+      document.getElementById("ringFg").style.strokeDashoffset = circ * (1 - done.length / HABITS.length);
+      document.getElementById("ringVal").textContent = `${done.length}/5`;
+    }
+
+    function toggleHabit(id) {
+      if (done.includes(id)) done = done.filter(x => x !== id);
+      else done.push(id);
+      safeStorage.set(H_KEY, JSON.stringify(done));
+      renderHabits();
+    }
+
+    // 急性 / 慢性发炎切换
+    document.querySelectorAll(".seg button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const desc = document.getElementById("inflamDesc");
+        if (btn.dataset.mode === "acute") {
+          desc.innerHTML = "急性发炎是身体面对外伤或感染时的<strong>正常防御警报</strong>，通常伴随<strong>红、肿、热、痛</strong>，来得快去得也快，清除危险后即回归平衡。";
+        } else {
+          desc.innerHTML = "不像急性发炎那样剧烈，慢性发炎像<strong>温水煮青蛙</strong>，悄无声息持续损伤细胞并破坏修复机制。<strong>《美国国家科学院院刊》（PNAS）</strong>指出：发炎会唤醒潜伏在其他器官里的<strong>休眠癌细胞</strong>，即使原病灶已切除，仍可能引发复发与远端转移。";
+        }
+      });
+    });
+
+    function applyTheme(t) {
+      document.documentElement.setAttribute("data-theme", t);
+      safeStorage.set(T_KEY, t);
+      document.getElementById("themeBtn").textContent = t === "dark" ? "☀️ 浅冰白亮色" : "🌙 深海青暗色";
+    }
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("copyTxBtn").addEventListener("click", () => {
+      ((navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText(TX) : Promise.reject())
+        .then(() => toast("已复制完整逐字原稿"))
+        .catch(() => {
+          const ta = document.createElement("textarea");
+          ta.value = TX; document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); ta.remove();
+          toast("已复制完整逐字原稿");
+        });
+    });
+
+    document.getElementById("txBox").textContent = TX;
+    applyTheme(safeStorage.get(T_KEY) || "light");
+    renderChapters();
+    renderHabits();
+  </script>
+</body>
+</html>
