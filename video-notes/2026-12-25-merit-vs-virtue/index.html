@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>金刚经颠覆价值观：福德 vs 功德</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Serif SC",serif;line-height:1.85;padding:0;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+.hero{padding:48px 34px;border-radius:20px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.3;margin-bottom:12px}
+.hero .sub{font-size:16px;opacity:.9}
+.meta{margin-top:16px;font-size:13px;opacity:.75}
+.video-box{border-radius:16px;overflow:hidden;margin:24px 0 32px;background:#000;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.video-box video{width:100%;max-height:540px;display:block}
+.card{border-radius:16px;padding:26px 28px;margin-bottom:22px}
+.card h2{font-size:21px;margin-bottom:14px}
+.card h3{font-size:17px;margin:14px 0 8px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gf-fig{margin:22px 0}
+.gf-frame img{width:100%;border-radius:14px;display:block;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.gf-placeholder{flex-direction:column;gap:8px;padding:20px;border-radius:14px;border:1.5px dashed rgba(128,128,128,.45);background:rgba(128,128,128,.08)}
+.gf-ph-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.gf-ph-title{font-weight:700;font-size:15px}
+.gf-ph-style{font-size:13px;opacity:.85}
+.gf-prompt{white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px;line-height:1.55;padding:12px;border-radius:8px;background:rgba(0,0,0,.12);max-height:150px;overflow:auto}
+.gf-copy{align-self:flex-start;padding:7px 14px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;background:#2563eb;color:#fff}
+figcaption{font-size:12.5px;opacity:.75;margin-top:8px;text-align:center}
+blockquote{padding:16px 20px;border-left:4px solid currentColor;border-radius:0 10px 10px 0;margin:14px 0;font-size:16px;background:rgba(128,128,128,.08)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left;vertical-align:top}
+.chk-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:8px;background:rgba(128,128,128,.07);transition:.2s}
+.chk-item.checked{opacity:.58;text-decoration:line-through}
+.chk-box{width:22px;height:22px;border:2px solid currentColor;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:13px}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.flip-card{perspective:900px;cursor:pointer;min-height:170px}
+.flip-inner{position:relative;width:100%;height:170px;transition:transform .55s;transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.flip-back{transform:rotateY(180deg)}
+.footer{text-align:center;font-size:12.5px;opacity:.65;margin-top:40px}
+body{background:#0e1b2d;color:#eef2f7}.hero{background:linear-gradient(135deg,#132a46,#1f4e78);border:1px solid #d9b86c;color:#fef3d0}.card{background:#16263d;border:1px solid rgba(217,184,108,.28)}th{color:#ebd088}
+
+.transcript-card{margin-top:26px;border-radius:16px;padding:24px 28px;background:rgba(128,128,128,.07);border:1px solid rgba(128,128,128,.25)}
+.transcript-card details summary{cursor:pointer;font-size:19px;font-weight:700;padding:4px 0;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.transcript-card details summary::-webkit-details-marker{display:none}
+.ts-badge{font-size:12px;opacity:.75;font-weight:400;padding:2px 10px;border-radius:999px;background:rgba(128,128,128,.18)}
+.ts-body{margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.2);font-size:15px;line-height:1.95}
+.ts-body p{margin-bottom:14px;text-align:justify}
+.ts-body .ts-sec{font-weight:700;font-size:15.5px;margin:18px 0 8px;padding:4px 10px;border-left:3px solid currentColor;background:rgba(128,128,128,.1);border-radius:0 6px 6px 0}
+.ts-time{font-family:Consolas,monospace;font-size:12px;opacity:.6;margin-right:6px}
+.ts-actions{display:flex;gap:10px;margin:12px 0 4px}
+.ts-btn{padding:6px 14px;border:none;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:600;background:#475569;color:#fff}
+
+
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px;background:rgba(128,128,128,.18)}
+.story-card{border-radius:14px;padding:18px 20px;margin:14px 0;background:rgba(128,128,128,.08);border-left:4px solid currentColor}
+.story-card h3{margin:0 0 8px;font-size:17px}
+.step-list{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.step-row{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:rgba(128,128,128,.07)}
+.step-num{min-width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:rgba(212,175,55,.22)}
+.callout{padding:14px 18px;border-radius:12px;margin:14px 0;background:rgba(128,128,128,.1);font-size:14.5px}
+.ill-card{border-radius:14px;padding:18px 20px;margin:14px 0;background:rgba(128,128,128,.06);border:1px solid rgba(128,128,128,.2)}
+.ill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px;font-size:14px}
+.ill-box{padding:10px 12px;border-radius:10px;background:rgba(128,128,128,.08)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>金刚经颠覆价值观：福德 vs 功德</h1>
+    <div class="sub">為改變命運平臺 · 应无所住，行于布施（三轮体空）</div>
+    <div class="meta">来源：Facebook · 為改變命運平臺 ｜ 时长 4:15 ｜ 风格：靛青泥金经卷 · 交互翻转卡</div>
+  </header>
+  <div class="video-box">
+    <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+  </div>
+  
+<div class="card">
+  <h2>一、颠覆常识：为什么「银河系七宝布施」不如「四句偈」？</h2>
+  <p>很多人以为捐庙、放生、诵经堆得越多，功德越大。《金刚经》直接扭转了这个观念：<strong>你以为的功德，往往只是「福德」；真正的功德，与行为规模无关，只与你做这件事时的「心」有关。</strong></p>
+  <table>
+    <tr><th>对比维度</th><th>福德（有为法 · 世间法）</th><th>功德（无为法 · 出世间法）</th></tr>
+    <tr><td>动机与核心</td><td>有所求的善行，背后有强大的「我」在主导</td><td>无住的智慧，内在心性的觉醒与破执</td></tr>
+    <tr><td>结果与属性</td><td><strong>有漏</strong>——像在银行存巨款，享尽就没，还可能种下新执着</td><td><strong>无漏</strong>——像你自己成为无尽宝藏，永不耗尽</td></tr>
+    <tr><td>一句话区分</td><td><strong>福德是你「拥有」的东西</strong></td><td><strong>功德是你「成为」的状态</strong></td></tr>
+  </table>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/00_img.jpg" alt="星河七宝与一念无住"></div><figcaption>星河七宝与一念无住 · <em>重彩岩彩壁画风</em></figcaption></figure>
+
+<div class="card">
+  <h2>二、同样捐款 100 万，两种心念的云泥之别</h2>
+  <div class="grid-2">
+    <div class="story-card"><h3>有漏福德的心念</h3><p>清楚记得「我」捐了钱、买了物资、给了灾民，心里自豪并期待社会赞誉。善行虽真，却不断喂大了我相、人相、众生相与受者相。</p></div>
+    <div class="story-card"><h3>无漏功德的心念（三轮体空）</h3><p>行动同样全力以赴，但内心没有「我是施舍者」「对方好可怜」「我在做伟大事业」「以后会有好报」的抓着。事过不留，<strong>如鸟过长空，不留痕迹。</strong></p></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>三、交互翻转卡：破除「四相」的 4 个实修心法</h2>
+  <p style="font-size:13.5px;opacity:.8;margin-bottom:14px">点击下方卡片翻转查看破执要诀 👇</p>
+  <div class="flip-grid">
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front" style="background:#1e3a5f;color:#f4e3b2"><h3>破「我相」</h3><p>点击翻转</p></div><div class="flip-back" style="background:#2b4c7e;color:#fff">不执着我是施舍者——如同手给口喂食，本是同体，何来施与受。</div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front" style="background:#1e3a5f;color:#f4e3b2"><h3>破「人相」</h3><p>点击翻转</p></div><div class="flip-back" style="background:#2b4c7e;color:#fff">不把对方看成「可怜的被施者」，视众生平等、心怀敬意，而非居高临下的怜悯。</div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front" style="background:#1e3a5f;color:#f4e3b2"><h3>破「众生相」</h3><p>点击翻转</p></div><div class="flip-back" style="background:#2b4c7e;color:#fff">不执着「我在做一件伟大慈善事业」的宏大概念标签。</div></div></div>
+    <div class="flip-card" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front" style="background:#1e3a5f;color:#f4e3b2"><h3>破「受者相」</h3><p>点击翻转</p></div><div class="flip-back" style="background:#2b4c7e;color:#fff">不期待名声与福报，行为完成即放下——如鸟过长空，不留痕迹。</div></div></div>
+  </div>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/01_img.jpg" alt="鸟过长空，不留痕迹"></div><figcaption>鸟过长空，不留痕迹 · <em>极简留白水墨风</em></figcaption></figure>
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/02_img.jpg" alt="逆光荒原的自由行者"></div><figcaption>逆光荒原的自由行者 · <em>电影感逆光摄影风</em></figcaption></figure>
+
+  <div class="transcript-card" id="full-transcript">
+  <details open>
+    <summary><span>📜 完整逐字原稿（一字不漏 · 含时间戳）</span><span class="ts-badge">点击收起/展开 · 4:15</span></summary>
+    <div class="ts-actions">
+      <button class="ts-btn" onclick="copyText('ts-raw-content', this)">一键复制全文原稿</button>
+      <a class="ts-btn" style="text-decoration:none;display:inline-block" href="逐字原稿.txt" download>下载 逐字原稿.txt</a>
+    </div>
+    <div class="ts-body" id="ts-raw-content">
+      <div class="ts-sec">开篇：一个惊人的比喻</div>
+<p><span class="ts-time">[00:00]</span>最大的功德是什么？《金刚经》颠覆你的价值观。你是否也曾这样认为：捐一座庙功德无量，放生万物功德浩大，日夜诵经功德如山？然而在《金刚经》里，佛陀却做了一个惊人的比喻：如果有人用堆满整个银河系的金银七宝来布施，他所获得的福德，也远不如一个人仅仅理解并信受这部经中的四句偈，并为他人解说。为什么？</p>
+<p><span class="ts-time">[00:31]</span>因为《金刚经》要彻底扭转你的一个观念：你所以为的功德，可能只是福德；而真正的功德，与行为本身无关，只与你的心有关。</p>
+<div class="ts-sec">一、福德（有为法）vs 功德（无为法）</div>
+<p><span class="ts-time">[00:44]</span>首先，我们必须分清这两个看似相近、实则云泥之别的概念。福德是有为法，它是什么？是你有所求的善行。布施时心中想着「我在行善，我会得到好报，受助者应该感谢我」，这背后有一个强大的「我」在主导。它的结果是：福德是世间法，是有漏的。它如同在人间或天界银行存入一笔巨款，能让你享受丰盛的福报与暂时的安乐，但这笔存款终有耗尽的一天，享受时又会种下新的执着，依旧在轮回之中。</p>
+<p><span class="ts-time">[01:23]</span>功德是无为法，它是什么？功德是无住的智慧，是内在心性的彻底觉醒与解脱。它与外在行为规模无关，只与内心是否破执相连。它的结果是：功德是出世间法，是无漏的。它不像银行存款，而像是你自己变成了无尽的宝藏，它永不耗尽，能带你超越轮回，抵达究竟的自在与安宁。简单来说：福德是你「拥有」的东西，功德是你「成为」的状态。</p>
+<div class="ts-sec">二、唯一钥匙：「应无所住，行于布施」与三轮体空</div>
+<p><span class="ts-time">[01:58]</span>那么如何才能积累真正的功德，而非有限的福德呢？《金刚经》给出的答案是：「应无所住，行于布施。」这八个字是打开功德宝库的唯一钥匙。它的核心在于「三轮体空」：无所住的行者、无所行的布施、无所受的对象。</p>
+<p><span class="ts-time">[02:19]</span>比如一个人向灾区捐款一百万，过程中他清晰地知道他捐了钱，用这些钱买了物资捐给了灾民，他心中充满自豪，也期待社会的赞誉。这份善行是真实的，但他强化了我执、我相、人相、众生相，所以是有漏的福德。</p>
+<div class="ts-sec">三、破除四相：如鸟过长空，不留痕迹</div>
+<p><span class="ts-time">[02:40]</span>你同样捐款一百万，但在行动时，你的心念是：第一，破我相——不执着于「我是施舍者」，如同身体需要、手给口喂食，本是同体，何来施与受？第二，破人相——不执着于对方是「可怜的灾民」，视一切众生平等、心怀敬意，而非居高临下的怜悯。第三，破众生相——不执着于「我在做一件伟大的慈善事业」这个宏大概念。第四，破受者相——不执着于这件事会带来长远的美名与福报。</p>
+<p><span class="ts-time">[03:15]</span>当行为完成，心也随之放下，事过不留，如鸟过长空，不留痕迹。你的善行不再滋养我执，反而在瓦解我执。每一个这样无住的举动，都是在用空性的智慧锤炼你的心性，这才是真正的功德。</p>
+<div class="ts-sec">结语：你本身就是功德的化身</div>
+<p><span class="ts-time">[03:33]</span>记住，《金刚经》从未否定布施的价值，它是否定你布施时内心那份坚固的执着。最大的功德，不是你做了多少事，而是你在做一切事时，内心对空性的体证与安住。所以不必外求，从今天起，试着在每一次起心动念、每一次举手投足间，练习「无所住而生其心」。当你不再为功德而去行善，只是自然地活在智慧与慈悲中时，你本身就成了功德的化身。这就是《金刚经》送给我们最慷慨也最深刻的礼物。</p>
+
+    </div>
+  </details>
+</div>
+  <div class="footer">义乐华小 · 个人知识库 HTML 典藏版 · 2026-12-20</div>
+</div>
+
+<script>
+function copyText(id, btn){
+  const el = document.getElementById(id);
+  const txt = el ? el.innerText : '';
+  navigator.clipboard.writeText(txt).then(()=>{
+    const old = btn.innerText; btn.innerText='已复制 ✓';
+    setTimeout(()=>btn.innerText=old, 1600);
+  });
+}
+function toggleCheck(el){
+  el.classList.toggle('checked');
+  const box = el.querySelector('.chk-box');
+  if(box) box.innerText = el.classList.contains('checked') ? '✓' : '';
+}
+</script>
+
+</body>
+</html>
