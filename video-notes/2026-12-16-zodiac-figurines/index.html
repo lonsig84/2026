@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>十二生肖陶俑背后的三大文化密码｜十二时辰 · 十二缺 · 衣冠禽兽</title>
+  <style>
+    :root {
+      --paper: #f6f1e7;
+      --paper-card: #fcf9f2;
+      --ink: #241f1c;
+      --muted: #675e57;
+      --cinnabar: #a82e24;
+      --cinnabar-soft: rgba(168, 46, 36, 0.08);
+      --gold: #b88b4a;
+      --obsidian: #161d1b;
+      --jade: #24473e;
+      --border: #dfd4c2;
+      --shadow: 0 14px 36px rgba(36, 31, 28, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Serif SC", "Songti SC", "PingFang SC", "Microsoft YaHei", serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(184, 139, 74, 0.09), transparent 38%),
+        radial-gradient(circle at 88% 22%, rgba(168, 46, 36, 0.06), transparent 36%),
+        var(--paper);
+      color: var(--ink);
+      line-height: 1.78;
+    }
+    .hero {
+      background: linear-gradient(145deg, #121816 0%, #1d2b27 58%, #2a1c19 100%);
+      color: #f7f2e8;
+      padding: 48px 24px 44px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .seal {
+      display: inline-block;
+      border: 1.5px solid #d96b5f;
+      color: #f5b3aa;
+      padding: 3px 12px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      border-radius: 4px;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.3;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+    .hero p {
+      color: #d6cec2;
+      font-size: 15px;
+      margin-bottom: 18px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+    }
+    .meta-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(184, 139, 74, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #f3e5cc;
+      text-decoration: none;
+    }
+    .meta-pill:hover { background: rgba(184, 139, 74, 0.22); }
+    .art-frame {
+      background: #0e1312;
+      border: 1px solid rgba(184, 139, 74, 0.5);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+    .art-frame img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .art-caption {
+      padding: 9px 14px;
+      font-size: 12px;
+      color: #d2c7b7;
+      background: rgba(15, 20, 19, 0.92);
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .style-tag {
+      color: #e7c285;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    .chapter {
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 30px 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .chapter-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .chapter-num {
+      background: var(--cinnabar);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 6px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .chapter h2 {
+      font-size: 23px;
+      color: var(--ink);
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .body-text {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15.5px;
+      color: #352f2b;
+    }
+    .body-text p + p { margin-top: 12px; }
+    .quote-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: var(--cinnabar-soft);
+      border-left: 4px solid var(--cinnabar);
+      border-radius: 0 10px 10px 0;
+      font-size: 15px;
+      color: #4b1d18;
+    }
+    .shichen-strip {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .shichen-chip {
+      background: #f2eadc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+      font-size: 12.5px;
+    }
+    .shichen-chip strong {
+      display: block;
+      color: var(--cinnabar);
+      font-size: 14px;
+    }
+    .flaw-tip {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .zodiac-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .z-card {
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .z-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: 0 8px 18px rgba(184, 139, 74, 0.14);
+    }
+    .z-card.active {
+      background: #fdf3f1;
+      border-color: var(--cinnabar);
+    }
+    .z-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .z-name {
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+    }
+    .z-lack {
+      font-size: 12px;
+      background: #efe6d5;
+      color: #6b4e22;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .z-card.active .z-lack {
+      background: var(--cinnabar);
+      color: #fff;
+    }
+    .z-detail {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .t-step {
+      background: #f8f3ea;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .t-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .t-badge.good { background: #dff0e8; color: #1d573d; }
+    .t-badge.turn { background: #fbe5e2; color: #9c261c; }
+    .t-step h3 { font-size: 16px; margin-bottom: 6px; color: var(--ink); }
+    .t-step p { font-size: 13.5px; color: var(--muted); }
+    .closing {
+      text-align: center;
+      background: linear-gradient(135deg, #21302c 0%, #171d1b 100%);
+      color: #f6efe2;
+      border-radius: 16px;
+      padding: 28px 24px;
+      border: 1px solid var(--gold);
+    }
+    .closing h3 {
+      font-size: 22px;
+      color: #ecd09c;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .closing p {
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 14.5px;
+      color: #d6cec2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    @media (max-width: 860px) {
+      .hero-inner, .split, .timeline { grid-template-columns: 1fr; }
+      .zodiac-grid { grid-template-columns: repeat(2, 1fr); }
+      .shichen-strip { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="seal">长安博物 · 文化典籍笔记</span>
+        <h1>十二生肖陶俑背后的三大文化密码</h1>
+        <p>为什么古代墓葬四周要放一圈“兽首人身”的陶俑？“十二缺”究竟在讲什么人生智慧？“衣冠禽兽”在古代原本竟是人人都想考取功名的褒义词？</p>
+        <div class="meta-row">
+          <span class="meta-pill">🎙️ 讲解员小宇（秀才常安小宇）</span>
+          <span class="meta-pill">🎨 4 张差异化风格配图</span>
+          <a class="meta-pill" href="https://youtube.com/shorts/YpFvM1K7xcs" target="_blank" rel="noopener">▶️ 查看原视频</a>
+        </div>
+      </div>
+      <figure class="art-frame">
+        <img src="./images/img1_museum_terracotta.jpg" alt="博物馆聚光灯下的十二生肖陶俑" />
+        <figcaption class="art-caption">
+          <span>图 1 · 展柜中的十二生肖兽首人身陶俑</span>
+          <span class="style-tag">博物馆聚光灯写实风</span>
+        </figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <main>
+    <!-- 第一章 -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-num">第一卷</span>
+        <h2>镇墓兽与「十二时辰」：阴阳两界的时间秩序</h2>
+      </div>
+      <div class="split">
+        <div class="body-text">
+          <p>博物馆展柜里那排奇特的陶俑——<strong>生肖头、人身体、穿官服</strong>，其实是安放在棺椁四周的<strong>镇墓兽</strong>，专门用来<strong>镇守十二时辰</strong>。</p>
+          <p>中国古人对时间的理解是一个生生不息的循环：十二地支、十二生肖、十二时辰。因为古人秉持<strong>「事死如事生」</strong>的观念，认为阳间有时辰流转，阴间也同样需要十二时辰的秩序守护。</p>
+          <div class="shichen-strip">
+            <div class="shichen-chip"><strong>子 · 鼠</strong>23:00–01:00</div>
+            <div class="shichen-chip"><strong>丑 · 牛</strong>01:00–03:00</div>
+            <div class="shichen-chip"><strong>寅 · 虎</strong>03:00–05:00</div>
+            <div class="shichen-chip"><strong>卯 · 兔</strong>05:00–07:00</div>
+            <div class="shichen-chip"><strong>辰 · 龙</strong>07:00–09:00</div>
+            <div class="shichen-chip"><strong>巳 · 蛇</strong>09:00–11:00</div>
+            <div class="shichen-chip"><strong>午 · 马</strong>11:00–13:00</div>
+            <div class="shichen-chip"><strong>未 · 羊</strong>13:00–15:00</div>
+            <div class="shichen-chip"><strong>申 · 猴</strong>15:00–17:00</div>
+            <div class="shichen-chip"><strong>酉 · 鸡</strong>17:00–19:00</div>
+            <div class="shichen-chip"><strong>戌 · 狗</strong>19:00–21:00</div>
+            <div class="shichen-chip"><strong>亥 · 猪</strong>21:00–23:00</div>
+          </div>
+        </div>
+        <figure class="art-frame">
+          <img src="./images/img2_twelve_shichen.jpg" alt="工笔重彩十二时辰星盘与生肖循环" />
+          <figcaption class="art-caption">
+            <span>图 2 · 十二地支与昼夜循环</span>
+            <span class="style-tag">传统工笔重彩 / 古天文星盘风</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 第二章 -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-num">第二卷</span>
+        <h2>民间「十二缺」：人无完人，发现优点更重要</h2>
+      </div>
+      <div class="split">
+        <figure class="art-frame">
+          <img src="./images/img3_twelve_flaws_merits.jpg" alt="现代扁平手绘风十二生肖优点星图" />
+          <figcaption class="art-caption">
+            <span>图 3 · 十二生肖各有短长</span>
+            <span class="style-tag">现代扁平趣味手绘风</span>
+          </figcaption>
+        </figure>
+        <div class="body-text">
+          <p>民间流传着「十二缺」的说法——十二生肖没有一个是十全十美的，每一种动物都有缺憾。但这绝不是说属某个属相的人就缺什么，而是借动物喻人：<strong>人无完人，金无足赤</strong>。</p>
+          <p>人的精力有限，不可能面面俱到。若一个人在某一方面很出色，往往意味着他把天赋与专注力倾注于此。因此无论对自己、伴侣还是孩子，<strong>发现优点永远比挑剔缺点更重要</strong>。</p>
+          <div class="quote-box">
+            家长与教育者的启发：世界冠军也并非样样全能，往往只是父母从小发现了孩子的长处并用心培养，才让长处发挥到极致。
+          </div>
+        </div>
+      </div>
+
+      <p class="flaw-tip" style="margin-top:22px;">👇 点击任意生肖卡片，查看民间「十二缺」的具体说法（默认全部展开可点击高亮对比）：</p>
+      <div class="zodiac-grid" id="zodiacGrid"></div>
+    </section>
+
+    <!-- 第三章 -->
+    <section class="chapter">
+      <div class="chapter-head">
+        <span class="chapter-num">第三卷</span>
+        <h2>「衣冠禽兽」的词义大反转：从褒义到贬义</h2>
+      </div>
+      <div class="split">
+        <div class="body-text">
+          <p>十二生肖陶俑「兽首人身、身着官服」，正合了四个字——<strong>衣冠禽兽</strong>。今天它是十足的贬义词，但在古代却恰恰相反，是<strong>光宗耀祖的褒义词</strong>。</p>
+          <p>古代实行「士农工商」等级制度，父母望子成龙，都盼着孩子考取功名当官。明代官服胸前绣有「补子」：<strong>文官绣仙鹤</strong>（禽，象征文明与秩序），<strong>武官绣老虎</strong>（兽，象征进取与拓展）。因此，当官穿上有禽兽补子的官服，就是人人都争当的「衣冠禽兽」。</p>
+          <p>直到<strong>明朝中晚期</strong>，文官爱钱、武官怕死，政治腐败黑暗、压榨百姓，老百姓愤而在「衣冠禽兽」四个字上加了讽刺的引号，这个词才彻底沦为贬义。</p>
+        </div>
+        <figure class="art-frame">
+          <img src="./images/img4_ming_woodblock.jpg" alt="明代木刻版画风文官仙鹤补子与武官猛虎补子" />
+          <figcaption class="art-caption">
+            <span>图 4 · 文鹤武虎：明代官服补子双拼</span>
+            <span class="style-tag">明代古籍木刻版画风</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="timeline">
+        <div class="t-step">
+          <span class="t-badge good">源起 · 明代前期</span>
+          <h3>补子定品级（文鹤武虎）</h3>
+          <p>文官胸前绣仙鹤（代表文明与秩序），武官胸前绣老虎（代表进取与拓展），官服即「衣冠」，瑞兽即「禽兽」。</p>
+        </div>
+        <div class="t-step">
+          <span class="t-badge good">盛期 · 褒义词</span>
+          <h3>望子成龙，光宗耀祖</h3>
+          <p>「士农工商」之下，能考取功名穿上官服就是家族荣耀，人人都想成为受人敬仰的「衣冠禽兽」。</p>
+        </div>
+        <div class="t-step">
+          <span class="t-badge turn">转折 · 明朝中晚期</span>
+          <h3>吏治腐败，沦为贬义</h3>
+          <p>文官贪财、武官畏死，百姓饱受盘剥，遂给「衣冠禽兽」加上引号以示嘲讽，词义彻底反转至今。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <h3>「上天不生无用之人，大地不长无根之草，天生我材必有用。」</h3>
+      <p>人无完人，金无足赤。少盯着短板苛求完美，多发现自己与孩子身上的闪光点并加以培养，每个人都能站上属于自己的高光时刻。</p>
+    </section>
+  </main>
+
+  <script>
+    const zodiacs = [
+      { name: "鼠", lack: "缺胆量", desc: "「胆小如鼠」，生性警觉谨慎，稍有风吹草动便躲避。" },
+      { name: "牛", lack: "缺上牙", desc: "牛为反刍动物，没有上颌门牙，总是不断咀嚼草料。" },
+      { name: "虎", lack: "缺脖子", desc: "民间俗称「虎无项」，老虎颈部粗壮浑圆，看不出脖子。" },
+      { name: "兔", lack: "缺嘴唇", desc: "兔子天生上唇中裂，即人们常说的「三瓣嘴」。" },
+      { name: "龙", lack: "缺耳朵", desc: "繁体「聾」字上龙下耳，传说龙听不见声音，以角听音。" },
+      { name: "蛇", lack: "缺足", desc: "「画蛇添足」由来——蛇本无脚，靠鳞片与躯干游走。" },
+      { name: "马", lack: "缺趾", desc: "马蹄是一个完整的角质蹄，不长分叉的脚趾头。" },
+      { name: "羊", lack: "缺神", desc: "羊的神经系统与眼部转动不灵活，眼神常显呆萌欠灵动。" },
+      { name: "猴", lack: "缺腮", desc: "「尖嘴猴腮」，脸颊消瘦、两腮无肉，却极敏捷机灵。" },
+      { name: "鸡", lack: "缺肾脏", desc: "民间俗传「小鸡不会小便」，以此指鸡在生理上有所缺。" },
+      { name: "狗", lack: "缺味觉", desc: "民间笑谈狗「香臭不分」，香的也吃、臭的也吃。" },
+      { name: "猪", lack: "缺寿", desc: "猪往往刚刚养肥就被宰杀吃肉，难享天年。" }
+    ];
+
+    const grid = document.getElementById("zodiacGrid");
+    zodiacs.forEach((z, idx) => {
+      const card = document.createElement("div");
+      card.className = "z-card" + (idx === 0 ? " active" : "");
+      card.innerHTML = `
+        <div class="z-top">
+          <span class="z-name">${z.name}</span>
+          <span class="z-lack">${z.lack}</span>
+        </div>
+        <div class="z-detail">${z.desc}</div>
+      `;
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".z-card").forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+      });
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
