@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《不著相》— 凡所有相，皆是虚妄｜镜花水月·禅境破相</title>
+  <style>
+    :root {
+      --bg: #0c1220;
+      --glass: rgba(17, 25, 43, 0.78);
+      --border: rgba(165, 180, 252, 0.24);
+      --moon: #e0e7ff;
+      --silver: #a5b4fc;
+      --gold: #fcd34d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
+      line-height: 1.9;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(165, 180, 252, 0.16), transparent 42%),
+        radial-gradient(circle at 18% 75%, rgba(252, 211, 77, 0.08), transparent 45%),
+        linear-gradient(180deg, #090e1a 0%, #121c33 100%);
+      padding: 36px 16px 72px;
+    }
+    .scroll {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 48px 42px 32px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(165, 180, 252, 0.08), transparent);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tag.moon { color: var(--moon); background: rgba(165, 180, 252, 0.15); }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(27px, 4vw, 37px);
+      background: linear-gradient(120deg, #ffffff 0%, #c7d2fe 60%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { margin: 0; color: var(--muted); font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+    .content { padding: 32px 42px 48px; }
+    .video-card {
+      margin: 0 0 28px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .video-card video { display: block; width: 100%; max-height: 540px; }
+    .video-bar {
+      padding: 10px 16px;
+      background: #0b1120;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .figure-card {
+      margin: 24px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #090e1a;
+    }
+    .figure-card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .figure-cap {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #0e1628;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .style-pill { color: var(--gold); font-weight: 700; }
+    h2 {
+      font-size: 21px;
+      margin: 36px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--silver);
+      color: #fff;
+    }
+    .mirror-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 16px 0 26px;
+    }
+    .mirror-card {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .mirror-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .mirror-card h3 { margin: 0 0 8px; font-size: 17px; color: var(--silver); }
+    .mirror-card p { margin: 0; font-size: 14.5px; color: #cbd5e1; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+    .mirror-card .truth { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(252, 211, 77, 0.35); color: var(--gold); font-weight: 600; }
+    .mirror-card.revealed .truth { display: block; }
+    .quote-box {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(165, 180, 252, 0.12), rgba(252, 211, 77, 0.08));
+      border: 1px solid var(--border);
+      font-size: 17px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin: 20px 0 26px;
+    }
+    .transcript {
+      padding: 22px 26px;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .transcript p { margin: 0 0 11px; }
+    .transcript p:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) { .hero, .content { padding: 24px 18px; } }
+  </style>
+</head>
+<body>
+  <article class="scroll">
+    <header class="hero">
+      <div class="tags">
+        <span class="tag moon">🌙 金刚经智慧｜破相觉醒</span>
+        <span class="tag">✨ 镜花水月 · 禅境破相风</span>
+        <span class="tag">⏱️ 02:05</span>
+      </div>
+      <h1>《不著相》— 凡所有相，皆是虚妄</h1>
+      <p class="subtitle">「真正的智慧，不是什么都看不见，而是看得见，却不被表象牵着走。别把手指当成月亮。」</p>
+    </header>
+
+    <main class="content">
+      <div class="video-card">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+        <div class="video-bar">
+          <span>🎬 原片播放：不著相_凡所有相皆是虚妄.mp4</span>
+          <span>劉冠億 · Facebook</span>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/00_img.jpg" alt="宋代禅意水墨指月与水中月影图" />
+        <figcaption class="figure-cap">
+          <span>图 1 · 以前你盯着手指，今天你看见了月亮</span>
+          <span class="style-pill">风格一：宋代禅意水墨风</span>
+        </figcaption>
+      </figure>
+
+      <h2>一、交互破相：点击卡片看透「表象 vs 本质」</h2>
+      <div class="mirror-grid">
+        <div class="mirror-card" onclick="this.classList.toggle('revealed')">
+          <h3>👤 1. 见人：外貌与态度</h3>
+          <p>看见破衣觉得穷，看见西装觉得成功，看见冷漠便觉得无情……（点击破相）</p>
+          <p class="truth">✨ 破相：衣着、言语乃至此刻态度，只是他此刻因缘的「相」，莫用一瞬间定义人的一生。</p>
+        </div>
+        <div class="mirror-card" onclick="this.classList.toggle('revealed')">
+          <h3>🌊 2. 遇事：得失与名利</h3>
+          <p>财富、名声、容貌、身份，伸手想牢牢抓住，以为永恒……（点击破相）</p>
+          <p class="truth">✨ 破相：就像水中月影，它们真实存在，却没有永恒不变的自性，不被眼前得失困住。</p>
+        </div>
+        <div class="mirror-card" onclick="this.classList.toggle('revealed')">
+          <h3>🪞 3. 做自己：摆脱评价</h3>
+          <p>总活在别人的眼光与标签里，害怕被误解、渴望被认可……（点击破相）</p>
+          <p class="truth">✨ 破相：无相不是没有相，而是不被相欺骗——做自己，不被别人眼中的自己困住。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/01_img.jpg" alt="超现实主义碎镜油画云海图" />
+        <figcaption class="figure-cap">
+          <span>图 2 · 一切相皆因缘而生，会随因缘改变，没有永恒不变的自性</span>
+          <span class="style-pill">风格二：超现实主义碎镜油画风</span>
+        </figcaption>
+      </figure>
+
+      <div class="quote-box">
+        「若以色见我，以音声求我，是人行邪道，不能见如来。」—— 执着于佛的形象，便会错过佛所指向的真理。
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/02_img.jpg" alt="极简黑白胶片光影穿窗图" />
+        <figcaption class="figure-cap">
+          <span>图 3 · 看得见一切因缘倒影，却不被表象牵着走</span>
+          <span class="style-pill">风格三：极简黑白胶片光影风</span>
+        </figcaption>
+      </figure>
+
+      <h2>二、完整逐字稿</h2>
+      <div class="transcript">
+        <p><strong>弟子：</strong>师父，金刚经说「凡所有相，皆是虚妄」，难道我们看到的一切都是假的吗？</p>
+        <p><strong>师父：</strong>如果你看见一个人穿着破衣服，便会觉得他穷；看见一个人西装革履，你觉得他成功；你看见一个人对你笑，便觉得他善良；看见一个人对你冷漠，便觉得他无情。</p>
+        <p><strong>弟子：</strong>这有什么不对吗？</p>
+        <p><strong>师父：</strong>衣服是他的相貌，财富是他的相貌，言语是他的相貌，甚至他今天对你的态度，也只是他此刻的相。</p>
+        <p><strong>弟子：</strong>那什么才是真正的他？</p>
+        <p><strong>师父：</strong>如果你用一个瞬间定义一个人的一生，用一个表象给一个人下了判决，这便是被相困住了。</p>
+        <p><strong>弟子：</strong>那师父，难道我们什么都不能相信了吗？</p>
+        <p><strong>师父：</strong>不是不相信，而是不执着于相信；不是看不见相，而是不把相当成全部。</p>
+        <p><strong>弟子：</strong>弟子还是不明白。</p>
+        <p><strong>师父：</strong>我问你，你看见水中的月亮，伸手去捞，能捞到吗？</p>
+        <p><strong>弟子：</strong>不能，那只是倒影。</p>
+        <p><strong>师父：</strong>可你看见的财富、名声、容貌、身份，又何尝不是因缘聚合的倒影？它们真实存在，却没有永恒不变的本质。</p>
+        <p><strong>弟子：</strong>所以，无相不是没有相，而是不被相欺骗。</p>
+        <p><strong>师父：</strong>正是。</p>
+        <p><strong>弟子：</strong>那我应该如何修无相？</p>
+        <p><strong>师父：</strong>记住三句话。第一，见人不被外貌困住；第二，遇事不被眼前的得失困住；第三，做自己不被别人眼中的自己困住。</p>
+        <p><strong>弟子：</strong>师父，那如果有一天，我连佛的相也不执着了呢？</p>
+        <p><strong>师父：</strong>那你才真正开始读懂佛。</p>
+        <p><strong>弟子：</strong>连佛也不能执着？</p>
+        <p><strong>师父：</strong>金刚经说：「若以色见我，以音声求我，是人行邪道，不能见如来。」</p>
+        <p><strong>弟子：</strong>弟子明白了，原来执着于佛的形象，便会错过佛所指向的真理。</p>
+        <p><strong>师父：</strong>你终于看见了。</p>
+        <p><strong>弟子：</strong>看见了什么？</p>
+        <p><strong>师父：</strong>以前你盯着手指，今天你看见了月亮。</p>
+      </div>
+    </main>
+  </article>
+</body>
+</html>
