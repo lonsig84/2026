@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>一种让你不知不觉变危险的病：隐蔽杀手「低压高」全解析</title>
+  <style>
+    :root {
+      --bg: #070c18;
+      --panel: #0f172a;
+      --panel-2: #162238;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --crimson: #f43f5e;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --border: rgba(56, 189, 248, 0.22);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at top right, #132242 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 12, 24, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      flex-wrap: wrap;
+    }
+    .top-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: 0.2s;
+    }
+    .top-nav a:hover {
+      color: var(--cyan);
+      border-color: var(--border);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 30px 18px 70px; }
+    .hero {
+      background: linear-gradient(135deg, #101b33, #0c1426);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .chip {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.35; color: #f8fafc; }
+    .sub { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; }
+    video {
+      width: 100%;
+      max-height: 450px;
+      border-radius: 12px;
+      background: #000;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 20px;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fig {
+      margin: 18px 0;
+      background: var(--panel-2);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .fig img { width: 100%; border-radius: 10px; display: block; }
+    .cap { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 8px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .subcard {
+      background: var(--panel-2);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .subcard h3 { margin: 0 0 8px; font-size: 16px; color: #f8fafc; }
+    .alert {
+      background: rgba(244, 63, 94, 0.12);
+      border-left: 4px solid var(--crimson);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 14.5px;
+    }
+    .ok-box {
+      background: rgba(52, 211, 153, 0.1);
+      border-left: 4px solid var(--emerald);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 14.5px;
+    }
+    ul { margin: 8px 0 0; padding-left: 18px; font-size: 14.5px; }
+    li { margin-bottom: 6px; }
+    footer { text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <a href="#intro">01 前言</a>
+    <a href="#diastolic">02 低压高机制</a>
+    <a href="#harm">03 隐蔽危害</a>
+    <a href="#treatment">04 治疗方案</a>
+    <a href="#summary">05 三项必查与总结</a>
+  </nav>
+
+  <div class="wrap">
+    <header id="intro" class="hero">
+      <span class="chip">🧬 深色 3D 医学科技看板风 · 🎥 视频 3：3D 解剖科普 (5:16)</span>
+      <h1>一种让你不知不觉变危险的病：<br>专盯三四十岁年轻人的「低压高（舒张压升高）」</h1>
+      <p class="sub">它不会让你疼，也不会让你明显难受，却是血管里最狡猾的杀手。读懂小动脉「闸门」、RAAS 系统与沙坦类「假钥匙」机制，把损伤拦在心梗脑梗之前。</p>
+      <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+    </header>
+
+    <section id="diastolic" class="card">
+      <h2>02 · 高压 vs 低压：小动脉「闸门」决定舒张压</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3 style="color:var(--cyan);">💓 高压（收缩压）</h3>
+          <p style="font-size:14px;margin:0;">心脏收缩时把血液泵入大动脉，这一瞬间血液对血管壁产生的最大压力。</p>
+        </div>
+        <div class="subcard">
+          <h3 style="color:var(--crimson);">🚪 低压（舒张压）</h3>
+          <p style="font-size:14px;margin:0;">心脏舒张不泵血时，大动脉回弹挤着血液流向远端<strong>小动脉 → 毛细血管</strong>。小动脉就像末端「闸门」：一旦变窄，血液流出变慢、大动脉越积越多，低压就居高不下。</p>
+        </div>
+      </div>
+      <div class="fig">
+        <img src="./images/00_img.jpg" alt="3D 医学透视 CGI 风：收缩压与小动脉闸门" />
+        <div class="cap">图 1（3D 医学透视 CGI 风）：收缩压泵血 vs 舒张期小动脉平滑肌「闸门」收缩推高外周阻力</div>
+      </div>
+      <div class="alert">
+        <strong>为什么年轻人特别容易低压高？</strong><br>
+        长期压力大、作息乱会过度激活体内 <strong>RAAS 系统</strong>（原本是血容量不足时的应急开关），持续产生<strong>血管紧张素 II</strong>，与平滑肌受体结合后导致平滑肌收缩、管腔变窄、外周阻力飙升。
+      </div>
+    </section>
+
+    <section id="harm" class="card">
+      <h2>03 · 隐蔽症状与血管「慢性磨损」危害</h2>
+      <ul>
+        <li><strong>早期极隐蔽：</strong>没有剧烈疼痛，顶多觉得<strong>后脑勺发沉、头晕、颈部僵硬、胸闷不适</strong>但说不上来哪里不舒服，极易被忽视。</li>
+        <li><strong>损伤链条：</strong>低压高持续磨损娇嫩的<strong>血管内皮</strong> → 血液中坏胆固醇（低密度脂蛋白胆固醇 LDL）钻入内皮下 → 形成<strong>动脉粥样硬化斑块</strong> → 斑块破裂形成<strong>血栓</strong> → 堵在脑子成<strong>脑梗</strong>、堵在心脏成<strong>心梗</strong>。</li>
+        <li>很多年轻人看似「突发」心梗脑梗，其实是血管被低压高悄悄磨了好几年。</li>
+      </ul>
+    </section>
+
+    <section id="treatment" class="card">
+      <h2>04 · 何时用药？沙坦类（ARB）「假钥匙」降低压原理</h2>
+      <div class="ok-box">
+        <strong>用药判断参考：</strong>连续 <strong>3 天</strong>每天多次测量，<strong>低压均 &gt; 90 mmHg</strong>，且调整几个月生活方式仍反复降不下来时，应及时进行药物干预（参考《中国高血压防治指南 2024 年修订版》）。
+      </div>
+      <div class="fig">
+        <img src="./images/01_img.jpg" alt="赛博发光线稿蓝图风：RAAS 与沙坦类假钥匙机制" />
+        <div class="cap">图 2（赛博发光线稿蓝图风）：血管紧张素 II（真钥匙）vs 沙坦类 ARB（假钥匙）抢先占住受体锁孔</div>
+      </div>
+      <ul>
+        <li><strong>沙坦类（ARB）机制：</strong>血管紧张素 II 是「真钥匙」，沙坦类就像「假钥匙」，抢先占住平滑肌受体锁孔并堵死，使真钥匙插不进去、无法下达收缩命令 → 小动脉放松、管径变大、外周阻力下降 → <strong>低压随之下降</strong>。</li>
+        <li><strong>兼顾肝肾与代谢：</strong>低压高年轻人常伴脂肪肝、血脂高、尿酸高，肝脏负担本就较重。临床会考虑减轻肝脏负担的药物（如<strong>阿利沙坦酯</strong>，在肠道内完成活化、不经过肝脏 CYP 代谢，且能辅助降低尿酸）。</li>
+      </ul>
+    </section>
+
+    <section id="summary" class="card">
+      <h2>05 · 确诊低压高后，主动做这三项检查与总结</h2>
+      <div class="fig">
+        <img src="./images/02_img.jpg" alt="几何包豪斯医疗图标风：低压高三项必查" />
+        <div class="cap">图 3（几何包豪斯医疗图标风）：心脏超声、尿白蛋白 UACR 与眼底检查</div>
+      </div>
+      <div class="grid-2">
+        <div class="subcard">
+          <h3>1. 心脏超声</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">检查左心室壁是否因长期高阻力泵血而变厚。</p>
+        </div>
+        <div class="subcard">
+          <h3>2. 尿白蛋白检查（UACR）</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">筛查早期肾损伤，看是否有微量白蛋白漏出。</p>
+        </div>
+        <div class="subcard">
+          <h3>3. 眼底检查</h3>
+          <p style="font-size:13.5px;color:var(--muted);margin:0;">直接观察视网膜小血管是否已经变细、变硬。</p>
+        </div>
+      </div>
+      <p style="margin-top:14px;color:var(--amber);font-weight:600;">总结：低压高虽隐蔽，但只要早发现、规律监测、科学控压与定期筛查心/肾/眼底，完全来得及把血管损伤拦下来。</p>
+    </section>
+
+    <footer>资料整理自 3D 医学科普视频《一种让你不知不觉变危险的病》｜ 仅供参考，如有不适请线下就医</footer>
+  </div>
+</body>
+</html>
