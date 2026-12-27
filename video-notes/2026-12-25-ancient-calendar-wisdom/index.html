@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老祖宗的智慧，你不要怀疑｜阴历·阳历·农历与圭表</title>
+  <style>
+    :root {
+      --bg: #f3ede2;
+      --paper: #fbf7ef;
+      --ink: #2c241e;
+      --muted: #6f6256;
+      --border: #dfd3c0;
+      --cinnabar: #a63429;
+      --cinnabar-soft: #f9ecea;
+      --ochre: #8b6234;
+      --ochre-soft: #f6efe4;
+      --shadow: 0 14px 36px rgba(44, 36, 30, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(166, 52, 41, 0.06), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(139, 98, 52, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", "PMingLiU", "Microsoft YaHei", Georgia, serif;
+      line-height: 1.85;
+      padding: 34px 16px 64px;
+    }
+    .book {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: relative;
+    }
+    .book::before {
+      content: "";
+      position: absolute;
+      left: 14px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(166, 52, 41, 0.25) 0 18px,
+        transparent 18px 28px
+      );
+      pointer-events: none;
+    }
+    .hero {
+      padding: 44px 42px 30px 48px;
+      border-bottom: 2px double var(--border);
+      background: linear-gradient(180deg, #f7f0e3 0%, #fbf7ef 100%);
+      position: relative;
+    }
+    .seal {
+      position: absolute;
+      top: 34px;
+      right: 36px;
+      width: 58px;
+      height: 58px;
+      border: 2px solid var(--cinnabar);
+      border-radius: 8px;
+      color: var(--cinnabar);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      line-height: 1.2;
+      transform: rotate(-6deg);
+      background: rgba(166, 52, 41, 0.04);
+      letter-spacing: 1px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fffdf8;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tag.cinnabar { background: var(--cinnabar-soft); color: var(--cinnabar); border-color: #e8c3be; }
+    .tag.ochre { background: var(--ochre-soft); color: var(--ochre); border-color: #e3d1b7; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 35px);
+      line-height: 1.32;
+      color: #211a14;
+      padding-right: 70px;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .content { padding: 30px 42px 44px 48px; }
+    .video-card {
+      margin: 0 0 28px;
+      background: #14110f;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 26px rgba(44, 36, 30, 0.14);
+    }
+    .video-card video {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      background: #000;
+    }
+    .video-bar {
+      padding: 10px 16px;
+      background: #261f1a;
+      color: #efe7da;
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .figure-card {
+      margin: 22px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fffdf9;
+    }
+    .figure-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .figure-cap {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #f6efe3;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .style-pill { color: var(--cinnabar); font-weight: 700; }
+    h2 {
+      font-size: 21px;
+      margin: 34px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--cinnabar);
+      color: #241c16;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 16px 0 24px;
+    }
+    .wisdom-card {
+      background: #fffdf8;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .wisdom-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--cinnabar);
+    }
+    .wisdom-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #463b32;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 26px;
+      font-size: 14.5px;
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f4ead9;
+      color: #2c241e;
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+    .highlight-box {
+      padding: 18px 22px;
+      background: linear-gradient(135deg, #f9f2e7 0%, #fbf7ef 100%);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ochre);
+      border-radius: 12px;
+      margin: 16px 0 24px;
+      font-size: 15px;
+    }
+    .transcript {
+      padding: 22px 24px;
+      background: #f7f1e6;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      color: #3a3028;
+    }
+    .transcript p { margin: 0 0 12px; }
+    .transcript p:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) {
+      .hero, .content { padding: 24px 18px 28px 26px; }
+      .seal { display: none; }
+      table { font-size: 13px; }
+      th, td { padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="book">
+    <header class="hero">
+      <div class="seal">古历<br />智慧</div>
+      <div class="tags">
+        <span class="tag cinnabar">🏛️ 传统文化｜历法科普</span>
+        <span class="tag ochre">📖 新中式复古线装书风</span>
+        <span class="tag">⏱️ 02:51</span>
+      </div>
+      <h1>老祖宗的智慧，你不要怀疑</h1>
+      <p class="subtitle">「一根木表、一把石圭，测出 365.25 天与十九年七闰——一次分清阴历、阳历与农历。」</p>
+    </header>
+
+    <main class="content">
+      <div class="video-card">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+        <div class="video-bar">
+          <span>🎬 原片播放：老祖宗的智慧_你不要怀疑.mp4</span>
+          <span>秀才常安小宇 · YouTube Shorts</span>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/00_img.jpg" alt="工笔重彩国画风圭表测影图" />
+        <figcaption class="figure-cap">
+          <span>图 1 · 地上插「表」、横放「圭」，一根棍子与一把尺子测出四至二分</span>
+          <span class="style-pill">风格一：工笔重彩国画风</span>
+        </figcaption>
+      </figure>
+
+      <h2>一、圭表测影：古人如何定出一年四季</h2>
+      <div class="card-grid">
+        <div class="wisdom-card">
+          <h3>🪵 何为「圭表」</h3>
+          <p>地上垂直插一根棍子叫「表」，地上横放一把刻度尺子叫「圭」，合称「圭表」，用来每天测量正午日影长短。</p>
+        </div>
+        <div class="wisdom-card">
+          <h3>☀️ 夏至与冬至</h3>
+          <p>太阳最高时影子最短，为「夏至」；太阳最低时影子最长，为「冬至」。</p>
+        </div>
+        <div class="wisdom-card">
+          <h3>⚖️ 春分与秋分</h3>
+          <p>影子往前走一遍、再往后走一遍，中间二分之一重合的位置就是「春分」与「秋分」；影子走完一轮往返，刚好是一年。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/01_img.jpg" alt="复古木刻版画风阴历与二十四节气图" />
+        <figcaption class="figure-cap">
+          <span>图 2 · 月相圆缺 29.5 天与二十四节气，成就「十九年七闰」</span>
+          <span class="style-pill">风格二：复古木刻版画风</span>
+        </figcaption>
+      </figure>
+
+      <h2>二、阴历、阳历、农历一次分清</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>历法类型</th>
+            <th>观测对象</th>
+            <th>核心周期</th>
+            <th>误差与修正智慧</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>阳历（公历）</strong></td>
+            <td>太阳（圭表测影）</td>
+            <td>1 回归年 ≈ 365.25 天</td>
+            <td>每年多 0.25 天 → 每 4 年多 1 天，补到天数最少的 2 月（2 月 29 天，称「闰日」）。</td>
+          </tr>
+          <tr>
+            <td><strong>阴历</strong></td>
+            <td>月亮阴晴圆缺</td>
+            <td>1 朔望月 ≈ 29.5 天 × 12 = 354 天</td>
+            <td>每年比阳历少 11 天 → 第 19 年少约 7 个月，于是在 19 年里安排 7 个闰年各加 1 个月（「十九年七闰 / 闰月」）。</td>
+          </tr>
+          <tr>
+            <td><strong>农历（阴阳合历）</strong></td>
+            <td>太阳 + 月亮结合</td>
+            <td>月相纪月 + 二十四节气纪寒暑</td>
+            <td>用二十四节气定位天气与农时，当月份与季节不匹配时补入「闰月」，完美指导农业生产。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="highlight-box">
+        <strong>💡 为什么一定要补这 0.25 天与 11 天？</strong><br />
+        如果不补阳历每年的 0.25 天，过 300 年季节就会彻底错位——到时候中秋节赏月可能变成大雪纷飞发压岁钱过年；如果不补阴历每年的 11 天，月份与四季农时也会脱节。老祖宗用「闰日」与「十九年七闰」把天地运行严丝合缝地统一起来了。
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/02_img.jpg" alt="温暖胶片插画风古今历法与日常节气图" />
+        <figcaption class="figure-cap">
+          <span>图 3 · 从古人观天授时到今日桌上日历，老祖宗的智慧仍在守护四季日常</span>
+          <span class="style-pill">风格三：温暖胶片插画风</span>
+        </figcaption>
+      </figure>
+
+      <h2>三、完整逐字稿</h2>
+      <div class="transcript">
+        <p>稀里糊涂长了这么大，都没活明白，直到听完她的讲解，才理解了咱们的这日子都是怎么来的。</p>
+        <p>你们在日常生活当中有没有听过阴历、阳历、阴阳合历、农历？什么叫阴历？什么叫阳历？什么叫农历？观察月亮得出来的历法叫阴历；观察太阳得出来的历法叫阳历；如果这个日历能够指导农业生产，它就叫做农历。</p>
+        <p>古代人怎么研究这个历法的？很简单，用一个棍子、用一个尺子，人家就研究明白了。老祖先往地上插了一根棍子，这个棍子叫做「表」；横着放了一个尺子，这叫做「圭」；合在一起，这叫做「圭表」。然后每天用它来测量影子的长短，我们发现规律了：太阳最高的时候就是夏至，影子最短；太阳最低的时候是冬至，影子最长。然后这个影子先往前走一遍、再往后走一遍，中间二分之一这个位置每年要重合一下，这叫春分和秋分。一年四个季节，春夏秋冬。然后这个影子走完一个周期，刚好就是一年。</p>
+        <p>一年是多少天？365 天。但是老祖先测量这个影子发现，阳历里面不是 365 天，是 365.25 天。多了 0.25 天，你要还是不要？你不要，再过 300 年过中秋节吃月饼你必须给他发压岁钱过年，所以你必须得要。怎么要？你会发现有规律：第一年多了一个 0.25 天，第二年多了一个 0.5 天，到第四年直接多了一天。所以每过四年往里面补一天。把这一天补到哪里？每年 2 月份天数最少，所以补到 2 月份去。平常的话 2 月份是 28 天，第四年的 2 月份就是 29 天，多进去的这一天叫做「闰日」。所以咱们现在平常就是 365 天，有零有整就从这来的。</p>
+        <p>观察月亮的规律得出来阴历了：一个阴晴圆缺就是一个月，但是一个阴晴圆缺不是 30 天，是 29.5 天。一年是不是 12 个月？你用 29.5 乘以 12，不等于 365，等于 354，少了 11 天。那缺的这 11 天要不要往里补？肯定得补，你不补的话越差越多了。怎么给他补？第一年发现差了一个 11 天，第二年差了一个 22 天，第六年差了一个 66 天，到第 19 年的时候，我们老祖先发现直接少了 7 个月。咱们要想办法把这个 7 个月补到 19 个年头里边去，所以家里老人经常说「十九年闰七」——19 年里头必须有 7 年是闰年。</p>
+        <p>那怎么往里补？咱们现在研究历法是为了领工资，古代人研究历法是为了解决温饱。那我们种地是不是离不开二十四节气？我们要观察天气，所以每一年相当于有 24 个定位。然后这个月份和这个季节如果不匹配的时候，我们就直接往里面补一个月就行了，把这 7 个月补进去，这就叫做「闰月」，和这个阳历就匹配了，一年 365 天有零有整了，因此我们现在还能够指导农业生产。这两个结合在一起，叫做「农历」。阴历、农历、阳历是不是就区分开了？</p>
+        <p>所以我们老祖先太厉害了，用一根棍子、用一根尺子就把历法给咱们研究明白了。所以全世界现在用的历法，就是中国的历法。所以这是中国人的伟大发明，叫做圭表，研究历法用的。</p>
+      </div>
+    </main>
+  </article>
+</body>
+</html>
