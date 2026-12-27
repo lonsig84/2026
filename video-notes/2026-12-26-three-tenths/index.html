@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>逢人且说三分话，未可全抛一片心｜新中式朱砂鎏金典藏笔记</title>
+<style>
+  :root {
+    --cinnabar: #b9241e;
+    --cinnabar-bright: #e03a30;
+    --cinnabar-deep: #7a1310;
+    --gold: #d4961e;
+    --gold-light: #f6d06b;
+    --gold-pale: #fdf2d0;
+    --jade: #1b6b5c;
+    --jade-light: #2b8f7b;
+    --paper: #faf2e4;
+    --paper-card: #fffaf0;
+    --ink: #241614;
+    --ink-soft: #5a423c;
+    --border-gold: rgba(212, 150, 30, 0.45);
+    --shadow-warm: 0 10px 30px rgba(122, 19, 16, 0.14);
+    --base-fs: 16px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; font-size: var(--base-fs); }
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(224, 58, 48, 0.11), transparent 36%),
+      radial-gradient(circle at 88% 18%, rgba(212, 150, 30, 0.16), transparent 38%),
+      radial-gradient(circle at 50% 90%, rgba(27, 107, 92, 0.09), transparent 42%),
+      var(--paper);
+    line-height: 1.78;
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+  body.fs-large { --base-fs: 18px; }
+
+  /* Reading Progress Bar */
+  .progress-wrap {
+    position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 999;
+    background: rgba(122, 19, 16, 0.12);
+  }
+  .progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--cinnabar-bright), var(--gold-light), var(--gold), var(--cinnabar));
+    transition: width 0.12s linear;
+  }
+
+  /* Sticky Nav */
+  .topbar {
+    position: sticky; top: 4px; z-index: 100;
+    max-width: 960px; margin: 10px auto 0; padding: 8px 14px;
+    background: rgba(255, 250, 240, 0.92);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-gold);
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(122, 19, 16, 0.10);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .nav-links a {
+    text-decoration: none; font-size: 0.82rem; font-weight: 600;
+    color: var(--cinnabar-deep); padding: 4px 10px; border-radius: 999px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--cinnabar); color: #fff; }
+  .nav-tools { display: flex; gap: 6px; align-items: center; }
+  .tool-btn {
+    border: 1px solid var(--border-gold); background: var(--gold-pale);
+    color: var(--cinnabar-deep); font-size: 0.78rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
+  }
+  .tool-btn:hover { background: var(--gold); color: #fff; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 18px 16px 0; }
+
+  /* Hero */
+  .hero {
+    position: relative; overflow: hidden; border-radius: 24px;
+    background: linear-gradient(135deg, #6e100d 0%, #a81e19 42%, #c93424 72%, #8e5610 100%);
+    color: #fffaf0;
+    border: 2px solid var(--gold-light);
+    box-shadow: 0 18px 42px rgba(122, 19, 16, 0.28);
+    margin-bottom: 24px;
+  }
+  .hero-media {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+  }
+  .hero-media img {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    filter: saturate(1.14) contrast(1.04);
+  }
+  .hero-media::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(110,16,13,0.08) 0%, rgba(110,16,13,0.35) 55%, rgba(110,16,13,0.94) 100%);
+  }
+  .hero-badge-row {
+    position: absolute; top: 14px; left: 16px; right: 16px; z-index: 2;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .seal {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, var(--cinnabar-bright), var(--cinnabar-deep));
+    border: 1.5px solid var(--gold-light);
+    color: var(--gold-light); font-weight: 800; font-size: 0.78rem;
+    padding: 5px 12px; border-radius: 999px; letter-spacing: 0.04em;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+  }
+  .hero-content {
+    position: relative; z-index: 2; padding: 0 24px 26px; margin-top: -54px;
+  }
+  .hero-title {
+    margin: 0 0 8px;
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", Georgia, serif;
+    font-size: clamp(1.7rem, 4.2vw, 2.75rem);
+    line-height: 1.24; letter-spacing: 0.04em;
+    text-shadow: 0 3px 16px rgba(0,0,0,0.45);
+    color: #fff6dc;
+  }
+  .hero-sub {
+    margin: 0 0 16px; font-size: 0.98rem; color: #ffe7b8; max-width: 720px;
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
+    font-size: 0.85rem; color: #ffecc8; margin-bottom: 16px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: linear-gradient(135deg, #f8d474, #d4961e);
+    color: #3c0c09; font-weight: 800; font-size: 0.9rem;
+    padding: 9px 18px; border-radius: 999px; border: none; cursor: pointer;
+    box-shadow: 0 6px 18px rgba(212,150,30,0.42); transition: transform 0.18s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    background: rgba(255,250,240,0.16); color: #fffaf0;
+    border: 1px solid rgba(246,208,107,0.7); font-weight: 700; font-size: 0.88rem;
+    padding: 9px 16px; border-radius: 999px; cursor: pointer;
+    backdrop-filter: blur(6px); transition: all 0.18s;
+  }
+  .btn-ghost:hover { background: rgba(246,208,107,0.28); }
+
+  /* Golden Quote Banner */
+  .quote-carousel {
+    background: linear-gradient(135deg, #fff6e2 0%, #ffe8c8 100%);
+    border: 1.5px solid var(--gold);
+    border-left: 6px solid var(--cinnabar);
+    border-radius: 18px; padding: 18px 22px; margin-bottom: 24px;
+    box-shadow: var(--shadow-warm);
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  }
+  .qc-text-wrap { flex: 1; min-width: 240px; }
+  .qc-label { font-size: 0.76rem; font-weight: 800; color: var(--cinnabar); letter-spacing: 0.08em; }
+  .qc-quote {
+    margin: 6px 0 4px;
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 1.28rem; font-weight: 700; color: var(--cinnabar-deep);
+  }
+  .qc-source { font-size: 0.8rem; color: var(--ink-soft); }
+  .qc-controls { display: flex; gap: 8px; align-items: center; }
+
+  /* Tags Strip */
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tag {
+    font-size: 0.8rem; font-weight: 700; padding: 4px 12px; border-radius: 999px;
+    background: linear-gradient(135deg, rgba(185,36,30,0.12), rgba(212,150,30,0.18));
+    color: var(--cinnabar-deep); border: 1px solid rgba(185,36,30,0.28);
+  }
+
+  /* Section Cards */
+  .card {
+    background: var(--paper-card);
+    border: 1px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-warm);
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, var(--cinnabar), var(--gold-light), var(--jade));
+  }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .sec-title {
+    margin: 0; display: flex; align-items: center; gap: 10px;
+    font-family: "STKaiti", "KaiTi", "Noto Serif SC", serif;
+    font-size: 1.52rem; color: var(--cinnabar-deep);
+  }
+  .sec-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--cinnabar-bright), var(--cinnabar-deep));
+    color: var(--gold-light); font-family: sans-serif; font-size: 0.92rem; font-weight: 800;
+    border: 1px solid var(--gold-light);
+  }
+  .sec-time {
+    font-size: 0.8rem; font-weight: 700; color: var(--jade);
+    background: rgba(27,107,92,0.10); padding: 3px 10px; border-radius: 999px;
+  }
+
+  .art-figure {
+    margin: 14px 0 18px; border-radius: 16px; overflow: hidden;
+    border: 1.5px solid var(--border-gold);
+    box-shadow: 0 8px 22px rgba(60, 20, 12, 0.14);
+    background: #241614;
+  }
+  .art-figure img { width: 100%; display: block; object-fit: cover; max-height: 460px; }
+  .art-figure figcaption {
+    padding: 8px 14px; font-size: 0.8rem; color: #ffeec8;
+    background: linear-gradient(90deg, #5e110d, #8a2319);
+    display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  }
+
+  .callout {
+    background: linear-gradient(135deg, #fff2de, #fde6c0);
+    border-left: 5px solid var(--cinnabar);
+    border-radius: 12px; padding: 14px 16px; margin: 14px 0;
+    font-size: 0.95rem;
+  }
+  .callout.jade {
+    background: linear-gradient(135deg, #ecf7f4, #d7efe8);
+    border-left-color: var(--jade);
+  }
+
+  /* Comparison Table */
+  .table-wrap { overflow-x: auto; margin: 14px 0; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.92rem; }
+  th {
+    background: linear-gradient(135deg, var(--cinnabar-deep), var(--cinnabar));
+    color: var(--gold-light); padding: 10px 12px; text-align: left; font-weight: 800;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid rgba(212,150,30,0.3); vertical-align: top; }
+  tr:nth-child(even) td { background: rgba(253,242,208,0.45); }
+
+  /* 3 Iron Rules Grid */
+  .rules-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin: 16px 0;
+  }
+  .rule-box {
+    border-radius: 16px; padding: 18px;
+    background: linear-gradient(160deg, #fffaf0 0%, #fff0d6 100%);
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 6px 16px rgba(185,36,30,0.08);
+    transition: transform 0.2s;
+  }
+  .rule-box:hover { transform: translateY(-3px); }
+  .rule-tag {
+    display: inline-block; font-size: 0.74rem; font-weight: 800;
+    color: #fff; background: var(--cinnabar); padding: 2px 9px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .rule-box h4 { margin: 0 0 6px; font-size: 1.08rem; color: var(--cinnabar-deep); }
+  .rule-box p { margin: 0; font-size: 0.9rem; color: var(--ink-soft); }
+  .rule-check {
+    margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(212,150,30,0.5);
+    display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 700; color: var(--jade);
+    cursor: pointer;
+  }
+  .rule-check input { width: 17px; height: 17px; accent-color: var(--cinnabar); cursor: pointer; }
+
+  .checklist-progress {
+    margin-top: 12px; background: rgba(185,36,30,0.08); border-radius: 999px; height: 12px; overflow: hidden;
+  }
+  .checklist-progress > div {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--jade), var(--gold), var(--cinnabar));
+    transition: width 0.25s ease;
+  }
+
+  /* Interactive Quiz */
+  .quiz-box {
+    background: linear-gradient(135deg, #fff5e8, #fdecd2);
+    border: 1.5px solid var(--gold); border-radius: 18px; padding: 18px; margin-top: 10px;
+  }
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .quiz-score {
+    font-size: 0.85rem; font-weight: 800; color: #fff;
+    background: linear-gradient(135deg, var(--cinnabar), var(--gold));
+    padding: 4px 12px; border-radius: 999px;
+  }
+  .quiz-q { font-size: 1.02rem; font-weight: 700; color: var(--cinnabar-deep); margin: 0 0 12px; }
+  .quiz-opts { display: grid; gap: 10px; }
+  .quiz-opt {
+    text-align: left; width: 100%; border: 1.5px solid rgba(212,150,30,0.55);
+    background: #fffaf0; color: var(--ink); font-size: 0.92rem; line-height: 1.5;
+    padding: 11px 14px; border-radius: 12px; cursor: pointer; transition: all 0.18s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--cinnabar); background: #fff0e5; }
+  .quiz-opt.correct { background: #e1f5ed; border-color: var(--jade); color: #11473c; font-weight: 700; }
+  .quiz-opt.wrong { background: #fde6e4; border-color: var(--cinnabar); color: var(--cinnabar-deep); }
+  .quiz-fb {
+    margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+    background: #fff; border-left: 4px solid var(--jade); font-size: 0.9rem; display: none;
+  }
+  .quiz-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+
+  /* Golden Quotes Wall */
+  .quotes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .q-card {
+    background: linear-gradient(155deg, #fffdf7, #fdf0d8);
+    border: 1px solid var(--border-gold); border-radius: 14px; padding: 14px 16px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .q-card p { margin: 0; font-family: "STKaiti","KaiTi","Noto Serif SC",serif; font-size: 1.08rem; color: var(--cinnabar-deep); font-weight: 600; }
+  .q-card .q-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--ink-soft); }
+
+  /* Transcript */
+  .transcript-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .search-input {
+    flex: 1; min-width: 200px; padding: 8px 14px; border-radius: 999px;
+    border: 1.5px solid var(--border-gold); background: #fff; font-size: 0.9rem; outline: none;
+  }
+  .search-input:focus { border-color: var(--cinnabar); }
+  .act-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .act-tab {
+    border: 1px solid var(--border-gold); background: #fffaf0; color: var(--cinnabar-deep);
+    font-size: 0.78rem; font-weight: 700; padding: 4px 11px; border-radius: 999px; cursor: pointer;
+  }
+  .act-tab.active { background: var(--cinnabar); color: #fff; border-color: var(--cinnabar); }
+  .tr-list { max-height: 520px; overflow-y: auto; padding-right: 6px; }
+  .tr-item {
+    display: flex; gap: 10px; padding: 8px 10px; border-radius: 10px;
+    border-bottom: 1px dashed rgba(212,150,30,0.3); font-size: 0.92rem;
+  }
+  .tr-item:hover { background: rgba(253,242,208,0.65); }
+  .tr-ts {
+    flex: 0 0 54px; font-family: monospace; font-weight: 800; font-size: 0.8rem;
+    color: var(--jade); padding-top: 2px;
+  }
+  .tr-role { font-weight: 800; color: var(--cinnabar); margin-right: 4px; }
+  .tr-role.disciple { color: var(--jade); }
+  mark { background: #ffe071; color: #3c0c09; padding: 0 3px; border-radius: 4px; }
+
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--cinnabar-deep); color: var(--gold-light);
+    border: 1px solid var(--gold-light); padding: 9px 20px; border-radius: 999px;
+    font-size: 0.86rem; font-weight: 700; opacity: 0; pointer-events: none;
+    transition: all 0.25s; z-index: 9999; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  footer {
+    text-align: center; font-size: 0.82rem; color: var(--ink-soft); margin-top: 32px;
+  }
+  @media (max-width: 640px) {
+    .hero-content { padding: 0 16px 20px; margin-top: -36px; }
+    .card { padding: 18px 14px; }
+  }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="readProgress"></div></div>
+
+<nav class="topbar">
+  <div class="nav-links">
+    <a href="#sec1">边界</a>
+    <a href="#sec2">筛子</a>
+    <a href="#sec3">三条铁律</a>
+    <a href="#sec4">竹篱笆</a>
+    <a href="#quiz">自测</a>
+    <a href="#quotes">金句</a>
+    <a href="#transcript">逐字原稿</a>
+  </div>
+  <div class="nav-tools">
+    <button class="tool-btn" id="fontBtn" type="button">字号：标准</button>
+    <button class="tool-btn" id="topBtn" type="button">↑ 顶部</button>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-media">
+      <div class="hero-badge-row">
+        <span class="seal">🏮 新中式朱砂鎏金典藏版</span>
+        <span class="seal">⏱️ 06:16 · 处世智慧</span>
+      </div>
+      <img src="./images/00_img.jpg" alt="师徒竹院扎篱笆封面插画" />
+    </div>
+    <div class="hero-content">
+      <h1 class="hero-title">逢人且说三分话，未可全抛一片心</h1>
+      <p class="hero-sub">「心里有篱笆，身边才有真朋友；谁走进你的生命都好，前提是你永远是你自己。」</p>
+      <div class="hero-meta">
+        <span>👤 作者：王勁淞</span>
+        <span>📅 归档：2026-12-26</span>
+        <span>📂 分区：personal</span>
+        <span>🎨 风格 A：朱砂红 × 琥珀金 × 暖象牙</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://www.facebook.com/share/v/1Mn6ywAnwN/" target="_blank" rel="noopener noreferrer">🎬 前往原视频（Facebook）</a>
+        <a class="btn-ghost" href="#quiz">🎯 开始分寸感自测</a>
+        <a class="btn-ghost" href="#transcript">📜 查看完整逐字原稿</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="tags-row">
+    <span class="tag">#处世智慧</span>
+    <span class="tag">#人情世故</span>
+    <span class="tag">#视频笔记</span>
+    <span class="tag">#国学古训</span>
+    <span class="tag">#自我成长</span>
+    <span class="tag">#边界感</span>
+  </div>
+
+  <!-- Rotating Golden Quote -->
+  <section class="quote-carousel" aria-label="每日金句轮播">
+    <div class="qc-text-wrap">
+      <div class="qc-label">✨ 核心金句精选</div>
+      <div class="qc-quote" id="qcQuote">「坦诚是教养，毫无边界是愚蠢。」</div>
+      <div class="qc-source" id="qcSource">—— 第一幕 · 00:24</div>
+    </div>
+    <div class="qc-controls">
+      <button class="tool-btn" id="qcCopy" type="button">📋 复制</button>
+      <button class="tool-btn" id="qcNext" type="button">换一句 →</button>
+    </div>
+  </section>
+
+  <!-- Section 1 -->
+  <section class="card" id="sec1">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">一</span>坦诚是教养，毫无边界是愚蠢</h2>
+      <span class="sec-time">00:00 – 01:23</span>
+    </div>
+    <figure class="art-figure">
+      <img src="./images/01_img.jpg" alt="朱漆屏风与边界红线" />
+      <figcaption><span>配图 1 · 朱漆屏风与边界红线</span><span>新中式朱砂鎏金插画</span></figcaption>
+    </figure>
+    <div class="callout">
+      <strong>开篇当头棒喝：</strong>想毁掉一段关系，最快的方法就是<strong>毫无保留</strong>。心是一点一点凉的，不是一次凉透的。
+    </div>
+    <p>别人刚说一句「我懂你」，就把家里的丑事、手里的存财、心里的软肋竹筒倒豆子全交代了——师父一语点破：</p>
+    <ul>
+      <li>你以为遇见了知己，其实只是提前把<strong>「使用说明书」和「报废指南」</strong>亲手交到了别人手里。</li>
+      <li>一根竹条，<strong>折得越狠，断得越快</strong>。你以为是交心，其实是交底。</li>
+      <li>底牌亮得太早，你在别人眼里就没了敬畏；<strong>留一手，不是不信人，是留着日后好相见。</strong></li>
+    </ul>
+    <figure class="art-figure">
+      <img src="./images/02_img.jpg" alt="原片剧照：师父劈竹讲道理" />
+      <figcaption><span>配图 2 · 原片关键画面（00:54）</span><span>「一根竹条，折得越狠，断得越快」</span></figcaption>
+    </figure>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="card" id="sec2">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">二</span>时间与利益是筛子：韩信萧何 vs 管仲鲍叔牙</h2>
+      <span class="sec-time">01:24 – 03:50</span>
+    </div>
+    <figure class="art-figure">
+      <img src="./images/03_img.jpg" alt="时间与利益的青铜天平" />
+      <figcaption><span>配图 3 · 淡若水 vs 甘若醴</span><span>青铜天平隐喻：时间筛出的才是知己</span></figcaption>
+    </figure>
+    <p><strong>情分可以记一辈子，判断力一秒钟都不能交出去。</strong>别把人当神，也别把人当鬼。看看历史上的两组对照：</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>典故对照</th><th>昔日情分</th><th>关键转折 / 考验</th><th>师父核心启发</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>韩信 × 萧何</strong></td>
+            <td>月下追韩信，拼死保举登坛拜将（知遇之恩）</td>
+            <td>吕后欲杀韩信，萧何写信骗他进长乐宫</td>
+            <td>恩是恩，命是命；变的不是人变坏，而是<strong>位置与处境</strong></td>
+          </tr>
+          <tr>
+            <td><strong>管仲 × 鲍叔牙</strong></td>
+            <td>做生意多拿分红、打仗当逃兵，人人唾骂</td>
+            <td>鲍叔牙懂他家贫奉母，甘居其下保他做相国</td>
+            <td>「生我者父母，知我者鲍子也」——<strong>知己要拿年头去换</strong></td>
+          </tr>
+          <tr>
+            <td><strong>淡若水 vs 甘若醴</strong></td>
+            <td>《庄子·山木》：甜酒喝多伤身、放久发酸</td>
+            <td>白开水看似平淡，却能养命、能流长</td>
+            <td><strong>淡不是冷漠，是不黏稠</strong>；亲近但不侵入，关心但不越界</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout jade">
+      <strong>筛人公式：</strong>认识三天拍胸脯喊兄弟的多半是酒肉局；一见面催你掏心窝子的往往藏着算计。真正值得深交的人，是经历过<strong>利益分配</strong>、扛过<strong>误会低谷</strong>后，明知你的软肋，依然守得住分寸、护得住底线。
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="card" id="sec3">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">三</span>平时相处，死守三条铁律</h2>
+      <span class="sec-time">03:52 – 05:19</span>
+    </div>
+    <figure class="art-figure">
+      <img src="./images/04_img.jpg" alt="手持心火莲灯立于竹门旁" />
+      <figcaption><span>配图 4 · 手里必须有火</span><span>你可以借别人的光，但自己手里必须有火</span></figcaption>
+    </figure>
+    <p>点击下方复选框完成你的「关系边界自检打卡」（进度自动记忆）：</p>
+    <div class="rules-grid">
+      <div class="rule-box">
+        <span class="rule-tag">第一铁律 · 03:55</span>
+        <h4>交心，但别急着交底</h4>
+        <p>信任是「分期付款」的，别刚认识几天就一次性付清。留三分不是虚伪，是给自己留条退路。</p>
+        <label class="rule-check"><input type="checkbox" class="rule-cb" data-key="r1" /> 我已牢记：底牌握在自己手里</label>
+      </div>
+      <div class="rule-box">
+        <span class="rule-tag">第二铁律 · 04:21</span>
+        <h4>信人，但不能失察</h4>
+        <p>别听酒桌上吹什么，看利益面前让不让、落魄时躲不躲、翻脸后会不会拿秘密当谈资。话可以漂亮，手不会骗人。</p>
+        <label class="rule-check"><input type="checkbox" class="rule-cb" data-key="r2" /> 我已牢记：顺境看热情，冲突看分寸</label>
+      </div>
+      <div class="rule-box">
+        <span class="rule-tag">第三铁律 · 04:49</span>
+        <h4>重情，但绝不依附</h4>
+        <p>爱到没了自己，不叫爱，叫寄生。可以借他人的光，但你的路得自己走，你的火得自己点。</p>
+        <label class="rule-check"><input type="checkbox" class="rule-cb" data-key="r3" /> 我已牢记：永远保持独立与清醒</label>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:700;color:var(--cinnabar-deep);">
+      <span>边界修炼打卡进度</span><span id="checkCount">0 / 3</span>
+    </div>
+    <div class="checklist-progress"><div id="checkBar"></div></div>
+  </section>
+
+  <!-- Section 4 -->
+  <section class="card" id="sec4">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">四</span>院子里的竹篱笆：留三分体面，留三分清醒</h2>
+      <span class="sec-time">05:19 – 06:16</span>
+    </div>
+    <figure class="art-figure">
+      <img src="./images/05_img.jpg" alt="原片剧照：院中竹篱笆" />
+      <figcaption><span>配图 5 · 原片关键画面（05:25）</span><span>「阳光照得进来，春风吹得进来，朋友推门照样喝茶」</span></figcaption>
+    </figure>
+    <p>师父扎篱笆，从来不是为了防贼，也不是把谁挡在外面，而是<strong>温和地告诉所有人：哪里可以靠近，哪里应该停下。</strong></p>
+    <div class="callout">
+      <strong>终极答案：</strong>关系再铁，留三分体面；感情再浓，留三分清醒。没有边界的心软，只会喂出不知感恩的恶鬼。<br />
+      <strong>「路，你自己走；门，你自己开。」</strong>
+    </div>
+  </section>
+
+  <!-- Interactive Quiz -->
+  <section class="card" id="quiz">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">测</span>分寸感情景自测（5 题互动）</h2>
+      <span class="sec-time">即时解析</span>
+    </div>
+    <div class="quiz-box">
+      <div class="quiz-header">
+        <span id="qStep" style="font-weight:800;color:var(--cinnabar-deep);">第 1 / 5 题</span>
+        <span class="quiz-score" id="qScore">当前得分：0 / 5</span>
+      </div>
+      <p class="quiz-q" id="qText"></p>
+      <div class="quiz-opts" id="qOpts"></div>
+      <div class="quiz-fb" id="qFb"></div>
+      <div class="quiz-nav">
+        <button class="tool-btn" id="qReset" type="button">🔄 重新测试</button>
+        <button class="btn-primary" id="qNext" type="button" style="padding:7px 16px;font-size:0.86rem;">下一题 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Golden Quotes Wall -->
+  <section class="card" id="quotes">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">句</span>金句珍藏墙（一键复制）</h2>
+      <span class="sec-time">8 条精选</span>
+    </div>
+    <div class="quotes-grid" id="quotesGrid"></div>
+  </section>
+
+  <!-- Full Verbatim Transcript -->
+  <section class="card" id="transcript">
+    <div class="sec-head">
+      <h2 class="sec-title"><span class="sec-num">稿</span>完整逐字原稿（一字不漏 · 带时间戳）</h2>
+      <span class="sec-time">00:00 – 06:16</span>
+    </div>
+    <div class="transcript-tools">
+      <input type="search" class="search-input" id="trSearch" placeholder="🔍 输入关键词搜索（如：韩信、篱笆、竹条、底牌）..." />
+      <button class="tool-btn" id="trCopyAll" type="button">📋 复制全文原稿</button>
+      <button class="tool-btn" id="trToggle" type="button">收起 / 展开</button>
+    </div>
+    <div class="act-tabs" id="actTabs">
+      <button class="act-tab active" data-act="all" type="button">全部</button>
+      <button class="act-tab" data-act="1" type="button">第一幕：边界</button>
+      <button class="act-tab" data-act="2" type="button">第二幕：筛子</button>
+      <button class="act-tab" data-act="3" type="button">第三幕：三条铁律</button>
+      <button class="act-tab" data-act="4" type="button">第四幕：竹篱笆</button>
+    </div>
+    <div class="tr-list" id="trList"></div>
+  </section>
+
+  <footer>
+    新中式朱砂鎏金典藏版 · 原视频来源：<a href="https://www.facebook.com/share/v/1Mn6ywAnwN/" target="_blank" rel="noopener noreferrer" style="color:var(--cinnabar);">Facebook 原片链接</a> · 2026-12-26 归档
+  </footer>
+</main>
+
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+(function(){
+  // Safe sandbox storage helpers
+  var memStore = {};
+  function safeGet(k){ try { return window.localStorage ? window.localStorage.getItem(k) : (memStore[k] || null); } catch(e){ return memStore[k] || null; } }
+  function safeSet(k,v){ memStore[k] = String(v); try { if(window.localStorage) window.localStorage.setItem(k, String(v)); } catch(e){} }
+
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1800);
+  }
+  function copyText(text, label){
+    var ok = false;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function(){ showToast(label || '已复制'); }).catch(function(){ fallbackCopy(text, label); });
+        return;
+      }
+    } catch(e){}
+    fallbackCopy(text, label);
+  }
+  function fallbackCopy(text, label){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(label || '已复制');
+    } catch(e){ showToast('请长按手动复制'); }
+  }
+
+  // Reading progress
+  window.addEventListener('scroll', function(){
+    var st = window.scrollY || document.documentElement.scrollTop || 0;
+    var dh = (document.documentElement.scrollHeight - document.documentElement.clientHeight) || 1;
+    document.getElementById('readProgress').style.width = Math.min(100, Math.max(0, (st / dh) * 100)) + '%';
+  }, { passive: true });
+
+  // Font toggle & Top button
+  var isLarge = false;
+  var fontBtn = document.getElementById('fontBtn');
+  fontBtn.addEventListener('click', function(){
+    isLarge = !isLarge;
+    document.body.classList.toggle('fs-large', isLarge);
+    fontBtn.textContent = isLarge ? '字号：大字' : '字号：标准';
+  });
+  document.getElementById('topBtn').addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // Golden Quotes Data
+  var QUOTES = [
+    { q: '坦诚是教养，毫无边界是愚蠢。', s: '第一幕 · 00:24' },
+    { q: '你以为遇见了知己，其实只是把使用说明书和报废指南交到了别人手里。', s: '第一幕 · 00:37' },
+    { q: '一根竹条，折得越狠，断得越快。你以为是交心，其实是交底。', s: '第一幕 · 00:53' },
+    { q: '情分可以记一辈子，判断力一秒钟都不能交出去。', s: '第二幕 · 02:13' },
+    { q: '时间是筛子，筛出来的，才叫知己。', s: '第二幕 · 03:17' },
+    { q: '信任是分期付款的，别刚认识几天就一次性付清。', s: '第三幕 · 04:04' },
+    { q: '顺境里的热情全是锦上添花，冲突里的分寸，才是一个人的人品底色。', s: '第三幕 · 04:35' },
+    { q: '心里有篱笆，身边才有真朋友；路你自己走，门你自己开。', s: '第四幕 · 05:43 / 06:13' }
+  ];
+
+  // Carousel
+  var qcIdx = 0;
+  function renderQC(){
+    document.getElementById('qcQuote').textContent = '「' + QUOTES[qcIdx].q + '」';
+    document.getElementById('qcSource').textContent = '—— ' + QUOTES[qcIdx].s;
+  }
+  document.getElementById('qcNext').addEventListener('click', function(){ qcIdx = (qcIdx + 1) % QUOTES.length; renderQC(); });
+  document.getElementById('qcCopy').addEventListener('click', function(){ copyText(QUOTES[qcIdx].q, '金句已复制'); });
+
+  // Quotes Wall
+  var qGrid = document.getElementById('quotesGrid');
+  QUOTES.forEach(function(item){
+    var div = document.createElement('div');
+    div.className = 'q-card';
+    var p = document.createElement('p'); p.textContent = '「' + item.q + '」';
+    var foot = document.createElement('div'); foot.className = 'q-foot';
+    var sp = document.createElement('span'); sp.textContent = item.s;
+    var bt = document.createElement('button'); bt.className = 'tool-btn'; bt.type = 'button'; bt.textContent = '复制';
+    bt.addEventListener('click', function(){ copyText(item.q, '金句已复制'); });
+    foot.appendChild(sp); foot.appendChild(bt);
+    div.appendChild(p); div.appendChild(foot);
+    qGrid.appendChild(div);
+  });
+
+  // 3 Rules Checklist
+  var cbs = document.querySelectorAll('.rule-cb');
+  function updateCheckUI(){
+    var done = 0;
+    cbs.forEach(function(cb){ if(cb.checked) done++; });
+    document.getElementById('checkCount').textContent = done + ' / ' + cbs.length;
+    document.getElementById('checkBar').style.width = ((done / cbs.length) * 100) + '%';
+  }
+  cbs.forEach(function(cb){
+    var key = 'fence_rule_' + cb.getAttribute('data-key');
+    if (safeGet(key) === '1') cb.checked = true;
+    cb.addEventListener('change', function(){ safeSet(key, cb.checked ? '1' : '0'); updateCheckUI(); });
+  });
+  updateCheckUI();
+
+  // Quiz
+  var QUIZ = [
+    {
+      q: '新认识不到一周的同事/朋友对你非常热情，说「我最懂你了」，并追问你家里的烦心事和存款情况，你应该？',
+      opts: ['觉得遇到知己，趁热打铁把心里话全倒出来', '温和微笑，只聊三分日常，守住家庭与财务底牌', '立刻把对方拉黑，从此谁也不信'],
+      ans: 1,
+      fb: '正解！信任是「分期付款」的，刚认识几天就一次性付清等于交出使用说明书。留三分不是虚伪，而是留退路。'
+    },
+    {
+      q: '视频用「韩信与萧何」对比「管仲与鲍叔牙」，最想说明的核心道理是？',
+      opts: ['世界上根本不存在真正值得深交的知己', '越是帮过你的人越危险，一定要远离', '变的是位置与处境，所以要用时间与利益去筛，情分记心上但判断力不能交出去'],
+      ans: 2,
+      fb: '正解！「别把人当神，也别把人当鬼。」既不盲目乐观，也不走向极端怀疑。'
+    },
+    {
+      q: '师父说「君子之交淡若水」，这里的「淡」真正指的是什么？',
+      opts: ['彼此冷漠、平时绝不联系', '不黏稠、不靠交换秘密绑架感情，亲近但不侵入、关心但不越界', '只谈利益，不谈任何感情'],
+      ans: 1,
+      fb: '正解！甜酒喝多了伤身、放久发酸；清水看似淡，却能养命流长。「你有你的江湖，我有我的院落。」'
+    },
+    {
+      q: '判断一个人是否值得深交，最靠谱的观察窗口是？',
+      opts: ['看他在酒桌上话说得够不够漂亮、拍胸脯够不够响', '看他在利益面前让不让、你落魄时躲不躲、翻脸后守不守得住秘密', '看他是否天天找你聊天、秒回消息'],
+      ans: 1,
+      fb: '正解！话可以漂亮，手不会骗人；顺境看热情，冲突里的分寸才是人品底色。'
+    },
+    {
+      q: '师父在院子里扎起竹篱笆，真正象征什么？',
+      opts: ['心里筑起高墙，谁也不准靠近', '温和告诉所有人边界在哪里：阳光春风进来，朋友推门照样喝茶', '为了防止小偷翻墙进院子'],
+      ans: 1,
+      fb: '正解！心里有篱笆，身边才有真朋友。立在心里，比扎在院里更要紧。'
+    }
+  ];
+  var qi = 0, qScore = 0, qAnswered = false;
+  function renderQuiz(){
+    qAnswered = false;
+    var item = QUIZ[qi];
+    document.getElementById('qStep').textContent = '第 ' + (qi + 1) + ' / ' + QUIZ.length + ' 题';
+    document.getElementById('qScore').textContent = '当前得分：' + qScore + ' / ' + QUIZ.length;
+    document.getElementById('qText').textContent = item.q;
+    var fb = document.getElementById('qFb'); fb.style.display = 'none'; fb.textContent = '';
+    var optsWrap = document.getElementById('qOpts'); optsWrap.innerHTML = '';
+    item.opts.forEach(function(opt, idx){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'quiz-opt';
+      b.textContent = String.fromCharCode(65 + idx) + '. ' + opt;
+      b.addEventListener('click', function(){
+        if (qAnswered) return;
+        qAnswered = true;
+        var all = optsWrap.querySelectorAll('.quiz-opt');
+        all.forEach(function(btn, bi){
+          btn.disabled = true;
+          if (bi === item.ans) btn.classList.add('correct');
+          else if (bi === idx && idx !== item.ans) btn.classList.add('wrong');
+        });
+        if (idx === item.ans) qScore++;
+        document.getElementById('qScore').textContent = '当前得分：' + qScore + ' / ' + QUIZ.length;
+        fb.textContent = (idx === item.ans ? '✅ ' : '💡 ') + item.fb;
+        fb.style.display = 'block';
+        document.getElementById('qNext').textContent = (qi < QUIZ.length - 1) ? '下一题 →' : '查看评级 🎉';
+      });
+      optsWrap.appendChild(b);
+    });
+  }
+  document.getElementById('qNext').addEventListener('click', function(){
+    if (qi < QUIZ.length - 1) { qi++; renderQuiz(); }
+    else {
+      var level = qScore === 5 ? '🏆 通透知己 · 篱笆已成' : (qScore >= 3 ? '🌿 清醒守界 · 渐入佳境' : '🏮 初悟三分 · 建议重读三铁律');
+      var fb = document.getElementById('qFb');
+      fb.style.display = 'block';
+      fb.textContent = '测试完成！你的得分：' + qScore + ' / 5 — ' + level;
+    }
+  });
+  document.getElementById('qReset').addEventListener('click', function(){ qi = 0; qScore = 0; document.getElementById('qNext').textContent = '下一题 →'; renderQuiz(); });
+  renderQuiz();
+
+  // Transcript
+  var TR = [
+    ['1','00:00','师父','徒儿记住，想毁掉一段关系，最快的方法就是毫无保留。'],
+    ['1','00:04','弟子','师父，这也太绝了吧。知己不能，连最亲的人也要防？'],
+    ['1','00:07','师父','我说的不是谁都别信，是任何关系，都不能深到让你失去自己。'],
+    ['1','00:11','弟子','可关系越好，不是越该坦诚吗？弟子听着，心里直发凉。'],
+    ['1','00:16','师父','你把心掏得干干净净，别人就不敢拿去踩？心是一点一点凉的，不是一次凉透的。坦诚是教养，毫无边界是愚蠢。'],
+    ['1','00:27','师父','别人刚说一句“我懂你”，你就像抓住救命稻草，把家里的丑事、手里的存财、心里的软肋，竹筒倒豆子全交代了。'],
+    ['1','00:34','弟子','师父，弟子就是这样的人。'],
+    ['1','00:37','师父','你以为遇见了知己，其实你只是提前把“使用说明书”和“报废指南”，亲手交到了别人手里。这话难听，却是实情。'],
+    ['1','00:47','弟子','可弟子忍不住，一有人对我好，我就全说了。'],
+    ['1','00:53','师父','你听——（啪！劈竹）一根竹条，折得越狠，断得越快。人也是，你以为是交心，其实是交底。'],
+    ['1','01:02','弟子','交底不好吗？弟子觉得掏心掏肺才叫真。'],
+    ['1','01:05','师父','真心待你，就别拿软肋去试他。底牌亮得太早，你在别人眼里就没了敬畏。给得太快太多，关系不是坏在别人手上，是坏在你自己手上。'],
+    ['1','01:16','弟子','留一手，不是不信人，是留着日后好相见。'],
+    ['1','01:20','师父','你越是没有秘密，别人越不拿你当回事。'],
+    ['2','01:24','弟子','可真正有过命交情的人，总该绝对信任吧？'],
+    ['2','01:27','师父','可以信，但不能因为信，就把脑子关掉。'],
+    ['2','01:31','弟子','韩信和萧何，够不够深？萧何月下追韩信，那是知遇之恩。'],
+    ['2','01:35','师父','韩信落魄时，是萧何拼死保举，才让他登坛拜将。后来吕后要杀韩信，是谁写信把他骗进长乐宫的？还是萧何。够深的人，刀也最快。'],
+    ['2','01:47','弟子','韩信到死都念着这份恩，可恩是恩，命是命。'],
+    ['2','01:51','师父','这话，你得记一辈子。'],
+    ['2','01:54','弟子','所以越是信任的人，捅刀越深？'],
+    ['2','01:57','师父','你要是只看懂这一层，这竹子就白劈了。萧何没变坏，韩信也没变傻，变的是位置和处境。过去他能为你两肋插刀，不代表今天他不会为自保拿你开刀。要信，信人，也要信自己这双眼睛。情分可以记一辈子，判断力一秒钟都不能交出去。别把人当神，也别把人当鬼。'],
+    ['2','02:20','弟子','他守得住旧情，也守不住自己的饭碗。照这么说，这世上就没人能深交了吧？'],
+    ['2','02:27','师父','又走极端了。史书里有韩信萧何，也有管仲和鲍叔牙。管仲年轻时做生意多拿分红、打仗当逃兵，人人都骂他贪生怕死；只有鲍叔牙懂他，是家里穷，有老母要养。后来鲍叔牙甘愿位居他之下，保他做了相国。所以管仲才说：“生我者父母，知我者鲍子也。”这世上不是没有知己，是知己要拿年头去换。'],
+    ['2','02:53','弟子','那到底怎么分清，谁是萧何，谁是鲍叔牙？'],
+    ['2','02:57','师父','看时间，看利益。认识三天就拍胸脯喊你兄弟的，多半是酒肉局；一见面就催你掏心窝子的，往往藏着算计。真正值得深交的人，从来不是聊出来的，而是经历过利益分配、扛过误会低谷之后，他明知你的软肋，却依然守得住分寸、护得住底线。时间是筛子，筛出来的，才叫知己。'],
+    ['2','03:21','弟子','弟子记下了。《庄子·山木》篇里讲：“君子之交淡若水，小人之交甘若醴。”（注：原音频音近“该若离”，典故作“甘若醴”）'],
+    ['2','03:28','弟子','淡得像白开水，那还叫好朋友？'],
+    ['2','03:30','师父','甜酒好喝，喝多了伤身，放久了发酸；水看着淡，却能养命，能流长。这里的淡，不是冷漠，是不黏稠。不靠交换秘密绑架感情，不靠天天腻在一起证明忠诚。亲近但不侵入，关心但不越界。你有你的江湖，我有我的院落。'],
+    ['2','03:48','弟子','那怎么才算刚刚好？'],
+    ['2','03:50','师父','不远不近，刚好。'],
+    ['3','03:52','师父','平时相处，死守三条铁律。第一：交心，但别急着交底。'],
+    ['3','03:58','弟子','这怎么说？'],
+    ['3','03:59','师父','老话讲，“逢人且说三分话，未可全抛一片心。”信任是分期付款的，别刚认识几天就一次性付清。底牌亮得太早，你在别人眼里就没了敬畏。留三分不是虚伪，是给自己留条退路。'],
+    ['3','04:15','弟子','交得快的人，多半凉得也快，要慢一点、看久一点。'],
+    ['3','04:18','师父','底牌握在自己手里，才算是底牌。'],
+    ['3','04:21','师父','第二：信人，但不能失察。'],
+    ['3','04:25','弟子','怎么才算不失察？'],
+    ['3','04:26','师父','别听他在酒桌上吹什么，看他在利益面前让不让，看你落魄时他躲不躲，看你们翻脸后他会不会把你的秘密当成谈资。顺境里的热情全是锦上添花，冲突里的分寸，才是一个人的人品底色。话可以漂亮，手不会骗人；利益一来，底就露出来了。你只看这一点就够。'],
+    ['3','04:47','弟子','弟子以前只听人说什么。'],
+    ['3','04:49','师父','第三：重情，但绝不依附。不管是多铁的朋友，还是同床共枕的伴侣，你可以借他的光，但你自己手里必须有火。'],
+    ['3','05:03','弟子','可以很爱一个人，但不能爱到最后活成别人的影子，连自己是谁都忘了。那弟子这条命……'],
+    ['3','05:09','师父','爱到没了自己，那不叫爱，叫寄生。谁走进你的生命都好，前提是你永远是你自己。你的路得自己走，你的火得自己点。'],
+    ['4','05:19','弟子','师父，弟子明白了。您在这院子里扎篱笆，不是为了防贼吧？'],
+    ['4','05:23','师父','你看，篱笆扎起来了，阳光照得进来，春风吹得进来；朋友来了，推开门，照样能坐下喝茶。这道篱笆从来不是把谁挡在外面——'],
+    ['4','05:36','弟子','而是温和地告诉所有人，哪里可以靠近，哪里应该停下。立在心里，比扎在院里更要紧。心里有篱笆，身边才有真朋友。'],
+    ['4','05:47','师父','没有边界的心软，只会喂出不知感恩的恶鬼。很多感情能善终，恰恰是彼此都知道分寸在哪。'],
+    ['4','05:55','弟子','那真正的深交，到底是什么？'],
+    ['4','05:59','师父','关系再铁，留三分体面；感情再浓，留三分清醒。我愿意把后背交给你，但就算有天你抽身离开，我也一个人站得稳，站得稳稳当当。'],
+    ['4','06:09','弟子','谁走进你的生命都好，前提是你永远是你自己。'],
+    ['4','06:13','师父','路，你自己走；门，你自己开。']
+  ];
+
+  var currentAct = 'all';
+  var trList = document.getElementById('trList');
+  var trSearch = document.getElementById('trSearch');
+  function escHtml(s){ return s.replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function renderTR(){
+    var kw = (trSearch.value || '').trim();
+    var kwEsc = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var re = kw ? new RegExp(kwEsc, 'gi') : null;
+    trList.innerHTML = '';
+    var count = 0;
+    TR.forEach(function(row){
+      if (currentAct !== 'all' && row[0] !== currentAct) return;
+      if (kw && row[3].toLowerCase().indexOf(kw.toLowerCase()) === -1 && row[2].indexOf(kw) === -1) return;
+      count++;
+      var div = document.createElement('div'); div.className = 'tr-item';
+      var ts = document.createElement('div'); ts.className = 'tr-ts'; ts.textContent = row[1];
+      var body = document.createElement('div');
+      var role = document.createElement('span');
+      role.className = 'tr-role' + (row[2] === '弟子' ? ' disciple' : '');
+      role.textContent = row[2] + '：';
+      var textSpan = document.createElement('span');
+      if (re) textSpan.innerHTML = escHtml(row[3]).replace(re, function(m){ return '<mark>' + m + '</mark>'; });
+      else textSpan.textContent = row[3];
+      body.appendChild(role); body.appendChild(textSpan);
+      div.appendChild(ts); div.appendChild(body);
+      trList.appendChild(div);
+    });
+    if (count === 0) trList.innerHTML = '<p style="text-align:center;color:var(--ink-soft);padding:16px;">未找到匹配内容</p>';
+  }
+  document.getElementById('actTabs').addEventListener('click', function(e){
+    if (!e.target.classList.contains('act-tab')) return;
+    document.querySelectorAll('.act-tab').forEach(function(b){ b.classList.remove('active'); });
+    e.target.classList.add('active');
+    currentAct = e.target.getAttribute('data-act');
+    renderTR();
+  });
+  trSearch.addEventListener('input', renderTR);
+  document.getElementById('trToggle').addEventListener('click', function(){
+    trList.style.display = (trList.style.display === 'none') ? 'block' : 'none';
+  });
+  document.getElementById('trCopyAll').addEventListener('click', function(){
+    var full = TR.map(function(r){ return '[' + r[1] + '] ' + r[2] + '：' + r[3]; }).join('\n');
+    copyText(full, '已复制全部逐字原稿');
+  });
+  renderTR();
+})();
+</script>
+</body>
+</html>
