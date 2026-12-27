@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《金剛經》上了岸，就把法船放下吧｜渡河登岸·晨曦豁然</title>
+  <style>
+    :root {
+      --bg: #0f1722;
+      --panel: rgba(23, 32, 48, 0.82);
+      --border: rgba(245, 158, 11, 0.28);
+      --amber: #fbbf24;
+      --sky: #7dd3fc;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
+      line-height: 1.9;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(125, 211, 252, 0.14), transparent 42%),
+        radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.16), transparent 45%),
+        linear-gradient(180deg, #0b1320 0%, #1d2536 55%, #2b2118 100%);
+      padding: 36px 16px 72px;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--panel);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 48px 42px 32px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(125, 211, 252, 0.06));
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tag.amber { color: var(--amber); background: rgba(251, 191, 36, 0.14); }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(27px, 4vw, 37px);
+      background: linear-gradient(120deg, #fffbeb 0%, #fcd34d 60%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { margin: 0; color: var(--muted); font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+    .content { padding: 32px 42px 48px; }
+    .video-card {
+      margin: 0 0 28px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .video-card video { display: block; width: 100%; max-height: 540px; }
+    .video-bar {
+      padding: 10px 16px;
+      background: #0f1623;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .boat-card {
+      padding: 22px 24px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(125, 211, 252, 0.08));
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 0 0 28px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .boat-btn {
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #111827;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .boat-btn:hover { transform: translateY(-1px); }
+    .figure-card {
+      margin: 24px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0b111c;
+    }
+    .figure-card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .figure-cap {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #131b29;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .style-pill { color: var(--amber); font-weight: 700; }
+    h2 {
+      font-size: 21px;
+      margin: 36px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--amber);
+      color: #fff;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 16px 0 26px;
+    }
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--amber); }
+    .card p { margin: 0; font-size: 14.5px; color: #cbd5e1; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+    .transcript {
+      padding: 22px 26px;
+      background: rgba(9, 13, 21, 0.65);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      font-size: 15px;
+      color: #cbd5e1;
+    }
+    .transcript p { margin: 0 0 11px; }
+    .transcript p:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) { .hero, .content { padding: 24px 18px; } }
+  </style>
+</head>
+<body>
+  <article class="wrap">
+    <header class="hero">
+      <div class="tags">
+        <span class="tag amber">⛵ 金刚经智慧｜法尚应舍</span>
+        <span class="tag">🌅 渡河登岸 · 晨曦豁然风</span>
+        <span class="tag">⏱️ 01:43</span>
+      </div>
+      <h1>上了岸，就把法船放下吧！</h1>
+      <p class="subtitle">「当鞋合脚时，鞋会被忘掉；当你过了河，就不会再惦记船了。」</p>
+    </header>
+
+    <main class="content">
+      <div class="video-card">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+        <div class="video-bar">
+          <span>🎬 原片播放：上了岸_就把法船放下吧.mp4</span>
+          <span>為改變命運平臺 · Facebook</span>
+        </div>
+      </div>
+
+      <div class="boat-card">
+        <div id="boatMsg">⛵ <strong>你现在还背着「船」在走路吗？</strong> 点右侧按钮，把过河的工具留在岸边。</div>
+        <button type="button" class="boat-btn" id="boatBtn">🌊 放下法船，轻装登岸</button>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/00_img.jpg" alt="敦煌飞天岩彩金箔渡河彼岸图" />
+        <figcaption class="figure-cap">
+          <span>图 1 · 过了河就把船留下——法是用来破除执着的，不是让你再执着于法</span>
+          <span class="style-pill">风格一：敦煌飞天岩彩金箔风</span>
+        </figcaption>
+      </figure>
+
+      <h2>一、三层清醒：别让「道理」变成新的牢笼</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>💊 病好即停药</h3>
+          <p>药能治病，病好了不必天天吃药；道理是渡河的船，过了河就不该背着船赶路。</p>
+        </div>
+        <div class="card">
+          <h3>🪞 警惕「空的傲慢」</h3>
+          <p>嘴上说一切皆空，心里却装着「我比别人更懂空」的傲慢——连「放下」也可能成为新的执着。</p>
+        </div>
+        <div class="card">
+          <h3>👟 鞋合脚便忘鞋</h3>
+          <p>法不是让你变成懂得很多道理的人，而是让你不再被道理困住，自在前行。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/01_img.jpg" alt="日系新海诚破晓霞光登岸走向山径图" />
+        <figcaption class="figure-cap">
+          <span>图 2 · 法尚应舍，何况非法——不把佛法变成新的束缚，才能真正轻装上路</span>
+          <span class="style-pill">风格二：日系新海诚破晓霞光动画风</span>
+        </figcaption>
+      </figure>
+
+      <figure class="figure-card">
+        <img src="./images/02_img.jpg" alt="东方侘寂木雕剪影空舟泊岸图" />
+        <figcaption class="figure-cap">
+          <span>图 3 · 当你过了河，就不会再惦记船了</span>
+          <span class="style-pill">风格三：东方侘寂木雕剪影风</span>
+        </figcaption>
+      </figure>
+
+      <h2>二、完整逐字稿</h2>
+      <div class="transcript">
+        <p><strong>弟子：</strong>师父，我最近读了很多经书，越读越觉得自己什么都不懂。</p>
+        <p><strong>师父：</strong>那你读懂了一点。</p>
+        <p><strong>弟子：</strong>读懂了什么？</p>
+        <p><strong>师父：</strong>知道自己不懂。</p>
+        <p><strong>弟子：</strong>可我想把佛法全部学会、牢牢记住，将来遇到任何烦恼都能找到答案。</p>
+        <p><strong>师父：</strong>你过河的时候，会带船一起走吗？</p>
+        <p><strong>弟子：</strong>当然不会，过了河就把船留下。</p>
+        <p><strong>师父：</strong>那你为什么读完经，却想把所有道理都背在身上？</p>
+        <p><strong>弟子：</strong>佛法不是智慧吗？为什么不能一直带着？</p>
+        <p><strong>师父：</strong>药能治病，病好了还要天天吃药吗？</p>
+        <p><strong>弟子：</strong>不必。</p>
+        <p><strong>师父：</strong>法也是如此。它是用来破除执着的，不是让你再执着于法。</p>
+        <p><strong>弟子：</strong>可是师父，如果连法都不执着，那我还修什么？</p>
+        <p><strong>师父：</strong>你看，有人执着金钱，有人执著名利，有人执着自己的见解。还有一种人更厉害。</p>
+        <p><strong>弟子：</strong>哪一种？</p>
+        <p><strong>师父：</strong>执着自己已经看破了金钱、名利和世俗。</p>
+        <p><strong>弟子：</strong>这也算执着？</p>
+        <p><strong>师父：</strong>他嘴上说一切皆空，心里却装着一个「我比别人更懂空」的傲慢。这不也是另一种牢笼吗？</p>
+        <p><strong>弟子：</strong>原来连放下都可能成为新的执着。</p>
+        <p><strong>师父：</strong>法尚应舍，何况非法。</p>
+        <p><strong>弟子：</strong>连法都要舍？</p>
+        <p><strong>师父：</strong>不是否定法，而是不把佛法变成新的束缚。</p>
+        <p><strong>弟子：</strong>弟子好像明白了。法不是让我成为一个懂得很多道理的人，而是让我不再被道理困住。</p>
+        <p><strong>师父：</strong>不错。</p>
+        <p><strong>弟子：</strong>那师父，什么时候才算真正学会了法？</p>
+        <p><strong>师父：</strong>你过了河，还记得船吗？</p>
+        <p><strong>弟子：</strong>记得。</p>
+        <p><strong>师父：</strong>还需要背着它走吗？</p>
+        <p><strong>弟子：</strong>不需要。</p>
+        <p><strong>师父：</strong>当鞋合脚时，鞋会被忘掉；当你过了河，就不会再惦记船了。</p>
+      </div>
+    </main>
+  </article>
+
+  <script>
+    const btn = document.getElementById("boatBtn");
+    const msg = document.getElementById("boatMsg");
+    let landed = false;
+    btn.addEventListener("click", () => {
+      landed = !landed;
+      if (landed) {
+        msg.innerHTML = "🌅 <strong>船已留在岸边。</strong>此刻鞋已合脚，只管轻装往前走。";
+        btn.textContent = "✨ 已登岸自在";
+      } else {
+        msg.innerHTML = "⛵ <strong>你现在还背着「船」在走路吗？</strong> 点右侧按钮，把过河的工具留在岸边。";
+        btn.textContent = "🌊 放下法船，轻装登岸";
+      }
+    });
+  </script>
+</body>
+</html>
