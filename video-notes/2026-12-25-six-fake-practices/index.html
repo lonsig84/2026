@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你是真修行吗？6件看起来像修行其实是假象的事</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Serif SC",serif;line-height:1.85;padding:0;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+.hero{padding:48px 34px;border-radius:20px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.3;margin-bottom:12px}
+.hero .sub{font-size:16px;opacity:.9}
+.meta{margin-top:16px;font-size:13px;opacity:.75}
+.video-box{border-radius:16px;overflow:hidden;margin:24px 0 32px;background:#000;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.video-box video{width:100%;max-height:540px;display:block}
+.card{border-radius:16px;padding:26px 28px;margin-bottom:22px}
+.card h2{font-size:21px;margin-bottom:14px}
+.card h3{font-size:17px;margin:14px 0 8px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gf-fig{margin:22px 0}
+.gf-frame img{width:100%;border-radius:14px;display:block;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.gf-placeholder{flex-direction:column;gap:8px;padding:20px;border-radius:14px;border:1.5px dashed rgba(128,128,128,.45);background:rgba(128,128,128,.08)}
+.gf-ph-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.gf-ph-title{font-weight:700;font-size:15px}
+.gf-ph-style{font-size:13px;opacity:.85}
+.gf-prompt{white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px;line-height:1.55;padding:12px;border-radius:8px;background:rgba(0,0,0,.12);max-height:150px;overflow:auto}
+.gf-copy{align-self:flex-start;padding:7px 14px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;background:#2563eb;color:#fff}
+figcaption{font-size:12.5px;opacity:.75;margin-top:8px;text-align:center}
+blockquote{padding:16px 20px;border-left:4px solid currentColor;border-radius:0 10px 10px 0;margin:14px 0;font-size:16px;background:rgba(128,128,128,.08)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left;vertical-align:top}
+.chk-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:8px;background:rgba(128,128,128,.07);transition:.2s}
+.chk-item.checked{opacity:.58;text-decoration:line-through}
+.chk-box{width:22px;height:22px;border:2px solid currentColor;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:13px}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.flip-card{perspective:900px;cursor:pointer;min-height:170px}
+.flip-inner{position:relative;width:100%;height:170px;transition:transform .55s;transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.flip-back{transform:rotateY(180deg)}
+.footer{text-align:center;font-size:12.5px;opacity:.65;margin-top:40px}
+body{background:#12110f;color:#eee6d4}.hero{background:linear-gradient(135deg,#2a1f16,#6b4b22);border:1px solid #d4af37;color:#fff4d2}.card{background:#1c1a16;border:1px solid rgba(212,175,55,.28)}th{color:#e6c35c}
+
+.transcript-card{margin-top:26px;border-radius:16px;padding:24px 28px;background:rgba(128,128,128,.07);border:1px solid rgba(128,128,128,.25)}
+.transcript-card details summary{cursor:pointer;font-size:19px;font-weight:700;padding:4px 0;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.transcript-card details summary::-webkit-details-marker{display:none}
+.ts-badge{font-size:12px;opacity:.75;font-weight:400;padding:2px 10px;border-radius:999px;background:rgba(128,128,128,.18)}
+.ts-body{margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.2);font-size:15px;line-height:1.95}
+.ts-body p{margin-bottom:14px;text-align:justify}
+.ts-body .ts-sec{font-weight:700;font-size:15.5px;margin:18px 0 8px;padding:4px 10px;border-left:3px solid currentColor;background:rgba(128,128,128,.1);border-radius:0 6px 6px 0}
+.ts-time{font-family:Consolas,monospace;font-size:12px;opacity:.6;margin-right:6px}
+.ts-actions{display:flex;gap:10px;margin:12px 0 4px}
+.ts-btn{padding:6px 14px;border:none;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:600;background:#475569;color:#fff}
+
+
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px;background:rgba(128,128,128,.18)}
+.story-card{border-radius:14px;padding:18px 20px;margin:14px 0;background:rgba(128,128,128,.08);border-left:4px solid currentColor}
+.story-card h3{margin:0 0 8px;font-size:17px}
+.step-list{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.step-row{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:rgba(128,128,128,.07)}
+.step-num{min-width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:rgba(212,175,55,.22)}
+.callout{padding:14px 18px;border-radius:12px;margin:14px 0;background:rgba(128,128,128,.1);font-size:14.5px}
+.ill-card{border-radius:14px;padding:18px 20px;margin:14px 0;background:rgba(128,128,128,.06);border:1px solid rgba(128,128,128,.2)}
+.ill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px;font-size:14px}
+.ill-box{padding:10px 12px;border-radius:10px;background:rgba(128,128,128,.08)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>你是真修行吗？6件看起来像修行其实是假象的事</h1>
+    <div class="sub">為改變命運平臺 · 37分钟深度剖析（含3则震撼案例 + 4句实修总口诀）</div>
+    <div class="meta">来源：Facebook · 為改變命運平臺 ｜ 时长 37:31 ｜ 风格：宋代朱批辟伪 · 黑金对照卷</div>
+  </header>
+  <div class="video-box">
+    <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+  </div>
+  
+<div class="card">
+  <h2>序言：决定真假修行的分水岭——「相」与「性」</h2>
+  <blockquote><strong>「心平何劳持戒，行直何用修禅。」</strong>——六祖惠能《坛经》<br><strong>「凡所有相，皆是虚妄；若见诸相非相，即见如来。」</strong>——《金刚经》</blockquote>
+  <p>佛门开出<strong>八万四千法门</strong>，每个法门都是针对特定心病的<strong>「药方（方便）」</strong>：贪心重教布施，嗔心重教慈悲观，散乱重教打坐修定。后人最容易犯的错，就是把「药方」误当成「病愈」，把「方便」误当成「究竟」——这在佛门叫作<strong>「相似佛法」</strong>：外表样样都像修行，可是那颗心一点没动。</p>
+  <div class="grid-2" style="margin-top:12px">
+    <div class="ill-box"><strong>「相」（外在形式）</strong><br>有形、有象、可被看见、模仿、拍照展示的东西：菜单、盘腿时长、捐款数额、放生数量、仪轨口号。</div>
+    <div class="ill-box"><strong>「性」（内在品质）</strong><br>看不见摸不着的那颗心：你的清醒程度、柔软程度、包容程度、放下我执的程度。</div>
+  </div>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/00_img.jpg" alt="镜花水月：破相之境"></div><figcaption>镜花水月：破相之境 · <em>新工笔重彩玄金风</em></figcaption></figure>
+
+<div class="card">
+  <h2>一、三则直刺心底的真实案例与公案</h2>
+  <div class="story-card">
+    <h3>案例 1 · 终南山季青法师与哑女（破「持戒」之相）</h3>
+    <p>季青住茅棚 20 多年，日中一食、常坐不卧，戒律精严。某冬夜收留流浪哑女烤火，哑女失手打碎了季青视若性命、师父传了 20 年的供杯。季青嘴上只说「没关系」，心里那口气却咽不下——越想越气，甚至认定她是「魔派来扰乱修行的业障」，第三天借口粮少把她赶下山。</p>
+    <p>此后他打坐七天满脑都是碎杯和哑女，只好下山求助一位老太太——她正是他出家前的亲生母亲。母亲端面让他吃了两口，一句刺破：</p>
+    <blockquote><strong>「你持了二十年的戒，就持不住一个杯子。你嘴里不吃肉，心里却把那个哑女吃了千百遍，你告诉我哪个更毒？儿啊，你修了二十年，修的是嘴，还是心？」</strong></blockquote>
+  </div>
+  <div class="story-card">
+    <h3>案例 2 · 周先生放生 3,000 条鱼与生日红烧肉（破「放生」之相）</h3>
+    <p>周先生学佛 5 年，包卡车放生 3,000 条鱼、拍照发群满载赞叹。回家妻子欢欢喜喜炖了他最爱吃的红烧肉庆生，他立刻黑脸怒吼「有没有一点慈悲心，业障太重」，摔门而出。跑到父母家诉苦，父亲浇完花只问了一句：</p>
+    <blockquote><strong>「河里的鱼放了，你心里的那条鱼放了没有？你放不下对妻子的火气、对同事的嫉妒、对父母的不耐烦——你放的是鱼，还是你自己的面子？」</strong></blockquote>
+  </div>
+  <div class="story-card">
+    <h3>案例 3 · 行脚僧跪拜屠夫（破「傲慢」之相）</h3>
+    <p>行脚僧参学多年自视甚高，白天见屠夫因顾客少给 2 元大骂，心想「恶业深重、幸亏我修行」。傍晚却见屠夫独自吃着清汤素面——原来他替亡母吃初一十五素，杀猪只因妻子瘫痪 5 年、儿子备考高中别无他法，每天收工都在河边洗手向猪道歉；临走还多留 2 元请老板帮下一位缺钱的客人垫付。</p>
+    <p>行脚僧扑通跪下朝屠夫背影拜了一拜。<strong>他拜的不是屠夫，而是很多穿僧袍的人身上都没有的东西——没有傲慢。</strong></p>
+  </div>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/01_img.jpg" alt="雨夜素面馆的背影"></div><figcaption>雨夜素面馆的背影 · <em>黑白纪实胶片风</em></figcaption></figure>
+
+<div class="card">
+  <h2>二、六大常见修行假象 · 逐条深度拆解</h2>
+
+  <div class="ill-card">
+    <h3><span class="pill">假象 1</span> 吃素 ≠ 修行</h3>
+    <div class="ill-grid">
+      <div class="ill-box"><strong>经典出处</strong><br>大珠慧海「饥来吃饭，困来即眠」；《楞严经》「狂心若歇，歇即菩提」。</div>
+      <div class="ill-box"><strong>误区病根</strong><br>嘴上不吃肉，心里天天啃人、记恨几年、说话像刀，吃的是别人的自尊。</div>
+      <div class="ill-box"><strong>自省一问</strong><br>我今天吃素时，心是柔软平等的，还是觉得「我比吃肉的人高级」？</div>
+    </div>
+  </div>
+
+  <div class="ill-card">
+    <h3><span class="pill">假象 2</span> 打坐 ≠ 修行</h3>
+    <div class="ill-grid">
+      <div class="ill-box"><strong>经典出处</strong><br>南岳怀让磨砖作镜公案：「牛车不走，打车还是打牛？」（身是车，心是牛）。</div>
+      <div class="ill-box"><strong>心理机制</strong><br>「反刍思考」：万念纷飞的打坐，只是给伤口找了个安静的暗房发酵。</div>
+      <div class="ill-box"><strong>自省一问</strong><br>坐一小时胡思乱想，是否不如清醒认真地走一分钟路？</div>
+    </div>
+  </div>
+
+  <div class="ill-card">
+    <h3><span class="pill">假象 3</span> 拜佛 ≠ 修行</h3>
+    <div class="ill-grid">
+      <div class="ill-box"><strong>经典出处</strong><br>丹霞天然烧木佛「烧取舍利子」；马祖道一「即心即佛，心外求佛皆是外道」。</div>
+      <div class="ill-box"><strong>心理机制</strong><br>「外部归因」：把拜佛当交易（保佑升官发财），不肯从自己身上改脾气。</div>
+      <div class="ill-box"><strong>自省一问</strong><br>我是在降伏我慢、反观自心，还是在向佛提条件换利益？</div>
+    </div>
+  </div>
+
+  <div class="ill-card">
+    <h3><span class="pill">假象 4</span> 供养 ≠ 修行</h3>
+    <div class="ill-grid">
+      <div class="ill-box"><strong>经典出处</strong><br>梁武帝问达摩「实无功德」；《贤愚经》贫女难陀一灯风吹不灭。</div>
+      <div class="ill-box"><strong>关键区别</strong><br>福德往外堆，有尽；功德往内消，消我慢与贪爱。<strong>父母是家中之佛。</strong></div>
+      <div class="ill-box"><strong>自省一问</strong><br>给庙里捐款容易，我愿不愿意回家给父母买件暖衣、做顿饭、耐着性子听他们说话？</div>
+    </div>
+  </div>
+
+  <div class="ill-card">
+    <h3><span class="pill">假象 5</span> 放生 ≠ 修行</h3>
+    <div class="ill-grid">
+      <div class="ill-box"><strong>核心义理</strong><br>放生本是「无畏施」（把众生从恐惧中救出）；订购捕捞反而造业。</div>
+      <div class="ill-box"><strong>最亏本的毒</strong><br>「嫉妒」——贪尝甜头、嗔得发泄，唯独嫉妒只坐在原地烧你自己。</div>
+      <div class="ill-box"><strong>对治妙药</strong><br><strong>随喜功德</strong>：真心为别人高兴的一刻，你就把「我」放下了。</div>
+    </div>
+  </div>
+
+  <div class="ill-card">
+    <h3><span class="pill">假象 6</span> 嫌弃他人 ≠ 修行</h3>
+    <div class="ill-grid">
+      <div class="ill-box"><strong>经典出处</strong><br>苏轼与佛印（佛印心中有佛看人是佛，苏轼心中有牛粪）；《坛经》「若真修道人，不见世间过」。</div>
+      <div class="ill-box"><strong>心理机制</strong><br>「投射效应」：拿自己的尺子量别人，量来量去量的都是自己。</div>
+      <div class="ill-box"><strong>自省一问</strong><br>我看见别人「修得不好」时，是升起了嫌弃，还是反观自己有没有同样的问题？</div>
+    </div>
+  </div>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/02_img.jpg" alt="心猿与枯山水"></div><figcaption>心猿与枯山水 · <em>宋式极简枯山水风</em></figcaption></figure>
+
+<div class="card">
+  <h2>三、落地实修：坚持 3 个月就蜕变的 4 个日常方法</h2>
+  <blockquote>总口诀：<strong>发心为众生 · 对境练觉知 · 睡前照念头 · 随缘不执着</strong></blockquote>
+  <div class="step-list">
+    <div class="step-row"><div class="step-num">1</div><div><strong>晨问发心（方向比努力更重要）</strong><br>每天早上醒来问自己：<em>「我今天所做的一切，是为了自己的利益，还是为了众生的安乐？」</em><br>《华严经》警示：「忘失菩提心，修诸善法，是名魔业。」同样一件事，发心一转，性质全变。</div></div>
+    <div class="step-row"><div class="step-num">2</div><div><strong>对境练心（5 个比打坐 2 小时更管用的生活考场）</strong>
+      <div class="chk-item" style="margin-top:8px" onclick="toggleCheck(this)"><span class="chk-box"></span><div>① <strong>被误解或批评时</strong>：不急辩解，先看见「我没有错」的我慢冲动，深呼吸后再回应。</div></div>
+      <div class="chk-item" onclick="toggleCheck(this)"><span class="chk-box"></span><div>② <strong>见别人比自己好时</strong>：不嫉妒，真心说一句「随喜赞叹」。</div></div>
+      <div class="chk-item" onclick="toggleCheck(this)"><span class="chk-box"></span><div>③ <strong>与亲近人争吵时</strong>：话到嘴边停 3 秒——是解决问题，还是发泄情绪？</div></div>
+      <div class="chk-item" onclick="toggleCheck(this)"><span class="chk-box"></span><div>④ <strong>独处无聊时</strong>：不刷手机逃避，与那个空虚/恐惧的感觉待一会儿。</div></div>
+      <div class="chk-item" onclick="toggleCheck(this)"><span class="chk-box"></span><div>⑤ <strong>身体不适时</strong>：不抱怨，把「痛（身体感受）」和「苦（心加的故事）」分开。</div></div>
+    </div></div>
+    <div class="step-row"><div class="step-num">3</div><div><strong>睡前「回光反照」（不是数功德）</strong><br>躺下回忆今天<strong>情绪波动最大的 3 个时刻</strong>：当时发生了什么？起了什么念头？背后是我慢、嗔恨、嫉妒、贪求还是恐惧？不评判、不自责，看清即可。坚持 3 个月，念头和行为之间会多出一个「空隙」，那就是觉知与选择的自由。</div></div>
+    <div class="step-row"><div class="step-num">4</div><div><strong>随顺因缘（不跟自己较劲）</strong><br>累了少坐 20 分钟不是罪过；忙就把念佛换成走路觉知脚步。<strong>形式是灵活的，心是坚定的。</strong>真正的修行，是你放下了「我在修行」之后剩下的那个样子——不端着、不装着、不评判。</div></div>
+  </div>
+  <div class="callout"><strong>留给自己的收尾一问：</strong>你最近一次真心实意对一个人好，完全不图回报、不求赞美、甚至不想让对方知道，是什么时候？</div>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/03_img.jpg" alt="觉知之镜：破除虚妄"></div><figcaption>觉知之镜：破除虚妄 · <em>赛博暗金禅意概念风</em></figcaption></figure>
+
+  <div class="transcript-card" id="full-transcript">
+  <details open>
+    <summary><span>📜 完整逐字原稿（一字不漏 · 含时间戳）</span><span class="ts-badge">点击收起/展开 · 37:31</span></summary>
+    <div class="ts-actions">
+      <button class="ts-btn" onclick="copyText('ts-raw-content', this)">一键复制全文原稿</button>
+      <a class="ts-btn" style="text-decoration:none;display:inline-block" href="逐字原稿.txt" download>下载 逐字原稿.txt</a>
+    </div>
+    <div class="ts-body" id="ts-raw-content">
+      <div class="ts-sec">开篇：相 vs 性（相似佛法）</div>
+<p><span class="ts-time">[00:00]</span>你以为吃素就是修行，打坐就是觉悟，放生就是积德？错了，全错了。很多人修了一辈子，修的不是心，只是修了个形式而已。一千多年前，六祖惠能在《坛经》里说：「心平何劳持戒，行直何用修禅。」如果心没有平，持戒持的是什么？如果行为没有直，坐禅做的又是什么？</p>
+<p><span class="ts-time">[00:52]</span>这个问题牵涉到佛门里一个最根本的分水岭，叫做「相」与「性」。「相」就是一切有形、有象、可以被看见、被模仿、被展示的东西；「性」就是你那颗看不见摸不着的心——它的清醒程度、柔软程度、包容程度。「凡所有相，皆是虚妄；若见诸相非相，即见如来。」</p>
+<p><span class="ts-time">[01:36]</span>佛陀当年说法开了八万四千个法门，每个法门都是针对一种特定的心病。贪心重教布施，嗔心重教慈悲观，散乱重教打坐修定——这些都是药方，是方便，不是目的本身。后人把药方当成了病愈，把方便当成了究竟，佛门里叫做「相似佛法」：外表样样都像，可是心一点没动。接下来讲三个真实案例，再把六个假象一层一层拆开。</p>
+<div class="ts-sec">案例一：终南山季青法师与哑女（03:50–07:40）</div>
+<p><span class="ts-time">[03:51]</span>大约六年前我在终南山遇到一位住茅棚的老修行，法号季青，日中一食、常坐不卧二十多年。那年冬天一个流浪哑女浑身湿透躲在门口发抖，季青拿旧僧袍披在她身上、让她进屋烤火。哑女伸手烤火时，不小心把佛台上一个供杯碰掉摔碎了——那是季青剃度时师父亲手给的，用了二十年，比命还珍贵。</p>
+<p><span class="ts-time">[04:55]</span>哑女吓得脸色惨白跪地磕头，季青面上毫无表情只说「没关系，你起来吧」。可从那天起他心里那口气一直咽不下去，越想越气、越气越觉得自己对：「我好心收留你，你却弄坏我的东西，这不是业障是什么？她是魔派来扰乱我修行的！」第三天他借口茅棚住不下、粮食不够，给了两个馒头把哑女打发走了。</p>
+<p><span class="ts-time">[06:00]</span>之后每次打坐一闭眼就是供杯碎掉和哑女磕头的画面，坐了七天全然不在状态。他想不通自己持戒二十年、吃素二十年、打坐二十年，怎么会因为一个杯子变成这样，便下山见一位老太太——她正是季青出家前的亲生母亲。老太太端来一碗面，等他吃了两口突然说：「你持了二十年的戒，就持不住一个杯子。你嘴里不吃肉，心里却把那个哑女吃了千百遍，你告诉我哪个更毒？儿啊，你修了二十年，修的是嘴，还是心？」</p>
+<div class="ts-sec">案例二：周先生放生三千条鱼与生日红烧肉（07:42–11:30）</div>
+<p><span class="ts-time">[07:43]</span>市里一位姓周的公司主管学佛五年，最热衷组织放生。某个周末他包卡车拉几千条鱼去河边，念经回向、拍视频发群：「今日放生三千，愿以此功德普及于一切。」心满意足回到家，妻子笑着迎上来：「今天你生日，我炖了你最爱吃的红烧肉。」周先生脸色瞬间沉下来大吼：「我今天刚放了三千条鱼，你在家给我炖红烧肉，有没有一点慈悲心？你这个人业障太重了！」最后摔门而去。</p>
+<p><span class="ts-time">[09:30]</span>他跑到父母家诉苦，父亲正在阳台浇花，浇完转过身问：「你今天放了多少条鱼？」答「三千多条」。父亲又问：「那你心里的那条鱼放了没有？你放了河里的鱼，却放不下对妻子的火气；你放了三千条鱼，却放不下对同事的嫉妒（上次没选上副总背后说坏话）；放不下对父母的不耐烦。你告诉我，你放的是鱼，还是你自己的面子？你每次放生都要拍照发群，是怕别人不知道你在做善事吗？佛会算你三千条鱼的功德，还是算你一肚子的火气、嫉妒和不耐烦？」</p>
+<div class="ts-sec">案例三：行脚僧与菜市场屠夫（11:30–15:45）</div>
+<p><span class="ts-time">[11:34]</span>一位行脚僧参学多年，见识广、读经多，自以为修行很高。在集市上看到一位满身油污的屠夫因顾客少给两块钱拍案大骂。行脚僧摇头叹气：「恶业深重，将来肯定堕地狱！」心里升起一股优越感：「幸亏我修行，不然就跟他一样了。」</p>
+<p><span class="ts-time">[12:42]</span>傍晚行脚僧在面馆吃面，看见那位屠夫一个人坐在角落吃一碗清汤寡水的素面。一问才知：屠夫母亲在世时每个初一十五吃素，去世后他替亡母吃素面；问他天天杀猪不怕报应吗？他说：「怕，怎么不怕。老婆瘫痪在床五年，儿子念高中老师说能考上好大学，我没有别的本事，我不杀猪他们娘俩怎么办？我每天杀完猪都要到河边洗干净手，跟那些猪说一声对不起。」</p>
+<p><span class="ts-time">[14:12]</span>结账时屠夫多放两块钱在桌上：「老板你留着，下次要是有人吃面差个块八毛别要了，算我的。今天上午有人买肉少给两块，我一开始挺生气，后来想想他可能也不容易，算了。」屠夫走后，行脚僧扑通跪下朝他的背影恭敬拜了一拜。他拜的不是屠夫，而是屠夫身上很多修行人没有的东西——没有傲慢。</p>
+<div class="ts-sec">假象一：吃素 ≠ 修行（15:48–17:55）</div>
+<p><span class="ts-time">[15:48]</span>很多人学佛第一件事就是吃素，吃素本身是培养慈悲心的方便，但问题在于有人吃出了优越感。嘴里不吃肉，一天到晚在心里啃人、记恨几年、说话像刀，他吃的不是鸡鸭鱼肉，是别人的自尊。大珠慧海禅师说：「饥来吃饭，困来即眠。」凡夫是吃饭时不肯吃饭，百种须索；睡觉时不肯睡觉，千般计较。《楞严经》说：「狂心若歇，歇即菩提。」要歇的是那颗狂躁的心，不是嘴。肉消化了就没了，恨放在心里会变成你的脸色和命运。</p>
+<div class="ts-sec">假象二：打坐 ≠ 修行（17:56–19:57）</div>
+<p><span class="ts-time">[17:56]</span>马祖道一年轻时拼命坐禅，师父南岳怀让拿砖头在旁边石头上天天磨。马祖问磨砖做啥，答「磨镜子」。「砖头怎么可能磨成镜子？」「那你坐禅又怎么可能成佛？牛车不走的时候，你要打车还是打牛？」你的身体是车，心是牛。如果那头牛没有动，车就是不会走。很多人坐一小时万念纷飞，心理学叫「反刍思考」——那是给伤口找了个安静的暗房发酵。坐一小时万念纷飞，不如走路清醒一分钟。真正的定不在时间长短，在觉知的品质。</p>
+<div class="ts-sec">假象三：拜佛 ≠ 修行（19:58–21:48）</div>
+<p><span class="ts-time">[19:58]</span>拜佛本是降伏我慢的好方法，但很多人拜的是自己的欲望：「保佑我升官发财、孩子考好大学。」这是跟佛做交易，心理学叫「外部归因」——不从自己身上找原因。唐朝丹霞天然禅师烧木佛取暖说「烧取舍利子」，烧的不是佛像，是人们对佛像的执着。马祖道一说：「即心即佛，心外无佛，心外求佛皆是外道。」拜佛时有没有放下我执、反观自心，才是修行。</p>
+<div class="ts-sec">假象四：供养 ≠ 修行（21:49–24:43）</div>
+<p><span class="ts-time">[21:49]</span>梁武帝盖几百座庙、三次舍身出家，问达摩「有何功德」，达摩答「实无功德」。六祖解释：那是「福德」不是「功德」。福德往外堆，有尽；功德往内消，消我慢与贪爱。只要那个「朕」还站在那里，堆多高都是一座关自己的塔。相反，《贤愚经》里贫女难陀一整天讨来一文钱买一点点油点亮最小一盏灯，发愿照破一切众生黑暗——夜里大风吹灭所有灯，唯独她那盏目连尊者用神通也扇不灭。</p>
+<p><span class="ts-time">[23:50]</span>供养陌生人容易，因为对方会感谢你；供养父母最难，因为他们身上有你所有的伤口、委屈和执着。经里说「父母是家中之佛」，给庙里捐多少钱不如给父母买件暖和衣服，给师父磕多少头不如回家给父母做顿饭。修行不是往外面跑，要往家里看。</p>
+<div class="ts-sec">假象五：放生 ≠ 修行（24:44–26:40）</div>
+<p><span class="ts-time">[24:44]</span>放生本意是「无畏施」，把众生从恐惧中救出来；为了放而订购捕捞反而造业。但更重要的是：你放了一条鱼，放不放得下心里那条一直在咬你的鱼——嫉妒？贪至少让你尝点甜头，嗔至少让你发泄，嫉妒什么都没有，只坐在那里烧你自己。佛门对嫉妒开了一帖最便宜有效的药：「随喜」。你能真心为别人的好高兴，就代表你在那一瞬间把「我」放下了。最大的放生，是放你自己。</p>
+<div class="ts-sec">假象六：嫌弃他人 ≠ 修行（26:40–28:58）</div>
+<p><span class="ts-time">[26:40]</span>看到别人修得差就心里嘀咕评价，心理学叫「投射效应」——你心里有什么就看到什么。苏轼问佛印自己像什么，佛印说「像一尊佛」；苏轼笑他「像一堆牛粪」。苏小妹说：「哥你输了，佛印心中有佛所以看你像佛，你心中有牛粪所以看他像牛粪。」拿自己的尺子量别人，量来量去量的都是自己。《六祖坛经》说：「若真修道人，不见世间过。」真正的道在包容力、沉默力和低头的温柔里。</p>
+<div class="ts-sec">落地实修：4 个坚持 3 个月就蜕变的方法（29:00–37:31）</div>
+<p><span class="ts-time">[29:00]</span>第一，每天早上问自己一句话（发心）：「我今天所做的一切，是为了自己的利益，还是为了众生的安乐？」《华严经》说：「忘失菩提心，修诸善法，是名魔业。」发心一转变，同样的行为，整个修行的性质就完全不同了。方向比努力更重要。</p>
+<p><span class="ts-time">[30:40]</span>第二，对境练心（5 个日常考场）：① 被误解批评时不急辩解，先观察我慢冲动、深呼吸再决定回应；② 见别人比自己好时不嫉妒，真心说一句「随喜赞叹」；③ 跟亲近人吵架时停 3 秒，问是解决问题还是发泄情绪；④ 独处无聊时不刷手机逃避，和无聊待在一起；⑤ 身体不舒服时不抱怨，分开「痛（身体感受）」和「苦（心里加的故事）」。</p>
+<p><span class="ts-time">[32:13]</span>第三，睡前「回光反照」：别数今天做了几件好事、念多少佛号。躺下回忆今天情绪波动最大的 3 个时刻，看清当时起了什么念头、背后是我慢/嗔恨/嫉妒/贪求还是恐惧。不评判不自责，看清楚即可。坚持 3 个月，念头和行为之间会多出一个「空隙」，那就是觉知与选择的自由。</p>
+<p><span class="ts-time">[33:29]</span>第四，随顺因缘：修行不是完成任务，不是跟自己较劲。累了少坐 20 分钟不是罪过，忙就把念佛换成走路觉知脚步。形式是灵活的，心是坚定的。记住总口诀：「发心为众生，对境练觉知，睡前照念头，随缘不执着。」</p>
+<p><span class="ts-time">[34:49]</span>真正的修行，是你放下了「我在修行」这件事之后剩下的那个东西——不端着、不装着、不讲大道理、不评判对错。结尾留一个问题：你最近一次真心实意对一个人好，完全不图任何回报、不想让人知道，是什么时候？</p>
+
+    </div>
+  </details>
+</div>
+  <div class="footer">义乐华小 · 个人知识库 HTML 典藏版 · 2026-12-20</div>
+</div>
+
+<script>
+function copyText(id, btn){
+  const el = document.getElementById(id);
+  const txt = el ? el.innerText : '';
+  navigator.clipboard.writeText(txt).then(()=>{
+    const old = btn.innerText; btn.innerText='已复制 ✓';
+    setTimeout(()=>btn.innerText=old, 1600);
+  });
+}
+function toggleCheck(el){
+  el.classList.toggle('checked');
+  const box = el.querySelector('.chk-box');
+  if(box) box.innerText = el.classList.contains('checked') ? '✓' : '';
+}
+</script>
+
+</body>
+</html>
