@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>心算任意日期是星期几｜Doomsday 末日算法</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --panel: #101522;
+      --panel-2: #161d2f;
+      --border: rgba(245, 196, 81, 0.24);
+      --gold: #f5c451;
+      --cyan: #38bdf8;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      line-height: 1.8;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(245, 196, 81, 0.14), transparent 40%),
+        var(--bg);
+      padding: 34px 16px 70px;
+    }
+    .wrap {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 44px 40px 30px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.08), rgba(56, 189, 248, 0.05));
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tag.gold { color: var(--gold); background: rgba(245, 196, 81, 0.12); }
+    .tag.cyan { color: var(--cyan); background: rgba(56, 189, 248, 0.12); border-color: rgba(56,189,248,0.35); }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 36px);
+      background: linear-gradient(120deg, #fff, #f5c451 60%, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15.5px; }
+    .content { padding: 30px 40px 46px; }
+    .video-card {
+      margin: 0 0 28px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .video-card video { display: block; width: 100%; max-height: 520px; }
+    .video-bar {
+      padding: 10px 16px;
+      background: #0b0f19;
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 34px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--gold);
+      color: #fff;
+    }
+    .calc-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      margin: 18px 0 28px;
+    }
+    .calc-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .calc-row input[type="date"] {
+      background: #0a0e18;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 15px;
+    }
+    .calc-btn {
+      background: linear-gradient(135deg, #f5c451, #d99b26);
+      color: #0b0f19;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .calc-result {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .step-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .step-item strong { display: block; color: var(--cyan); font-size: 18px; margin-top: 4px; }
+    .figure-card {
+      margin: 24px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0a0d16;
+    }
+    .figure-card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .figure-cap {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #0f1421;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .style-pill { color: var(--gold); font-weight: 700; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 14px 0 24px;
+    }
+    .card {
+      background: var(--panel-2);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--gold); }
+    .card p, .card li { margin: 0; font-size: 14px; color: #cbd5e1; }
+    .transcript {
+      padding: 20px 24px;
+      background: #0b0f19;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      font-size: 14.5px;
+      color: #cbd5e1;
+    }
+    @media (max-width: 640px) { .hero, .content { padding: 24px 18px; } }
+  </style>
+</head>
+<body>
+  <article class="wrap">
+    <header class="hero">
+      <div class="tags">
+        <span class="tag gold">🗓️ 思维绝技｜Doomsday 算法</span>
+        <span class="tag cyan">⚙️ 精密天文仪 · 互动推算盘</span>
+        <span class="tag">⏱️ 00:50</span>
+      </div>
+      <h1>心算任意日期是星期几</h1>
+      <p class="subtitle">「只需 5 个数字、10 秒钟心算——从 1830 年 4 月 6 日到你的生日，一眼算出星期几。」</p>
+    </header>
+
+    <main class="content">
+      <div class="video-card">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+        <div class="video-bar">
+          <span>🎬 原片播放：Doomsday算法_心算任意日期星期几.mp4</span>
+          <span>Ryan Bennett · Facebook</span>
+        </div>
+      </div>
+
+      <h2>一、互动式 Doomsday 5 步推算盘（试试你的生日）</h2>
+      <div class="calc-box">
+        <div class="calc-row">
+          <label for="dateInput">选择任意日期：</label>
+          <input type="date" id="dateInput" value="1830-04-06" />
+          <button type="button" class="calc-btn" id="btnCalc">✨ 演示 5 步心算</button>
+        </div>
+        <div class="calc-result" id="calcResult">1830-04-06 → 星期二（Tuesday，余数 2）</div>
+        <div class="steps-grid" id="stepsGrid"></div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/00_img.jpg" alt="赛博全息数据风日历矩阵" />
+        <figcaption class="figure-cap">
+          <span>图 1 · 世纪代码循环（1800→5 · 1900→3 · 2000→2 · 2100→0），400 年一轮回</span>
+          <span class="style-pill">风格一：赛博全息数据风</span>
+        </figcaption>
+      </figure>
+
+      <h2>二、视频白板完整列出：3 张必背速查表</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>① 世纪代码（每 400 年循环：5 → 3 → 2 → 0）</h3>
+          <p style="line-height:1.9;">
+            1500s → <code>3</code> ｜ 1600s → <code>2</code> ｜ 1700s → <code>0</code><br />
+            <strong>1800s → <code>5</code> ｜ 1900s → <code>3</code> ｜ 2000s → <code>2</code> ｜ 2100s → <code>0</code></strong><br />
+            2200s → <code>5</code> ｜ 2300s → <code>3</code> ｜ 2400s → <code>2</code>
+          </p>
+        </div>
+        <div class="card">
+          <h3>② 星期编号对照表（最终余数）</h3>
+          <p style="line-height:1.9;">
+            <code>0</code> 星期日 (Sun) ｜ <code>1</code> 星期一 (Mon)<br />
+            <code>2</code> 星期二 (Tue) ｜ <code>3</code> 星期三 (Wed)<br />
+            <code>4</code> 星期四 (Thu) ｜ <code>5</code> 星期五 (Fri) ｜ <code>6</code> 星期六 (Sat)
+          </p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px;">
+        <h3>③ 全年 12 个月 Doomsday 锚点日期表（每年全部落在同一个星期几！）</h3>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px;font-size:14px;">
+          <div>1月：<code>1/3</code>（闰年 <code>1/4</code>）</div>
+          <div>2月：<code>2/28</code>（闰年 <code>2/29</code>）</div>
+          <div>3月：<code>3/14</code>（Pi Day）</div>
+          <div>4月：<code>4/4</code>（偶数双日）</div>
+          <div>5月：<code>5/9</code>（9 to 5）</div>
+          <div>6月：<code>6/6</code>（偶数双日）</div>
+          <div>7月：<code>7/11</code>（7-Eleven）</div>
+          <div>8月：<code>8/8</code>（偶数双日）</div>
+          <div>9月：<code>9/5</code>（9 to 5）</div>
+          <div>10月：<code>10/10</code>（偶数双日）</div>
+          <div>11月：<code>11/7</code>（7-Eleven）</div>
+          <div>12月：<code>12/12</code>（偶数双日）</div>
+        </div>
+        <p style="margin-top:12px;color:#94a3b8;font-size:13px;">💡 <strong>闰年判断</strong>：普通年份能被 <code>4</code> 整除（如 2024、2028）就是闰年；整百年份要能被 <code>400</code> 整除（2000 是闰年，1900、2100 不是）。</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>📝 例题 A（视频原例）：1830 年 4 月 6 日</h3>
+          <p style="line-height:1.9;">
+            1. 1800s 世纪代码 = <strong>5</strong><br />
+            2. <code>30 ÷ 12</code> 的商 = <strong>2</strong><br />
+            3. <code>30 ÷ 12</code> 的余数 = <strong>6</strong><br />
+            4. 余数 <code>6 ÷ 4</code> 的商 = <strong>1</strong><br />
+            5. 4/6 距锚点 4/4 = <strong>+2</strong><br />
+            → 总和 <code>5+2+6+1+2 = 16</code> → <code>16-7-7 = 2</code> → <strong>星期二 (Tuesday)</strong>
+          </p>
+        </div>
+        <div class="card">
+          <h3>📝 例题 B（今日实战）：2026 年 12 月 19 日</h3>
+          <p style="line-height:1.9;">
+            1. 2000s 世纪代码 = <strong>2</strong><br />
+            2. <code>26 ÷ 12</code> 的商 = <strong>2</strong><br />
+            3. <code>26 ÷ 12</code> 的余数 = <strong>2</strong><br />
+            4. 余数 <code>2 ÷ 4</code> 的商 = <strong>0</strong><br />
+            5. 12/19 距锚点 12/12 = <strong>+7</strong>（等价于 <code>0</code>）<br />
+            → 总和 <code>2+2+2+0+7 = 13</code> → <code>13-7 = 6</code> → <strong>星期六 (Saturday)</strong>
+          </p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/01_img.jpg" alt="达芬奇羊皮纸手稿日历天文图" />
+        <figcaption class="figure-cap">
+          <span>图 2 · 约翰·康威（John Conway）发明的 Doomsday Rule：把复杂历法化为 5 个小数字</span>
+          <span class="style-pill">风格二：达芬奇羊皮纸手稿风</span>
+        </figcaption>
+      </figure>
+
+      <figure class="figure-card">
+        <img src="./images/02_img.jpg" alt="极简包豪斯几何海报日历网格" />
+        <figcaption class="figure-cap">
+          <span>图 3 · 五数相加后不断减 7（mod 7），余数就是星期几</span>
+          <span class="style-pill">风格三：极简包豪斯几何海报风</span>
+        </figcaption>
+      </figure>
+
+      <h2>三、完整英文逐字稿</h2>
+      <div class="transcript">
+        <p>This was a Sunday, and this will be a Monday. You can calculate this in your head. Here's how. You'll just need five numbers and we'll use April 6, 1830 as an example.</p>
+        <p>First, the century code. Each century has one of these four numbers associated with it, repeating forever. For 1800, the century code is 5. Next, divide the last two digits of the year by 12. 30 divided by 12 is 2, remainder 6. Next, divide the remainder by 4. 4 goes into 6 just one time. Then the last number is how many days your date is after the nearest doomsday. These are all the doomsdays and they're really easy to memorize if you look for the patterns. April 6 is 2 days after April 4th.</p>
+        <p>After adding these numbers up, we get 16. With this number, subtract 7 as many times as you can and see what's left. 16 minus 7 is 9, 9 minus 7 is 2, which means 2 is our final answer. So April 6th, 1830 was on a Tuesday. Try this with the day you were born and I'll see you tomorrow for skill 25.</p>
+      </div>
+    </main>
+  </article>
+
+  <script>
+    const WEEKDAYS = ["星期日 (Sunday)", "星期一 (Monday)", "星期二 (Tuesday)", "星期三 (Wednesday)", "星期四 (Thursday)", "星期五 (Friday)", "星期六 (Saturday)"];
+    function isLeap(y) { return (y % 4 === 0 && y % 100 !== 0) || (y % 400 === 0); }
+    function getDoomsdayOfMonth(y, m) {
+      const leap = isLeap(y);
+      const map = { 1: leap ? 4 : 3, 2: leap ? 29 : 28, 3: 14, 4: 4, 5: 9, 6: 6, 7: 11, 8: 8, 9: 5, 10: 10, 11: 7, 12: 12 };
+      return map[m];
+    }
+    function calcDoomsday() {
+      const val = document.getElementById("dateInput").value;
+      if (!val) return;
+      const [y, m, d] = val.split("-").map(Number);
+      const c = Math.floor(y / 100);
+      const cCode = [2, 0, 5, 3][c % 4];
+      const yy = y % 100;
+      const q12 = Math.floor(yy / 12);
+      const rem = yy % 12;
+      const q4 = Math.floor(rem / 4);
+      const anchor = getDoomsdayOfMonth(y, m);
+      const diff = d - anchor;
+      const sum = cCode + q12 + rem + q4 + diff;
+      const mod = ((sum % 7) + 7) % 7;
+      document.getElementById("calcResult").textContent = `${val} → ${WEEKDAYS[mod]}（余数 ${mod}）`;
+      document.getElementById("stepsGrid").innerHTML = `
+        <div class="step-item">1. 世纪代码 (${c}00s)<strong>${cCode}</strong></div>
+        <div class="step-item">2. ${yy} ÷ 12 取商<strong>${q12}</strong></div>
+        <div class="step-item">3. 取余数<strong>${rem}</strong></div>
+        <div class="step-item">4. 余数 ${rem} ÷ 4 取商<strong>${q4}</strong></div>
+        <div class="step-item">5. 距锚点 ${m}/${anchor}<strong>${diff >= 0 ? "+" + diff : diff}</strong></div>
+        <div class="step-item">6. 总和 ${sum} mod 7<strong>${mod}</strong></div>
+      `;
+    }
+    document.getElementById("btnCalc").addEventListener("click", calcDoomsday);
+    document.getElementById("dateInput").addEventListener("change", calcDoomsday);
+    calcDoomsday();
+  </script>
+</body>
+</html>
