@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>为什么瘦下来更容易饿、还会反弹？</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","PingFang SC","Noto Serif SC",serif;line-height:1.85;padding:0;min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:40px 22px 80px}
+.hero{padding:48px 34px;border-radius:20px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.3;margin-bottom:12px}
+.hero .sub{font-size:16px;opacity:.9}
+.meta{margin-top:16px;font-size:13px;opacity:.75}
+.video-box{border-radius:16px;overflow:hidden;margin:24px 0 32px;background:#000;box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.video-box video{width:100%;max-height:540px;display:block}
+.card{border-radius:16px;padding:26px 28px;margin-bottom:22px}
+.card h2{font-size:21px;margin-bottom:14px}
+.card h3{font-size:17px;margin:14px 0 8px}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gf-fig{margin:22px 0}
+.gf-frame img{width:100%;border-radius:14px;display:block;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+.gf-placeholder{flex-direction:column;gap:8px;padding:20px;border-radius:14px;border:1.5px dashed rgba(128,128,128,.45);background:rgba(128,128,128,.08)}
+.gf-ph-tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.gf-ph-title{font-weight:700;font-size:15px}
+.gf-ph-style{font-size:13px;opacity:.85}
+.gf-prompt{white-space:pre-wrap;font-family:Consolas,monospace;font-size:12px;line-height:1.55;padding:12px;border-radius:8px;background:rgba(0,0,0,.12);max-height:150px;overflow:auto}
+.gf-copy{align-self:flex-start;padding:7px 14px;border:none;border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;background:#2563eb;color:#fff}
+figcaption{font-size:12.5px;opacity:.75;margin-top:8px;text-align:center}
+blockquote{padding:16px 20px;border-left:4px solid currentColor;border-radius:0 10px 10px 0;margin:14px 0;font-size:16px;background:rgba(128,128,128,.08)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid rgba(128,128,128,.25);text-align:left;vertical-align:top}
+.chk-item{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:10px;cursor:pointer;margin-bottom:8px;background:rgba(128,128,128,.07);transition:.2s}
+.chk-item.checked{opacity:.58;text-decoration:line-through}
+.chk-box{width:22px;height:22px;border:2px solid currentColor;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;font-size:13px}
+.flip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.flip-card{perspective:900px;cursor:pointer;min-height:170px}
+.flip-inner{position:relative;width:100%;height:170px;transition:transform .55s;transform-style:preserve-3d}
+.flip-card.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:center}
+.flip-back{transform:rotateY(180deg)}
+.footer{text-align:center;font-size:12.5px;opacity:.65;margin-top:40px}
+body{background:#f2f8f7;color:#173236}.hero{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff}.card{background:#fff;border:1px solid #cce5e1;box-shadow:0 6px 22px rgba(15,118,110,.07)}
+
+.transcript-card{margin-top:26px;border-radius:16px;padding:24px 28px;background:rgba(128,128,128,.07);border:1px solid rgba(128,128,128,.25)}
+.transcript-card details summary{cursor:pointer;font-size:19px;font-weight:700;padding:4px 0;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.transcript-card details summary::-webkit-details-marker{display:none}
+.ts-badge{font-size:12px;opacity:.75;font-weight:400;padding:2px 10px;border-radius:999px;background:rgba(128,128,128,.18)}
+.ts-body{margin-top:16px;padding-top:16px;border-top:1px solid rgba(128,128,128,.2);font-size:15px;line-height:1.95}
+.ts-body p{margin-bottom:14px;text-align:justify}
+.ts-body .ts-sec{font-weight:700;font-size:15.5px;margin:18px 0 8px;padding:4px 10px;border-left:3px solid currentColor;background:rgba(128,128,128,.1);border-radius:0 6px 6px 0}
+.ts-time{font-family:Consolas,monospace;font-size:12px;opacity:.6;margin-right:6px}
+.ts-actions{display:flex;gap:10px;margin:12px 0 4px}
+.ts-btn{padding:6px 14px;border:none;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:600;background:#475569;color:#fff}
+
+
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-right:6px;background:rgba(128,128,128,.18)}
+.story-card{border-radius:14px;padding:18px 20px;margin:14px 0;background:rgba(128,128,128,.08);border-left:4px solid currentColor}
+.story-card h3{margin:0 0 8px;font-size:17px}
+.step-list{display:flex;flex-direction:column;gap:12px;margin:12px 0}
+.step-row{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:rgba(128,128,128,.07)}
+.step-num{min-width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:rgba(212,175,55,.22)}
+.callout{padding:14px 18px;border-radius:12px;margin:14px 0;background:rgba(128,128,128,.1);font-size:14.5px}
+.ill-card{border-radius:14px;padding:18px 20px;margin:14px 0;background:rgba(128,128,128,.06);border:1px solid rgba(128,128,128,.2)}
+.ill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px;font-size:14px}
+.ill-box{padding:10px 12px;border-radius:10px;background:rgba(128,128,128,.08)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>为什么瘦下来更容易饿、还会反弹？</h1>
+    <div class="sub">康復吳生 · 揭秘脂肪记忆、慢性炎症与科学抗炎减脂</div>
+    <div class="meta">来源：Facebook · 康復吳生 ｜ 时长 4:11 ｜ 风格：医学信息杂志风</div>
+  </header>
+  <div class="video-box">
+    <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+  </div>
+  
+<div class="card">
+  <h2>一、拆解「瘦后反弹」的 4 道生理防线</h2>
+  <p>减肥从来不是意志力单挑美食，而是你在跟身体演化数万年形成的<strong>「肥胖记忆」与「省电保护机制」</strong>对抗：</p>
+  <div class="step-list">
+    <div class="step-row"><div class="step-num">1</div><div><strong>脂肪细胞数量不变，体积缩小</strong><br>成年人减肥只是抽空油滴、让细胞干瘪像<strong>泄气的气球</strong>，它仍待在皮下等待重新充气。</div></div>
+    <div class="step-row"><div class="step-num">2</div><div><strong>表观遗传「折痕」（《Nature》研究）</strong><br>减重两年后，脂肪细胞里的某些基因工作方式仍留着肥胖时的「书页折痕」，再遇高脂饮食时涨得明显更快。</div></div>
+    <div class="step-row"><div class="step-num">3</div><div><strong>免疫细胞慢性炎症（《Nature Metabolism》）</strong><br>脂肪间隙挤满「坏邻居」免疫细胞，煽风点火降低代谢、逼身体只囤不燃。稳定减重约 <strong>2 年</strong> 后炎症才明显退场。</div></div>
+    <div class="step-row"><div class="step-num">4</div><div><strong>大脑下丘脑饥荒警报</strong><br>过度节食或掉秤太猛 → 下丘脑以为遭遇饥荒 → 疯狂催你找吃的 + 强制全身省电降代谢。</div></div>
+  </div>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/00_img.jpg" alt="脂肪记忆与下丘脑警报"></div><figcaption>脂肪记忆与下丘脑警报 · <em>北欧极简医学信息插画风</em></figcaption></figure>
+
+<div class="card">
+  <h2>二、GLP-1 激素科普与医学适用边界</h2>
+  <table>
+    <tr><th>类型</th><th>作用机制与特点</th><th>注意点 / 数据参考</th></tr>
+    <tr><td>天然人体 GLP-1</td><td>肠道分泌，负责按大脑「饱腹开关」</td><td>仅 1–2 分钟就被分解，稳不住饥饿感</td></tr>
+    <tr><td>传统长效 GLP-1 药物</td><td>延长饱腹信号</td><td>常同时激活恶心、呕吐通路，部分人难以坚持</td></tr>
+    <tr><td>新一代偏向型 GLP-1<br>（如艾诺格鲁肽）</td><td>精准分流，偏向饱腹减重通路、尽量避开胃肠不适通路</td><td>视频引述研究：胃肠停药率 <strong>0.6%</strong>，女性平均减重 <strong>17.6%</strong>。属<strong>处方药</strong>，主要适用 BMI≥28，或 BMI≥24 合并高血压/血脂异常者（需医师评估）</td></tr>
+  </table>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/01_img.jpg" alt="抗炎代谢手稿笔记"></div><figcaption>抗炎代谢手稿笔记 · <em>达文西手稿科普风</em></figcaption></figure>
+
+<div class="card">
+  <h2>三、不靠猛饿、不丢肌肉的「重塑瘦记忆」日常方案</h2>
+  <table>
+    <tr><th>餐次 / 习惯</th><th>易反弹·促炎旧做法</th><th>抗炎·护代谢新替换</th></tr>
+    <tr><td>早餐</td><td>甜豆浆 + 油饼 / 精致糕点</td><td><strong>无糖豆浆 + 杂粮馒头 + 鸡蛋</strong></td></tr>
+    <tr><td>午餐 / 晚餐</td><td>主食多、蔬菜少、重油重盐</td><td><strong>一半留给蔬菜</strong> + 轮换鱼/鸭/蛋/瘦肉/豆腐 + 富含 <strong>Omega-3 的清蒸鱼</strong></td></tr>
+    <tr><td>运动保肌</td><td>只做节食，忽略肌肉流失</td><td>吃够优质蛋白 + 每周 <strong>2–3 次抗阻训练</strong>（护膝盖、守住基础代谢底盘）</td></tr>
+  </table>
+  <div class="callout"><strong>与你当前健康控制计划的协同：</strong>你的隔天户外跑步（5–6.5 km，低心率有氧燃脂）+ 控钠清淡素食/少糖 + 长期稳定节奏，刚好同时安抚「大脑饥荒警报」与「血管炎症」，稳住每一天就是在帮脂肪细胞「重写瘦记忆」。</div>
+</div>
+
+<figure class="gf-fig"><div class="gf-frame"><img src="./images/02_img.jpg" alt="晨跑后的健康餐桌"></div><figcaption>晨跑后的健康餐桌 · <em>胶片静物生活摄影风</em></figcaption></figure>
+
+  <div class="transcript-card" id="full-transcript">
+  <details open>
+    <summary><span>📜 完整逐字原稿（一字不漏 · 含时间戳）</span><span class="ts-badge">点击收起/展开 · 4:11</span></summary>
+    <div class="ts-actions">
+      <button class="ts-btn" onclick="copyText('ts-raw-content', this)">一键复制全文原稿</button>
+      <a class="ts-btn" style="text-decoration:none;display:inline-block" href="逐字原稿.txt" download>下载 逐字原稿.txt</a>
+    </div>
+    <div class="ts-body" id="ts-raw-content">
+      <div class="ts-sec">一、脂肪细胞与《Nature》「肥胖记忆」</div>
+<p><span class="ts-time">[00:00]</span>如果我说想要减肥成功，或者说成为一个真正的瘦子，需要让你的脂肪细胞失忆，忘掉你曾经胖过，你信吗？听起来好像天方夜谭，但其实每个人减肥，最终都是在跟身体的「肥胖记忆」对抗。我是张医生，今天讲透两件事：身体为什么总想让你胖回去，以及怎么帮它建立瘦的记忆。</p>
+<p><span class="ts-time">[00:20]</span>我们先把这个皮肤隐藏掉，隐藏之后咱们看到这些黄色的就是皮下脂肪。皮下脂肪里面有很多脂肪细胞，这个脂肪细胞它中间有一大滴油，把细胞核呀都挤到墙角去了。减肥的时候，身体会把这个油抽走，细胞变瘪，腰围就变小了。可是成年人的脂肪细胞，它的数量基本是不变的，变的是它的体积。它们就像泄气的气球一样，干瘪地缩在皮下，随时等着你给它重新打气。</p>
+<p><span class="ts-time">[00:50]</span>更有意思的是，就算两个细胞看起来是一样大，但它们的「性格」可能完全不同。《自然》（Nature）杂志的一项研究发现，有人做完减重手术两年，人瘦了一大圈，但脂肪里的某些基因的工作方式还留着胖时的痕迹——就像一本翻旧的书，有几页翻得太勤了，哪怕你合上书，折痕也还在。小鼠实验也证明，带这种折痕的细胞，再喂高脂饮食，体重涨回去明显更快。</p>
+<div class="ts-sec">二、免疫细胞炎症与大脑下丘脑饥荒警报</div>
+<p><span class="ts-time">[01:16]</span>那接着我们看脂肪细胞之间的缝隙。这里面挤着不少免疫细胞，整天煽风点火搞炎症，让身体代谢变慢，逼着身体光囤肉不燃脂。那脂肪还能失忆吗？《自然·代谢》研究发现，重度肥胖的在减重稳定两年后，这群「坏邻居」会明显变少。虽然脂肪的记忆不会一夜清零，但熬过这两年，炎症慢慢退场，你稳住的每一天其实都是在帮身体一点点失忆，重新建立瘦的记忆。</p>
+<p><span class="ts-time">[01:46]</span>可为什么九成人连半年都坚持不了呢？因为大脑在拖我们的后腿。你长期节食，掉秤太猛，大脑里的下丘脑立刻亮红灯，以为闹饥荒了，一边疯狂催你找吃的，一边强制全身省电降代谢。那么你吃得多、燃得少，自然就胖起来了。</p>
+<div class="ts-sec">三、GLP-1 激素与新一代偏向型减重药科普</div>
+<p><span class="ts-time">[02:04]</span>那么有没有办法让我们在少吃的同时，大脑还能觉得已经饱了、不拉警报呢？科学家还真在肠道里找到了答案：一种叫 GLP-1 的人体激素。它专门负责去按大脑里的饱腹开关，告诉它吃饱了。可惜人体自己分泌的这点 GLP-1，一两分钟就被分解掉了，根本稳不住大脑。所以临床上才有了长效 GLP-1 类的减重药，用来延长饱腹信号。</p>
+<p><span class="ts-time">[02:30]</span>但传统 GLP-1 药物在激活饱腹信号的同时，往往也会打开引发恶心、呕吐的通路，很多人扛不住胃肠道反应只能中途放弃。那么在这个基础上，又出了新一代的「偏向型 GLP-1 药物」，特点就是副作用反应比较小，比如艾诺格鲁肽。它相当于做了精准的分流，专门去按管饱腹减重的开关，尽量避开引发胃肠道不适的通路，把疗效和舒适度做了平衡。研究显示，因胃肠道反应导致停药的比例仅仅占 0.6%，而且整体减重实力不输同类主流药，尤其是对女性，平均减重幅度能达到 17.6%。当然了，它是处方药，主要适用于 BMI ≥ 28，或者达到 24 并且合并高血压、血脂异常等情况的人群。</p>
+<div class="ts-sec">四、日常可执行的 2 大科学减脂招式</div>
+<p><span class="ts-time">[03:18]</span>那么在日常生活里，我们同样有不少办法可以循序渐进地骗过我们的大脑。第一，要学会给细胞灭火：戒掉精致糖和隐形糖。比如把早上的甜豆浆、油饼换成无糖豆浆、杂粮馒头加鸡蛋；午餐晚餐留一半的蔬菜，轮着吃一些鱼呀、鸭呀、蛋呀、瘦肉、豆腐，配点富含 Omega-3 的清蒸鱼，把捣乱的免疫细胞安抚下去。</p>
+<p><span class="ts-time">[03:44]</span>第二，我们要练肌肉。减重期最怕的就是下肢肌肉流失，它直接决定了你以后能不能护住膝盖、轻松上楼、稳稳起身。那么想要留住肌肉啊，得吃够优质蛋白，再配合每周两到三次的抗阻训练。只有保住了肌肉，才能保住我们代谢的底盘。用科学的方法稳住大脑、护住肌肉，把剩下的交给时间——等脂肪细胞慢慢失忆，瘦下来就成了一件顺理成章的事。</p>
+
+    </div>
+  </details>
+</div>
+  <div class="footer">义乐华小 · 个人知识库 HTML 典藏版 · 2026-12-20</div>
+</div>
+
+<script>
+function copyText(id, btn){
+  const el = document.getElementById(id);
+  const txt = el ? el.innerText : '';
+  navigator.clipboard.writeText(txt).then(()=>{
+    const old = btn.innerText; btn.innerText='已复制 ✓';
+    setTimeout(()=>btn.innerText=old, 1600);
+  });
+}
+function toggleCheck(el){
+  el.classList.toggle('checked');
+  const box = el.querySelector('.chk-box');
+  if(box) box.innerText = el.classList.contains('checked') ? '✓' : '';
+}
+</script>
+
+</body>
+</html>
