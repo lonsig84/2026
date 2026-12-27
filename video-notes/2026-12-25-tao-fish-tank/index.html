@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《道德经》如果你养了一缸鱼，你就懂什么叫天道｜澄明水镜·观鱼悟道</title>
+  <style>
+    :root {
+      --bg-deep: #06181c;
+      --bg-mid: #0c2b30;
+      --glass: rgba(10, 35, 39, 0.78);
+      --border: rgba(94, 234, 212, 0.24);
+      --aqua: #5eead4;
+      --gold: #fcd34d;
+      --text: #ecfeff;
+      --muted: #99cbd0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
+      line-height: 1.9;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(94, 234, 212, 0.14), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(252, 211, 77, 0.11), transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #071e22 100%);
+      padding: 36px 16px 76px;
+    }
+    .scroll {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 48px 42px 34px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(94, 234, 212, 0.08), transparent);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tag.aqua { color: var(--aqua); background: rgba(94, 234, 212, 0.14); }
+    .tag.gold { color: var(--gold); background: rgba(252, 211, 77, 0.12); border-color: rgba(252, 211, 77, 0.35); }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(27px, 4vw, 37px);
+      background: linear-gradient(120deg, #f0fdfa 0%, #5eead4 55%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle { margin: 0; color: var(--muted); font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+    .content { padding: 32px 42px 48px; }
+    .video-card {
+      margin: 0 0 28px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .video-card video { display: block; width: 100%; max-height: 540px; }
+    .video-bar {
+      padding: 10px 16px;
+      background: #061518;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .figure-card {
+      margin: 24px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: #061518;
+    }
+    .figure-card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .figure-cap {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #092025;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .style-pill { color: var(--gold); font-weight: 700; }
+    h2 {
+      font-size: 21px;
+      margin: 36px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--aqua);
+      color: #fff;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 16px 0 26px;
+    }
+    .card {
+      background: rgba(255,255,255,0.035);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--gold); }
+    .card p { margin: 0; font-size: 14.5px; color: #d5f2f4; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+    .verify-pill {
+      display: inline-block;
+      font-size: 11.5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(94, 234, 212, 0.16);
+      color: var(--aqua);
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 16px 0 26px;
+    }
+    .transcript {
+      padding: 22px 26px;
+      background: rgba(4, 15, 18, 0.65);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      font-size: 14.8px;
+      color: #cde8ea;
+    }
+    .transcript p { margin: 0 0 12px; }
+    @media (max-width: 640px) { .hero, .content { padding: 24px 18px; } }
+  </style>
+</head>
+<body>
+  <article class="scroll">
+    <header class="hero">
+      <div class="tags">
+        <span class="tag aqua">✅ 原典引用全部准确</span>
+        <span class="tag gold">🌊 澄明水镜 · 观鱼悟道风</span>
+        <span class="tag">⏱️ 08:25</span>
+      </div>
+      <h1>《道德经》：如果你养了一缸鱼，你就懂什么叫天道</h1>
+      <p class="subtitle">「天道不看你哭没哭，只看这缸水还活不活——别做抢食的鱼，去做那个让整缸水变清的人。」</p>
+    </header>
+
+    <main class="content">
+      <div class="video-card">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+        <div class="video-bar">
+          <span>🎬 原片播放：道德经_如果你养了一缸鱼.mp4</span>
+          <span>念佛學佛行佛 · 原创：經典木讀</span>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/00_img.jpg" alt="宋代青绿山水游鱼水墨风" />
+        <figcaption class="figure-cap">
+          <span>图 1 · 在鱼的眼里那块假山是天大的事；在你的眼里，只关心这缸水别臭、鱼群活着</span>
+          <span class="style-pill">风格一：宋代青绿水墨游鱼风</span>
+        </figcaption>
+      </figure>
+
+      <h2>一、《道德经》三大原典核查（✅ 全部准确）</h2>
+      <div class="grid-3">
+        <div class="card">
+          <span class="verify-pill">✅ 第五章 · 原典准确</span>
+          <h3>天地不仁，以万物为刍狗</h3>
+          <p>「不仁」讲的是远与无私，不是冷酷——天地看的是整个生态，而不是某一条鱼的眼泪。</p>
+        </div>
+        <div class="card">
+          <span class="verify-pill">✅ 第七十九章 · 原典准确</span>
+          <h3>天道无亲，常与善人</h3>
+          <p>天道没有私心，但它永远偏向那些顺应规律、让整个系统更健康运转的人。</p>
+        </div>
+        <div class="card">
+          <span class="verify-pill">✅ 第二十二章 · 原典准确</span>
+          <h3>夫唯不争，故天下莫能与之争</h3>
+          <p>不争的人不是没本事，而是把劲用在了「养水」而不是「抢食」上。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/01_img.jpg" alt="日系透明水彩光影穿透鱼缸图" />
+        <figcaption class="figure-cap">
+          <span>图 2 · 许多委屈来自「拿错了尺子」：你拿委屈当尺子，系统拿贡献当尺子</span>
+          <span class="style-pill">风格二：日系透明水彩光影风</span>
+        </figcaption>
+      </figure>
+
+      <h2>二、鱼群思维 vs 养水思维：刘邦与项羽</h2>
+      <div class="compare">
+        <div class="card">
+          <h3>🐟 项羽：抢食最猛的鱼</h3>
+          <p>自己最能打，什么都往身上扛，功劳全记在自己名下——停留在鱼的思维里比谁牙更利，最终众叛亲离。</p>
+        </div>
+        <div class="card">
+          <h3>🌊 刘邦：帮系统养水的人</h3>
+          <p>论单挑不如手下，但永远站在让整体转得更顺的位置：给张良空间、给萧何人事权、给韩信兵马，不抢功反得天下。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/02_img.jpg" alt="极简禅意微距摄影水草气泡图" />
+        <figcaption class="figure-cap">
+          <span>图 3 · 当一条鱼开了天眼：从消费者变成建设者，帮造物主维持水质</span>
+          <span class="style-pill">风格三：极简禅意微距摄影风</span>
+        </figcaption>
+      </figure>
+
+      <h2>三、落地到日子的三个动作</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. 彻底戒掉鱼群思维</h3>
+          <p>跳出来看戏——不再为办公室排挤或一城一池的输赢气得吃不下饭。</p>
+        </div>
+        <div class="card">
+          <h3>2. 只做「生发」的动作</h3>
+          <p>做事之前问自己：「这件事让周围的人更消耗，还是更有劲了？」</p>
+        </div>
+        <div class="card">
+          <h3>3. 把自己变成一根管道</h3>
+          <p>不去抢一条鱼的食物，而是帮整个局面理顺、帮系统提升价值与效率。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/03_img.jpg" alt="敦煌岩彩青金流光天道循环图" />
+        <figcaption class="figure-cap">
+          <span>图 4 · 天道无情，只看生发；但它会给那个帮他养水的人一直留着门</span>
+          <span class="style-pill">风格四：敦煌岩彩青金流光风</span>
+        </figcaption>
+      </figure>
+
+      <h2>四、完整内容摘要与逐字稿精编</h2>
+      <div class="transcript">
+        <p><strong>一、你的视角，就是天道的视角：</strong>桌上一缸鱼，两条鱼为假山地盘互相撕咬，你不会跳下去评理，只关心两件事：这缸水别臭、这群鱼活着。道德经第五章「天地不仁，以万物为刍狗」讲的是远，不是冷——天地看的是整个生态。</p>
+        <p><strong>二、天道无情，只看生发：</strong>很多人委屈是因为「拿错了尺子」——你拿委屈和眼泪当尺子，系统拿贡献和结果当尺子。只问一件事：你让这个系统更活了，还是更死了？</p>
+        <p><strong>三、开了天眼的鱼：</strong>如果一条鱼突然拿到造物主视角，它发现天天抢的残渣只是随手撒的，决定命运的其实是水质。于是它不再抢食，游到过滤器边清理杂质、带动氧气流通——从消费者变成建设者。</p>
+        <p><strong>四、造物主会给它开小灶吗？</strong>绝对会。道德经第七十九章「天道无亲，常与善人」——它总偏向那些顺应它、帮它把事做成的人。你帮系统养水，系统就给你留位置。</p>
+        <p><strong>五、刘邦与项羽的差别：</strong>刘邦给张良空间、萧何粮草、韩信兵马，不跟人抢功，是「养水」的；项羽什么都自己扛，是「抢食」的。最终养水的得了天下。</p>
+        <p><strong>六、戒掉被同情的弱者思维，做好三件事：</strong>① 彻底戒掉鱼群思维，跳出来看戏；② 只做「生发」的动作（生生不息）；③ 把自己变成一根管道——「夫唯不争，故天下莫能与之争」（道德经第二十二章）。你手上这缸水现在是什么状态？你是抢食的鱼，还是养水的人？</p>
+      </div>
+    </main>
+  </article>
+</body>
+</html>
