@@ -163,19 +163,102 @@
     // 🚀 核心基建：全栈分离后的 API 通信引擎
     // ========================================================
     // ⚠️ 请在这里填入你部署后获取到的 Google Apps Script Web App URL
-    const API_URL = "https://script.google.com/macros/s/AKfycbxSFTuc0k3E2T_lcfiFmXayVvcRAOWxrMJL5zOxXmkcrepvYCBksMgGwdS4dmzWANScjw/exec"; 
+    const API_URL = "https://script.google.com/macros/s/AKfycbxSFTuc0k3E2T_lcfiFmXayVvcRAOWxrMJL5zOxXmkcrepvYCBksMgGwdS4dmzWANScjw/exec";
 
-    // 统一的 fetchGAS 通信引擎，完美替代 google.script.run
+    // ========================================================
+    // 🔐 MOE 登录门禁配置（1 级隔离 + 关闭标签页/浏览器失效 + 24h 硬过期）
+    // 部署完 gas_moe_gate/Code.gs 后，将下方替换成跳板 /exec 链接（不带 ?target=）
+    // ========================================================
+    const MOE_TARGET = "test";
+    const MOE_GATE_URL = "https://script.google.com/a/macros/moe-dl.edu.my/s/AKfycbzZMRzuDvrpgw8zvC1WPoGihmYBo9Z8uDGhUv997H2W6CRKwNEIIikpmAUwElEZgdnzLw/exec";
+    const MOE_TOKEN_KEY = `petgarden_moe_token_${MOE_TARGET}`;
+    const isMoeGateConfigured = /^https:\/\/script\.google\.com\/(?:a\/)?macros\/(?:[^/]+\/)?s\/[^/]+\/exec$/i.test(MOE_GATE_URL);
+    const MOE_LOGIN_LINK = isMoeGateConfigured ? `${MOE_GATE_URL}?target=${encodeURIComponent(MOE_TARGET)}` : "";
+
+    let onMoeAuthRequiredHandler = null;
+    const setMoeAuthRequiredHandler = (fn) => { onMoeAuthRequiredHandler = fn; };
+
+    const parseMoeTokenPayload = (token) => {
+      try {
+        if (!token || typeof token !== 'string') return null;
+        const parts = token.split('.');
+        if (parts.length !== 2) return null;
+        let b64 = parts[0].replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4 !== 0) b64 += '=';
+        const binary = atob(b64);
+        const bytes = Uint8Array.from(binary, ch => ch.charCodeAt(0));
+        const jsonStr = new TextDecoder('utf-8').decode(bytes);
+        return JSON.parse(jsonStr);
+      } catch (err) {
+        return null;
+      }
+    };
+
+    const isClientMoeTokenUsable = (token) => {
+      const payload = parseMoeTokenPayload(token);
+      if (!payload) return false;
+      const nowSec = Math.floor(Date.now() / 1000);
+      return (
+        String(payload.t || '').toLowerCase() === MOE_TARGET &&
+        typeof payload.x === 'number' &&
+        payload.x > nowSec &&
+        typeof payload.e === 'string' &&
+        /^[^@\s]+@moe-dl\.edu\.my$/i.test(payload.e)
+      );
+    };
+
+    const extractAndStoreMoeToken = () => {
+      try {
+        const rawHash = window.location.hash || '';
+        if (rawHash.includes('moe_token=')) {
+          const hashParams = new URLSearchParams(rawHash.slice(1));
+          const incomingToken = hashParams.get('moe_token');
+          // 立刻擦除地址栏里的 token，防止复制分享链接泄露通行证
+          window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          if (incomingToken && isClientMoeTokenUsable(incomingToken)) {
+            sessionStorage.setItem(MOE_TOKEN_KEY, incomingToken);
+            return incomingToken;
+          }
+        }
+        const saved = sessionStorage.getItem(MOE_TOKEN_KEY);
+        if (saved && isClientMoeTokenUsable(saved)) {
+          return saved;
+        }
+        sessionStorage.removeItem(MOE_TOKEN_KEY);
+        return null;
+      } catch (err) {
+        return null;
+      }
+    };
+
+    const clearStoredMoeToken = () => {
+      try { sessionStorage.removeItem(MOE_TOKEN_KEY); } catch (err) {}
+    };
+
+    // 统一的 fetchGAS 通信引擎，自动附带 MOE 通行证
     const fetchGAS = async (action, payload = {}) => {
+      const moeToken = (() => {
+        try { return sessionStorage.getItem(MOE_TOKEN_KEY) || ''; } catch (err) { return ''; }
+      })();
+      if (!moeToken || !isClientMoeTokenUsable(moeToken)) {
+        clearStoredMoeToken();
+        if (typeof onMoeAuthRequiredHandler === 'function') onMoeAuthRequiredHandler('EXPIRED');
+        throw new Error('MOE_AUTH_REQUIRED');
+      }
       try {
         const response = await fetch(API_URL, {
           method: 'POST',
           // ⚠️ 核心技巧：使用 text/plain 绕过复杂的 CORS 预检
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          // 将 action 注入数据包，对应后端的 switch(action)
-          body: JSON.stringify({ action, ...payload }),
+          // 将 action 与 moeToken 注入数据包，对应后端的验签与 switch(action)
+          body: JSON.stringify({ action, moeToken, ...payload }),
         });
         const result = await response.json();
+        if (result && result.error === 'MOE_AUTH_REQUIRED') {
+          clearStoredMoeToken();
+          if (typeof onMoeAuthRequiredHandler === 'function') onMoeAuthRequiredHandler(result.reason || 'MOE_AUTH_REQUIRED');
+          throw new Error('MOE_AUTH_REQUIRED');
+        }
         if (result.error) throw new Error(result.error);
         return result;
       } catch (error) {
@@ -1790,10 +1873,43 @@
       const [globalProducts, setGlobalProducts] = useState([]);
       const [globalStudents, setGlobalStudents] = useState([]);
       
+      const [moeToken, setMoeToken] = useState(() => extractAndStoreMoeToken());
+      const [moeNotice, setMoeNotice] = useState('');
+      const [loadError, setLoadError] = useState('');
+      const [reloadTick, setReloadTick] = useState(0);
       const [dataLoaded, setDataLoaded] = useState(false);
 
-      // --- 并行加载所有数据 (fetchGAS 引擎) ---
+      const handleMoeLogout = (notice = '') => {
+        clearStoredMoeToken();
+        setMoeToken(null);
+        setMoeNotice(notice);
+        setLoadError('');
+        setDataLoaded(false);
+        setCurrentView('login');
+        setActiveTeacher(null);
+        setSelectedStudentForLogin(null);
+        setIsTeacherLoginProcess(false);
+        setShowAdminAuth(false);
+        setGlobalStudents([]);
+        setTeachersList([]);
+        setAdminPasswordLoaded(false);
+      };
+
       useEffect(() => {
+        setMoeAuthRequiredHandler((reason) => {
+          const msg = reason === 'WRONG_TARGET'
+            ? '通行证不适用于本班级，请使用老师发来的正确链接重新登入。'
+            : 'MOE 登录已失效或尚未验证，请重新使用 @moe-dl.edu.my 账号登入。';
+          handleMoeLogout(msg);
+        });
+        return () => setMoeAuthRequiredHandler(null);
+      }, []);
+
+      // --- 并行加载所有数据 (必须通过 MOE 门禁后才请求后端) ---
+      useEffect(() => {
+        if (!moeToken) return;
+        let cancelled = false;
+        setLoadError('');
         const loadInitialData = async () => {
           try {
             const [studentsData, teachersData, rulesData, productsData, levelConf, adminPwd, itemsData] = await Promise.all([
@@ -1805,6 +1921,7 @@
               fetchGAS('getAdminPassword'),
               fetchGAS('getItems').catch(err => { console.error('读取 Items 失败:', err); return []; })
             ]);
+            if (cancelled) return;
 
             setGlobalStudents(studentsData || []);
             setTeachersList(teachersData || []);
@@ -1829,11 +1946,15 @@
             setAdminPasswordLoaded(true);
             setDataLoaded(true);
           } catch (err) {
+            if (cancelled) return;
+            if (err && err.message === 'MOE_AUTH_REQUIRED') return;
             console.error("加载初始数据失败:", err);
+            setLoadError('无法连接服务器，请检查网络或稍后重试。');
           }
         };
         loadInitialData();
-      }, []);
+        return () => { cancelled = true; };
+      }, [moeToken, reloadTick]);
 
       // 🌿 找出马来西亚今天所属的星期
       const malaysiaDateParts = new Intl.DateTimeFormat('en-GB', {
@@ -2602,14 +2723,70 @@
         }
       };
 
+      if (!moeToken) {
+        return (
+          <div className="w-screen h-screen flex flex-col items-center justify-center sl-aurora-bg p-5 relative overflow-hidden">
+            <span className="sl-twinkle text-2xl top-[14%] left-[16%]" style={{ '--dur': '3.2s' }}>✨</span>
+            <span className="sl-twinkle text-xl top-[22%] right-[16%]" style={{ '--dur': '4.1s', '--delay': '0.7s' }}>⭐</span>
+            <span className="sl-twinkle text-2xl bottom-[18%] left-[22%]" style={{ '--dur': '3.8s', '--delay': '1.2s' }}>🌙</span>
+            <div className="w-full max-w-md bg-white/88 backdrop-blur-xl border-2 border-white rounded-[2rem] p-8 text-center shadow-[0_24px_60px_-20px_rgba(109,40,217,0.38)] z-10">
+              <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-amber-200/95 via-yellow-100 to-purple-200/95 text-violet-800 text-[11px] font-black border border-white shadow-sm mb-3">
+                ⭐ 2027 星空魔法学院
+              </div>
+              <div className="text-5xl mb-3">🔐</div>
+              <h1 className="text-2xl font-black text-indigo-950 tracking-tight">2027 班级宠物乐园</h1>
+              <p className="text-sm text-violet-800/80 font-bold mt-2 leading-relaxed">
+                请先使用 <span className="text-violet-700 font-black">@moe-dl.edu.my</span>（DELIMa）账号登入，
+                <br className="hidden sm:inline" />
+                才能进入班级宠物乐园。
+              </p>
+              {moeNotice && (
+                <div className="mt-4 px-3.5 py-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold leading-relaxed">
+                  {moeNotice}
+                </div>
+              )}
+              {isMoeGateConfigured ? (
+                <a
+                  href={MOE_LOGIN_LINK}
+                  className="mt-6 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 hover:brightness-110 text-white font-black text-base shadow-[0_12px_28px_-10px_rgba(124,58,237,0.6)] transition-all active:scale-95 flex items-center justify-center gap-2"
+                >
+                  <span>用 MOE 账号登入</span>
+                  <span>→</span>
+                </a>
+              ) : (
+                <div className="mt-6 p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold leading-relaxed">
+                  尚未配置跳板网址：请先部署 <code>gas_moe_gate/Code.gs</code>，并将本文件中的 <code>MOE_GATE_URL</code> 替换为跳板的 <code>/exec</code> 链接。
+                </div>
+              )}
+              <p className="text-[11px] text-slate-400 font-bold mt-4 leading-relaxed">
+                关闭浏览器标签页后需重新登入 · 老师请使用个人 MOE 账号进入
+              </p>
+            </div>
+          </div>
+        );
+      }
+
       if (!dataLoaded) {
         return (
-          <div className="w-screen h-screen flex flex-col items-center justify-center sl-aurora-bg relative overflow-hidden">
+          <div className="w-screen h-screen flex flex-col items-center justify-center sl-aurora-bg relative overflow-hidden p-5">
             <span className="sl-twinkle text-2xl top-[18%] left-[20%]" style={{ '--dur': '3s' }}>✨</span>
             <span className="sl-twinkle text-xl top-[25%] right-[18%]" style={{ '--dur': '4s', '--delay': '0.8s' }}>⭐</span>
             <span className="sl-twinkle text-2xl bottom-[24%] left-[28%]" style={{ '--dur': '3.5s', '--delay': '1.2s' }}>🌙</span>
-            <div className="w-16 h-16 border-4 border-white/60 border-t-violet-500 rounded-full animate-spin shadow-lg"></div>
-            <p className="mt-5 text-violet-900 font-black tracking-wide animate-pulse">✨ 正在进入 2027 星空宠物乐园...</p>
+            {loadError ? (
+              <div className="w-full max-w-sm bg-white/90 rounded-[2rem] p-6 text-center shadow-xl border-2 border-white z-10">
+                <div className="text-4xl mb-2">⚠️</div>
+                <p className="text-sm font-black text-slate-800">{loadError}</p>
+                <div className="mt-5 flex gap-2.5">
+                  <button onClick={() => setReloadTick(t => t + 1)} className="flex-1 py-2.5 rounded-xl bg-violet-600 text-white font-black text-xs shadow">重试</button>
+                  <button onClick={() => handleMoeLogout('')} className="flex-1 py-2.5 rounded-xl bg-slate-100 text-slate-600 font-black text-xs">重新登入</button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="w-16 h-16 border-4 border-white/60 border-t-violet-500 rounded-full animate-spin shadow-lg"></div>
+                <p className="mt-5 text-violet-900 font-black tracking-wide animate-pulse">✨ 正在进入 2027 星空宠物乐园...</p>
+              </>
+            )}
           </div>
         );
       }
@@ -3433,9 +3610,10 @@
               <h1 className="text-xl sm:text-2xl font-black text-indigo-950 tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">🏫 2027 班级宠物乐园</h1>
               <p className="text-xs text-violet-700/75 font-bold mt-0.5">请在白板上点击你的名字登录，老师请点右上角通道</p>
             </div>
-            <div className="flex gap-2.5 shrink-0">
+            <div className="flex flex-wrap gap-2 shrink-0">
               <button onClick={() => setCurrentView('teacher_office')} className="px-4 py-2.5 bg-white/85 hover:bg-white text-violet-700 rounded-2xl font-black text-xs border border-white shadow-[0_6px_16px_-6px_rgba(124,58,237,0.3)] transition-all hover:-translate-y-0.5 active:scale-95 flex items-center gap-1">👩‍🏫 科任打分</button>
               <button onClick={() => setShowAdminAuth(true)} className="px-4 py-2.5 bg-gradient-to-r from-indigo-900 via-violet-900 to-purple-900 hover:brightness-110 text-amber-300 rounded-2xl font-black text-xs border border-violet-400/40 shadow-[0_6px_18px_-4px_rgba(76,29,149,0.5)] transition-all hover:-translate-y-0.5 active:scale-95 flex items-center gap-1">👑 班主任后台</button>
+              <button onClick={() => handleMoeLogout('您已退出当前浏览器的 MOE 登入。')} className="px-3.5 py-2.5 bg-white/70 hover:bg-white text-slate-600 rounded-2xl font-black text-xs border border-white/90 shadow-sm transition-all active:scale-95 flex items-center gap-1" title="清除本标签页的 MOE 登入状态">🚪 退出登入</button>
             </div>
           </div>
 
