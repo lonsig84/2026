@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>弱者著相，强者破相，智者无相 · 觉岸宝叔</title>
+<style>
+  :root {
+    --paper: #f7f3eb;
+    --paper-card: #fcfaf5;
+    --ink: #221f1c;
+    --ink-soft: #575049;
+    --ink-muted: #8a8177;
+    --cinnabar: #a63429;
+    --cinnabar-bg: #f6e7e4;
+    --gold: #a58042;
+    --gold-bg: #f5efe1;
+    --line: #e4dccf;
+    --shadow: 0 10px 30px rgba(34, 31, 28, 0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(rgba(165, 128, 66, 0.05) 1px, transparent 0),
+      radial-gradient(rgba(34, 31, 28, 0.03) 1px, transparent 0);
+    background-size: 32px 32px;
+    background-position: 0 0, 16px 16px;
+    color: var(--ink);
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif;
+    line-height: 1.9;
+    padding-bottom: 72px;
+  }
+  .wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px;
+  }
+
+  /* Cover Hero */
+  .hero {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 32px;
+  }
+  .hero-img-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #eae4d7;
+  }
+  .hero-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .style-tag {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(34, 31, 28, 0.72);
+    color: #f7f3eb;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .hero-body {
+    padding: 32px 34px 30px;
+    text-align: center;
+  }
+  .seal {
+    display: inline-block;
+    border: 1.5px solid var(--cinnabar);
+    color: var(--cinnabar);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 4px;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .meta-line {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+  }
+  .gatha {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    background: var(--gold-bg);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    font-style: italic;
+    text-align: left;
+  }
+
+  /* Quick Nav */
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .nav-pills a {
+    text-decoration: none;
+    color: var(--ink-soft);
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    transition: all .18s;
+  }
+  .nav-pills a:hover {
+    border-color: var(--cinnabar);
+    color: var(--cinnabar);
+  }
+
+  /* Section Cards */
+  .section {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+  }
+  .art-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  .art-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .sec-inner {
+    padding: 30px 34px;
+  }
+  @media (max-width: 600px) {
+    .hero-body, .sec-inner { padding: 22px 18px; }
+  }
+  .sec-kicker {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--cinnabar);
+    margin-bottom: 6px;
+  }
+  .sec-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sec-title span.sub {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink-muted);
+  }
+  p { margin-bottom: 14px; color: var(--ink-soft); font-size: 16px; }
+  .quote-block {
+    margin: 18px 0;
+    padding: 16px 20px;
+    background: #f3ede0;
+    border-left: 4px solid var(--cinnabar);
+    border-radius: 0 10px 10px 0;
+    color: var(--ink);
+    font-size: 16.5px;
+    font-weight: 600;
+  }
+  .layers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .layer-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .layer-num {
+    display: inline-block;
+    background: var(--cinnabar-bg);
+    color: var(--cinnabar);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+  .layer-card h4 { font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+  .layer-card p { font-size: 14px; margin-bottom: 0; line-height: 1.7; }
+
+  /* Comparison Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14.5px;
+  }
+  th, td {
+    padding: 13px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  th {
+    background: #f1eadc;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  /* Video & Transcript */
+  video {
+    width: 100%;
+    border-radius: 12px;
+    background: #111;
+    margin-top: 10px;
+  }
+  details {
+    margin-top: 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 18px;
+    background: var(--paper);
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 15px;
+  }
+  .transcript {
+    margin-top: 14px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+    white-space: pre-line;
+    line-height: 1.95;
+  }
+  .footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 24px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Cover -->
+  <header class="hero">
+    <div class="hero-img-box">
+      <img src="images/01_cover_inkwash.jpg" alt="水墨山水写意封面" />
+      <span class="style-tag">配图 1 · 传统水墨山水写意风</span>
+    </div>
+    <div class="hero-body">
+      <div class="seal">禅意随笔 · 三层境界</div>
+      <h1>弱者著相 · 强者破相 · 智者无相</h1>
+      <div class="meta-line">原创作家：<strong>觉岸宝叔</strong>（念佛学佛行佛）｜ 视频时长 03:15 ｜ 哲学思考 · 不涉及宗教</div>
+      <div class="gatha">
+        “菩提本无树，明镜亦非台；本来无一物，何处惹尘埃。”<br />
+        <span style="font-size:12px;color:#8a8177;">Fundamentally there is no Bodhi-tree, Nor stand of a mirror bright. Since all is void from the beginning, Where can the dust alight?</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-pills">
+    <a href="#s1">一、弱者著相</a>
+    <a href="#s2">二、强者破相</a>
+    <a href="#s3">三、智者无相</a>
+    <a href="#compare">三境对比总览</a>
+    <a href="#media">原片与完整逐字稿</a>
+  </nav>
+
+  <!-- Section 1 -->
+  <section class="section" id="s1">
+    <div class="art-box">
+      <img src="images/02_ruozhe_zhuoxiang.jpg" alt="弱者著相 · 概念隐喻插画" />
+      <span class="style-tag">配图 2 · 现代概念隐喻扁平插画风</span>
+    </div>
+    <div class="sec-inner">
+      <div class="sec-kicker">FIRST REALM · 困于执念</div>
+      <h2 class="sec-title">一、弱者著相 <span class="sub">心里住着「应该怎样」的模板</span></h2>
+      <p>弱者著相，心里总是住着一个「应该怎样」的模板：真心该换来真心，付出该得到回报，别人要懂你的难处。现实但凡跟这个模板偏差一毫，便立刻陷入委屈与愤怒。</p>
+      <div class="quote-block">
+        人生多数的苦，不是世事辜负了你，而是你脑海中那个「本该如此」的幻象碎了。你执著的也不是某个人、某件事，而是你赋予它们的「相」。
+      </div>
+      <p>弱者容易困在标签里：要头衔、要认可、要一张能证明「我是谁」的名片，用来证明自己优秀、被需要。但人生的本质是<strong>体验与成长</strong>，从来不是外在的名分与人设。</p>
+      <p>捧着职位头衔、抱着完美人设，就会把自己困在每一个结果、每一句评价里，反复受刑。</p>
+    </div>
+  </section>
+
+  <!-- Section 2 -->
+  <section class="section" id="s2">
+    <div class="art-box">
+      <img src="images/03_qiangzhe_poxiang.jpg" alt="强者破相 · 浮世绘版画风" />
+      <span class="style-tag">配图 3 · 强对比版画 / 浮世绘风</span>
+    </div>
+    <div class="sec-inner">
+      <div class="sec-kicker">SECOND REALM · 破执觉醒</div>
+      <h2 class="sec-title">二、强者破相 <span class="sub">不被任何固定标签与形象框死</span></h2>
+      <p>强者破相，不被任何固定的标签和形象框死。就像王阳明：讲学的时候温和儒雅，像书生；平定宁王之乱的时候奇谋百出，像将军。你没法用「文人」或「武将」去定义他，因为他根本不在这些标签里。</p>
+
+      <div class="layers">
+        <div class="layer-card">
+          <div class="layer-num">第一层</div>
+          <h4>能随环境切换状态</h4>
+          <p>谈判桌上气场强大，回到朋友间轻松随意；做事时果决利落，待人时温润包容。这不是表演，而是精准的环境感知。</p>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num">第二层</div>
+          <h4>外变内不变</h4>
+          <p>姿态千变万化，底线只有一条。高手之所以敢在外表上灵活，是因为内心足够笃定——什么可让、什么不可退，他清楚得很。</p>
+        </div>
+        <div class="layer-card">
+          <div class="layer-num">第三层</div>
+          <h4>不被别人的定义拿捏</h4>
+          <p>一旦接受了「我是老实人」「我做不到」这类标签，旁人就知道怎么对你施压，你自己也会下意识画地为牢。真正的破相，是所有标签都拿不住你。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 -->
+  <section class="section" id="s3">
+    <div class="art-box">
+      <img src="images/04_zhizhe_wuxiang.jpg" alt="智者无相 · 日系水彩光影风" />
+      <span class="style-tag">配图 4 · 治愈系水彩光影风</span>
+    </div>
+    <div class="sec-inner">
+      <div class="sec-kicker">THIRD REALM · 自在通透</div>
+      <h2 class="sec-title">三、智者无相 <span class="sub">事来则应，事去不留</span></h2>
+      <p>那智者呢？智者无相，连「我要变强」这个念头都放下了。事来则应，事去不留。他从不谈「放下」，因为在他的世界里，本来就没有什么东西需要用一个「放」的动作去处理。</p>
+      <div class="quote-block">
+        《金刚经》说：「凡所有相，皆是虚妄。」又说：「过去心不可得。」<br />
+        那沉重的、让你夜不能寐的，从来不是外界的石头，而是你内心为它灌注的意义、赋予的重量。
+      </div>
+      <p>当你看清这一切不过是一场「心影游戏」，那份需要放下的沉重感，便如晨雾见日，自然消散。</p>
+      <p>真正的放下，不是「我不要了」，而是<strong>「我看见了，我明白了」</strong>。从此不被相困，不被标签拿捏，连「放下」都不需要放下——<strong>万象随心，本心不移，这才是真正的自在。</strong></p>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="section" id="compare">
+    <div class="sec-inner">
+      <div class="sec-kicker">OVERVIEW · 一表看懂</div>
+      <h2 class="sec-title">三层境界对比总览</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:16%">境界</th>
+            <th style="width:28%">心智状态</th>
+            <th style="width:28%">如何看待「放下」</th>
+            <th style="width:28%">核心启发</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>弱者著相</strong></td>
+            <td>执着「本该如此」的模板，困在头衔、人设与评价里</td>
+            <td>精疲力竭后的无奈妥协</td>
+            <td>痛苦往往源于脑海里的幻象碎裂，而非世事本身</td>
+          </tr>
+          <tr>
+            <td><strong>强者破相</strong></td>
+            <td>能随环境切换状态，外变内不变，不被他人标签拿捏</td>
+            <td>审时度势后的清醒选择</td>
+            <td>内心笃定守住底线，外在才敢于灵活应变</td>
+          </tr>
+          <tr>
+            <td><strong>智者无相</strong></td>
+            <td>连「我要变强」也放下，事来则应、事去不留</td>
+            <td>从未谈放下，因看清手里本就「空无一物」</td>
+            <td>看见即是放下；万象随心、本心不移，方为真自在</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Media & Full Transcript -->
+  <section class="section" id="media">
+    <div class="sec-inner">
+      <div class="sec-kicker">ARCHIVE · 原始影像与逐字稿</div>
+      <h2 class="sec-title">原片回看与完整文稿</h2>
+      <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+      <details open>
+        <summary>📜 展开 / 收起完整视频逐字稿</summary>
+        <div class="transcript">弱者著相，强者破相，智者无相。这句话把人与人之间的差距讲得很透彻。
+
+【弱者著相】
+心里住着一个「应该怎样」的模板：真心该换来真心，付出该得到回报，别人要懂你的难处。现实但凡跟这个模板偏差一毫，便陷入委屈、愤怒。人生多数的苦，不是世事辜负了你，是你脑海中那个「本该如此」的幻象碎了。你执著的也不是某个人、某件事，是你赋予它们的「相」。
+弱者困在标签里，要头衔、要认可，要一张能证明「我是谁」的名片，用来证明自己优秀、被需要。但人生的本质是体验与成长，从来不是外在的名分与人设。捧着职位头衔，抱着完美人设，把自己困在每一个结果、每一句评价里，反复受刑。
+
+【强者破相】
+不被任何固定的标签和形象框死。王阳明讲学的时候温和儒雅，像书生；平定宁王之乱的时候奇谋百出，像将军。你没法用文人或武将去定义他，因为他根本不在这些标签里。
+破相分三层：
+第一层：能随环境切换状态。谈判桌上气场强大，回到朋友间轻松随意；做事时果决利落，待人时温润包容。不是表演，是精准的环境感知。
+第二层：外变内不变。姿态千变万化，底线只有一条。高手之所以敢在外表上灵活，是因为内心足够笃定，什么可让，什么不可退，他清楚得很。
+第三层：不被别人的定义拿捏。你一旦接受了「我是老实人」「我做不到」这类标签，旁人就知道怎么对你施压，你自己也会下意识画地为牢。真正的破相，是所有标签都拿不住你。
+
+【智者无相】
+那智者呢？智者无相，连「我要变强」这个念头都放下了。事来则应，事去不留。他从不谈「放下」，因为在那里，本来就没有什么东西需要用一个「放」的动作去处理。
+弱者谈放下，是精疲力竭后的妥协；强者谈放下，是审时度势后的选择；而智者，他从未谈过放下，因为他看清了手里本就「空无一物」。
+《金刚经》说：「凡所有相，皆是虚妄。」又说：「过去心不可得。」
+那沉重的、让你夜不能寐的，从来不是外界的石头，是你内心为它灌注的意义、赋予的重量。当你看清这一切不过是一场心影游戏，那份需要放下的沉重感，便如晨雾见日，自然消散。
+真正的放下，不是「我不要了」，而是「我看见了，我明白了」。从此不被相困，不被标签拿捏，连「放下」都不需要放下。万象随心，本心不移，这才是真正的自在。</div>
+      </details>
+    </div>
+  </section>
+
+  <div class="footer">
+    由 Antigravity 整理制作（东方禅意宣纸风 · 4 种不同风格 AI 配图）· 2026-12-15
+  </div>
+</div>
+</body>
+</html>
