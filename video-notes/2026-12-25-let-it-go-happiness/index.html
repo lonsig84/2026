@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>人想开了就是幸福，想不开就是痛苦｜万事顺其自然</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --paper: #fcfdfd;
+      --ink: #243033;
+      --muted: #667579;
+      --border: #dfe7e5;
+      --indigo: #3b6375;
+      --indigo-soft: #eaf1f4;
+      --apricot: #c97d4b;
+      --apricot-soft: #fdf2ea;
+      --shadow: 0 12px 32px rgba(36, 48, 51, 0.06);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top right, rgba(59, 99, 117, 0.08), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(201, 125, 75, 0.07), transparent 45%),
+        var(--bg);
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Serif SC", Georgia, serif;
+      line-height: 1.85;
+      padding: 34px 16px 64px;
+    }
+    .page {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 44px 38px 30px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #f7faf9 0%, #fcfdfd 100%);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tag.indigo { background: var(--indigo-soft); color: var(--indigo); border-color: #c8dbe3; }
+    .tag.apricot { background: var(--apricot-soft); color: var(--apricot); border-color: #f2d5c1; }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4vw, 35px);
+      line-height: 1.32;
+      color: #1b2528;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .content { padding: 30px 38px 42px; }
+    .video-card {
+      margin: 0 0 28px;
+      background: #0f172a;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+    }
+    .video-card video {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      background: #000;
+    }
+    .video-bar {
+      padding: 10px 16px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .figure-card {
+      margin: 22px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .figure-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .figure-cap {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #f8fbfa;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .style-pill { color: var(--indigo); font-weight: 700; }
+    h2 {
+      font-size: 21px;
+      margin: 34px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--indigo);
+    }
+    .zen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 16px 0 26px;
+    }
+    .zen-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .zen-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--indigo);
+    }
+    .zen-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #39484c;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .quote-list {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0 28px;
+    }
+    .quote-item {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f3f7f6 0%, #fdf8f4 100%);
+      border: 1px solid var(--border);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #1f2b2e;
+    }
+    .transcript {
+      padding: 20px 24px;
+      background: #f8fbfa;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 15px;
+      color: #334044;
+    }
+    .transcript p { margin: 0 0 12px; }
+    .transcript p:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) {
+      .hero, .content { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header class="hero">
+      <div class="tags">
+        <span class="tag indigo">🍃 悟点人生｜夜读</span>
+        <span class="tag apricot">🎨 清雅禅意杂志风</span>
+        <span class="tag">⏱️ 01:04</span>
+      </div>
+      <h1>人想开了就是幸福，想不开就是痛苦</h1>
+      <p class="subtitle">「万事顺其自然——日子越来越少，我们越来越老；不求大富大贵，只求身心安康。」</p>
+    </header>
+
+    <main class="content">
+      <div class="video-card">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+        <div class="video-bar">
+          <span>🎬 原片播放：人想开了就是幸福_想不开就是痛苦.mp4</span>
+          <span>Joey Tong · Facebook Reel</span>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/00_img.jpg" alt="极简水墨禅意一叶扁舟图" />
+        <figcaption class="figure-cap">
+          <span>图 1 · 拨云见日，很多时候不是跟事过不去，而是跟心里过不去</span>
+          <span class="style-pill">风格一：极简水墨禅意风</span>
+        </figcaption>
+      </figure>
+
+      <h2>一、核心心法</h2>
+      <div class="zen-grid">
+        <div class="zen-card">
+          <h3>🌤️ 顺其自然</h3>
+          <p>天大的事，只要学会顺其自然，最后就会发现也不过如此。活着要不断开导自己，别想没有用的。</p>
+        </div>
+        <div class="zen-card">
+          <h3>⏳ 看开看淡</h3>
+          <p>日子一天比一天少，我们一天比一天老；今天不一定是最好的一天，却是余生最年轻的一天。</p>
+        </div>
+        <div class="zen-card">
+          <h3>💚 身心安康</h3>
+          <p>拼不了大富大贵，就拼个健康的身体。该忘的忘，该放的放，别把自己整抑郁了。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/01_img.jpg" alt="莫兰迪水彩窗边品茶看云图" />
+        <figcaption class="figure-cap">
+          <span>图 2 · 天会黑，花会落，人也会老；不管有钱没钱，把心情过好</span>
+          <span class="style-pill">风格二：柔和莫兰迪水彩风</span>
+        </figcaption>
+      </figure>
+
+      <h2>二、暖心金句</h2>
+      <div class="quote-list">
+        <div class="quote-item">「今天不一定是最好的一天，但是今天它是我们余生最年轻的一天。」</div>
+        <div class="quote-item">「人生在世，该忘的忘，该放的放，别把自己整抑郁了。」</div>
+        <div class="quote-item">「谁不是来这个世界上走一遭，千万别瞎琢磨给自己找烦恼。」</div>
+        <div class="quote-item">「睁开眼，阳光照，生活多美好——能唱能跳，偶尔还能来个小跑，健健康康、开开心心活到老。」</div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/02_img.jpg" alt="日系治愈扁平插画晴空漫步图" />
+        <figcaption class="figure-cap">
+          <span>图 3 · 多笑一笑，珍惜当下的每一秒，健健康康活到老</span>
+          <span class="style-pill">风格三：日系治愈扁平插画风</span>
+        </figcaption>
+      </figure>
+
+      <h2>三、完整逐字稿</h2>
+      <div class="transcript">
+        <p>人想开了就是幸福，想不开就是痛苦。很多时候，你不是跟事过不去，而是跟自己的心里过不去。天大的事，只要你学会了顺其自然，最后你就会发现也不过如此。</p>
+        <p>活着你就得不断地去开导自己，别想那些没有用的，好好地活着，慢慢地过着。日子一天比一天少，我们一天比一天老，看开点儿，看淡点儿，别老钻牛角尖。今天不一定是最好的一天，但是今天它是我们余生最年轻的一天。就算生活有多么的不容易，你也要好好地活下去。</p>
+        <p>人生在世，该忘的忘，该放的放，别把自己整抑郁了。我们拼不了大富大贵，我们就拼个健康的身体。人这辈子别想太多，想太多了全是烦恼。天会黑，花会落，人也会老，不管有钱没钱，咱把心情过好。谁不是来这个世界上走一遭，千万别瞎琢磨给自己找烦恼啊。</p>
+        <p>睁开眼，阳光照，生活多美好。咱们能唱能跳，偶尔还能来个小跑，多笑一笑，珍惜当下的每一秒，我们就健健康康、开开心心地活到老。</p>
+      </div>
+    </main>
+  </article>
+</body>
+</html>
