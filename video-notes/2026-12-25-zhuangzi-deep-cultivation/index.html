@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《庄子》早就看透：深耕自己，胜过万千无效社交｜逍遥青岚·孤松深耕</title>
+  <style>
+    :root {
+      --bg-deep: #0b1615;
+      --bg-mid: #162926;
+      --paper: rgba(247, 245, 239, 0.96);
+      --ink: #1f2b29;
+      --muted: #5a6966;
+      --border: #d5cfc1;
+      --pine: #1e4d45;
+      --pine-soft: #e6f0ed;
+      --gold: #9a7432;
+      --gold-soft: #f7f0e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", "Microsoft YaHei", Georgia, serif;
+      line-height: 1.9;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(212, 175, 95, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(74, 150, 134, 0.18), transparent 45%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 55%, #243834 100%);
+      padding: 38px 16px 76px;
+    }
+    .scroll {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.48);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 50px 44px 34px;
+      background: linear-gradient(180deg, #102421 0%, #1c3a35 100%);
+      color: #f4f1ea;
+      border-bottom: 3px solid #c9a45c;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 164, 92, 0.42);
+      background: rgba(201, 164, 92, 0.14);
+      color: #f3dc9f;
+      font-weight: 600;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(27px, 4vw, 37px); color: #fffdf7; }
+    .subtitle { margin: 0; color: #c7d6d2; font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+    .content { padding: 34px 44px 50px; }
+    .video-card {
+      margin: 0 0 28px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0a1413;
+    }
+    .video-card video { display: block; width: 100%; max-height: 540px; }
+    .video-bar {
+      padding: 10px 16px;
+      background: #132724;
+      color: #d6e2df;
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .figure-card {
+      margin: 24px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fffdf9;
+    }
+    .figure-card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .figure-cap {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #f1ece2;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .style-pill { color: var(--pine); font-weight: 700; }
+    h2 {
+      font-size: 21px;
+      margin: 36px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--pine);
+      color: #152b27;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 16px 0 26px;
+    }
+    .card {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--pine); }
+    .card p { margin: 0; font-size: 14.5px; color: #3a4a47; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 16px 0 26px;
+    }
+    .quote-box {
+      padding: 20px 24px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      border: 1px solid #e2cf9f;
+      border-left: 4px solid var(--gold);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #3f2f12;
+      margin: 20px 0 26px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 26px;
+      font-size: 14px;
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    th, td { padding: 11px 13px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: #efe9dc; color: #1f2b29; }
+    tr:last-child td { border-bottom: none; }
+    .transcript {
+      padding: 22px 26px;
+      background: #f1ece2;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 14.8px;
+      color: #2f3b39;
+    }
+    .transcript p { margin: 0 0 12px; }
+    @media (max-width: 640px) { .hero, .content { padding: 26px 18px; } }
+  </style>
+</head>
+<body>
+  <article class="scroll">
+    <header class="hero">
+      <div class="tags">
+        <span class="tag">🌲 庄子智慧 · 深耕自己</span>
+        <span class="tag">✨ 逍遥青岚 · 孤松深耕风</span>
+        <span class="tag">⏱️ 08:44</span>
+      </div>
+      <h1>《庄子》早就看透：深耕自己，胜过万千无效社交</h1>
+      <p class="subtitle">「你是什么样的人，就会吸引什么样的人；把自己活成一棵树，根扎深、枝长高、叶长茂。」</p>
+    </header>
+
+    <main class="content">
+      <div class="video-card">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+        <div class="video-bar">
+          <span>🎬 原片播放：庄子_深耕自己胜过万千无效社交.mp4</span>
+          <span>復古收圓/三世因果：靈仙宗 · Facebook</span>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/00_img.jpg" alt="暗调霓虹胶片风喧嚣人群" />
+        <figcaption class="figure-cap">
+          <span>图 1 · 无效社交是最大的内耗——换来的只是表面的热闹和深夜的空虚</span>
+          <span class="style-pill">风格一：暗调霓虹胶片风</span>
+        </figcaption>
+      </figure>
+
+      <h2>一、无效社交 vs 深耕自己</h2>
+      <div class="compare">
+        <div class="card">
+          <h3>🍷 无效社交（酒肉消耗）</h3>
+          <p>几千个联系方式、上百个群，酒没了、肉没了、朋友也就没了；君子之交，其淡如水。</p>
+        </div>
+        <div class="card">
+          <h3>🌲 深耕自己（自我增值）</h3>
+          <p>鲍叔牙敬重管仲，不是因为管仲会喝酒会来事，而是管仲有治国之才。增值了，人脉自然会来。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/01_img.jpg" alt="宋代极简水墨雪景孤松" />
+        <figcaption class="figure-cap">
+          <span>图 2 · 守、静、笃——守住自己的心，静下来做事，笃定地走</span>
+          <span class="style-pill">风格二：宋代极简水墨雪景风</span>
+        </figcaption>
+      </figure>
+
+      <h2>二、深耕自己的三大维度（心 · 身 · 业）</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>🧘 1. 心（养心）</h3>
+          <p>读书、静坐、独处思考。睡前关手机静坐 10 分钟，听听呼吸；心定了，就不慌了。</p>
+        </div>
+        <div class="card">
+          <h3>🏃 2. 身（养生）</h3>
+          <p>吃饭按时、睡觉按时、运动按时。少熬一次夜、每天走走路，攒下来的都是本钱。</p>
+        </div>
+        <div class="card">
+          <h3>🛠️ 3. 业（长本事）</h3>
+          <p>学（向书本高人学）、练（反复做到熟）、磨（在难处苦里磨）、悟（琢磨透变成自己的）。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/02_img.jpg" alt="莫奈油画光影风晨光沃土" />
+        <figcaption class="figure-cap">
+          <span>图 3 · 三年学一门本事，十年成一个专家——不用求人人自来</span>
+          <span class="style-pill">风格三：莫奈油画光影风</span>
+        </figcaption>
+      </figure>
+
+      <div class="quote-box">
+        「鹪鹩巢于深林，不过一枝；偃鼠饮河，不过满腹。」——《庄子·逍遥游》<br />
+        人这一生需要的其实不多：一间屋遮风挡雨，一碗饭吃饱，几个交心的朋友，剩下的时间全部留给深耕自己。
+      </div>
+
+      <h2>三、原典出处核查表</h2>
+      <table>
+        <thead>
+          <tr><th>视频引用</th><th>核查</th><th>准确出处</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>山木无用活千年、不鸣之雁被杀，「周将处夫材与不材之间」</td><td>✅ 原典准确</td><td>《庄子·山木》</td></tr>
+          <tr><td>「真者，精诚之至也，不精不诚，不能动人」</td><td>✅ 原典准确</td><td>《庄子·渔父》</td></tr>
+          <tr><td>神龟「吾将曳尾于涂中」</td><td>✅ 原典准确</td><td>《庄子·秋水》</td></tr>
+          <tr><td>「鹪鹩巢于深林，不过一枝；偃鼠饮河，不过满腹」</td><td>✅ 原典准确</td><td>《庄子·逍遥游》</td></tr>
+          <tr><td>管仲与鲍叔牙（「生我者父母，知我者鲍子也」）</td><td>✅ 史实准确</td><td>《史记·管晏列传》</td></tr>
+          <tr><td>「守、静、笃」三字诀与「心、身、业」三维</td><td>💡 现代提炼</td><td>后世结合庄子思想的通俗总结</td></tr>
+        </tbody>
+      </table>
+
+      <figure class="figure-card">
+        <img src="./images/03_img.jpg" alt="敦煌岩彩青金流光风蝶舞逍遥" />
+        <figcaption class="figure-cap">
+          <span>图 4 · 风来了你不动，雨来了你不怕，人来了你就在那</span>
+          <span class="style-pill">风格四：敦煌岩彩青金流光风</span>
+        </figcaption>
+      </figure>
+
+      <h2>四、完整内容精华整理</h2>
+      <div class="transcript">
+        <p><strong>开篇寓言（材与不材之间）：</strong>山中大树因无用活了千年，家中不会叫的鹅却因无用被杀。庄子笑道：「周将处夫材与不材之间。」真正厉害的人不把时间花在社交上，而是花在深耕自己上。</p>
+        <p><strong>一、无效社交是最大的内耗：</strong>年轻人在饭局酒局存几千个号码，遇到难处打上百个电话无一人肯借。酒肉朋友，酒没了肉没了朋友就没了。弘一法师说「君子之交，其淡如水」。</p>
+        <p><strong>二、深耕自己是最聪明的投资：</strong>鲍叔牙三度理解管仲，根本原因在于管仲有治国之才。有价值的人不用社交，自然有人靠近；没价值的人天天社交也留不住几个人。</p>
+        <p><strong>三、深耕三个维度：</strong>心（养心：读书静坐独处）、身（养生：规律作息运动）、业（长本事：学练磨悟）。</p>
+        <p><strong>四、践行三字诀：</strong><strong>守</strong>（守住心与方向）、<strong>静</strong>（静下来做事）、<strong>笃</strong>（笃定走下去）。</p>
+      </div>
+    </main>
+  </article>
+</body>
+</html>
