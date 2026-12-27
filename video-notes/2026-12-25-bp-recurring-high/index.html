@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>为什么血压反复高？三大升压原因与逆转根源</title>
+  <style>
+    :root {
+      --bg: #faf6ee;
+      --paper: #fffdf8;
+      --ink: #24211c;
+      --muted: #6b6357;
+      --green: #1f4e3d;
+      --green-soft: #e7f1ec;
+      --red: #b84231;
+      --red-soft: #fbece9;
+      --amber: #b46918;
+      --line: #e4dccb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(#dcd3c0 0.8px, transparent 0.8px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 36px 20px 72px; }
+    .journal-header {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 6px solid var(--green);
+      border-radius: 14px;
+      padding: 28px 30px;
+      box-shadow: 0 8px 24px rgba(36, 33, 28, 0.05);
+      margin-bottom: 26px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .tag.warn { background: var(--red-soft); color: var(--red); }
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 28px;
+      line-height: 1.35;
+      color: #182720;
+    }
+    .lead { margin: 0; color: var(--muted); font-size: 15px; }
+    .video-box {
+      margin-top: 20px;
+      background: #141414;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    video { width: 100%; max-height: 440px; display: block; }
+    .section {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(36, 33, 28, 0.04);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-family: "Noto Serif SC", "Songti SC", Georgia, serif;
+      font-size: 21px;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 10px;
+    }
+    .figure {
+      margin: 18px 0;
+      background: #f5efe3;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .figure img { width: 100%; border-radius: 8px; display: block; }
+    .caption {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 8px;
+      text-align: center;
+    }
+    .highlight-note {
+      background: #fff7e6;
+      border-left: 4px solid var(--amber);
+      padding: 14px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 14px 0;
+      font-size: 14.5px;
+    }
+    .cause-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .cause-card {
+      background: #fcfaf4;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .cause-card h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: var(--red);
+    }
+    .cause-card ul { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+    .cause-card li { margin-bottom: 6px; }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+    .compare-table th, .compare-table td {
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    .compare-table th { background: var(--green-soft); color: var(--green); }
+    .pill-good { color: var(--green); font-weight: 700; }
+    .pill-bad { color: var(--red); font-weight: 700; }
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="journal-header">
+      <div class="tag-row">
+        <span class="tag">📓 极简纸质医学手账风</span>
+        <span class="tag">🎥 视频 1 · 医学-陈医师 (2:59)</span>
+        <span class="tag warn">🩺 高血压底层机制</span>
+      </div>
+      <h1>为什么血压总是反反复复？<br>拆解身体被迫升压的三大原因与逆转根源</h1>
+      <p class="lead">药也吃了，血压却还是高高低低？真正的问题往往不是血管"坏了"，而是每天的生活习惯都在给身体制造"必须升压"的条件。</p>
+      <div class="video-box">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2>一、血压的本质：维持「灌注」的工具</h2>
+      <p>血压本身并不是一种独立的疾病，而是身体为了完成<strong>「灌注」</strong>而使用的压力工具——也就是把血液中的<strong>氧气（O₂）与营养</strong>送进细胞，并带走二氧化碳（CO₂）等代谢废物。</p>
+      <div class="highlight-note">
+        <strong>核心逻辑：</strong>当血管狭窄、微循环受阻或供血需求增加时，灌注变得不顺畅，身体为了保证重要器官正常供血，就会<strong>「被迫」调高血压</strong>。如果你只靠药物强行压低血压，却没有拿掉升压的理由，血压就会压一次、升一次。
+      </div>
+      <div class="figure">
+        <img src="./images/00_img.jpg" alt="手绘水彩医学笔记风：血压的本质与灌注" />
+        <div class="caption">图 1（手绘水彩医学笔记风）：正常顺畅灌注 vs 灌注受阻时身体被迫升高压力</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>二、每天都在制造升压条件的三大原因</h2>
+      <div class="figure">
+        <img src="./images/01_img.jpg" alt="现代扁平矢量信息图风：三大升压原因" />
+        <div class="caption">图 2（现代扁平矢量信息图风）：微循环变差、容量型水肿与交感神经紧张的连锁反应</div>
+      </div>
+      <div class="cause-grid">
+        <article class="cause-card">
+          <h3>01 · 微循环变差</h3>
+          <p style="font-size:14px;margin:0 0 8px;color:var(--muted);">细胞缺氧、代谢废物堆积，身体被迫加压送血。</p>
+          <ul>
+            <li><strong>长期高胰岛素：</strong>精致碳水化合物（白米、面食、甜食）摄入过多，引发代谢紊乱。</li>
+            <li><strong>血管内皮功能下降：</strong>一氧化氮（NO）生成不足，血管自身舒张能力变差。</li>
+            <li><strong>慢性发炎：</strong>体内长期低度炎症状态。</li>
+            <li><strong>血液粘稠度上升：</strong>三酸甘油脂偏高、饮水太少、久坐不动，血流阻力变大。</li>
+          </ul>
+        </article>
+        <article class="cause-card">
+          <h3>02 · 容量型水肿（水钠潴留）</h3>
+          <p style="font-size:14px;margin:0 0 8px;color:var(--muted);">不是血管本身变窄，而是血管里的液体容量变多了。</p>
+          <ul>
+            <li>血管空间固定，当内部液体变多，管壁承受的压力自然水涨船高。</li>
+            <li><strong>主因：</strong>体内「钠」排不出去，导致水跟着钠一起滞留在体内（水钠潴留），血容量增加。</li>
+          </ul>
+        </article>
+        <article class="cause-card">
+          <h3>03 · 神经系统长期紧绷</h3>
+          <p style="font-size:14px;margin:0 0 8px;color:var(--muted);">最常见却最容易被忽略——身体长期「踩在油门上」。</p>
+          <ul>
+            <li>压力大、睡不好、长期焦虑，或咖啡等刺激物过多。</li>
+            <li><strong>交感神经持续兴奋：</strong>让身体进入「随时准备战斗」的状态，自动收缩血管、加快心率、拉高血压。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>三、拿掉升压理由的两大逆转根源</h2>
+      <div class="figure">
+        <img src="./images/02_img.jpg" alt="日系温暖绘本风：代谢健康与睡眠修复" />
+        <div class="caption">图 3（日系温暖绘本插画风）：恢复代谢健康与提升睡眠品质，激活副交感神经修复</div>
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th class="pill-bad">❌ 持续制造升压条件</th>
+            <th class="pill-good">✅ 拿掉升压理由（逆转策略）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>代谢与微循环</strong><br>（核心中的核心）</td>
+            <td>高糖精致碳水、久坐、少喝水、血液粘稠</td>
+            <td><strong>恢复代谢健康：</strong>减少精致碳水、规律运动提高代谢灵活度、改善排毒能力与充足补水</td>
+          </tr>
+          <tr>
+            <td><strong>神经系统调节</strong><br>（睡眠是最重要一环）</td>
+            <td>熬夜、睡眠碎片化、长期焦虑、交感神经紧绷</td>
+            <td><strong>提升睡眠品质：</strong>深睡激活副交感神经，让血管放松、心肺与肝肾得以修复恢复</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="highlight-note" style="background:var(--green-soft);border-left-color:var(--green);">
+        <strong>总结行动指南：</strong>看到血压不稳定，代表身体还有「不得不升压的理由」。只要开始逐一拿掉微循环障碍、水钠负担与神经紧绷，许多人的血压其实能够逐步平稳回落。
+      </div>
+    </section>
+
+    <footer>资料整理自视频《为什么血压反复高？》｜ 医学科普仅供参考，如有不适请遵医嘱</footer>
+  </div>
+</body>
+</html>
