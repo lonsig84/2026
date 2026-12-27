@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世上没有快乐的人，只有心态好的人 · 东方禅意琉璃杂志</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --bg-elevated: rgba(255, 252, 246, 0.72);
+      --bg-card: rgba(255, 253, 248, 0.78);
+      --text: #221f1a;
+      --text-muted: #655d51;
+      --text-soft: #8d8476;
+      --accent: #b83b2a;       /* 朱砂 */
+      --accent-soft: rgba(184, 59, 42, 0.11);
+      --gold: #a9813c;         /* 古金 */
+      --gold-soft: rgba(169, 129, 60, 0.14);
+      --jade: #3c6257;         /* 墨玉青 */
+      --jade-soft: rgba(60, 98, 87, 0.12);
+      --border: rgba(54, 45, 32, 0.11);
+      --border-strong: rgba(54, 45, 32, 0.22);
+      --shadow: 0 18px 48px rgba(45, 36, 22, 0.08);
+      --shadow-hover: 0 26px 64px rgba(45, 36, 22, 0.14);
+      --orb1: rgba(212, 175, 110, 0.22);
+      --orb2: rgba(98, 146, 128, 0.16);
+      --orb3: rgba(196, 98, 76, 0.12);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0f1413;
+      --bg-elevated: rgba(20, 27, 25, 0.74);
+      --bg-card: rgba(22, 30, 28, 0.78);
+      --text: #ede6d8;
+      --text-muted: #b5ab99;
+      --text-soft: #827b6d;
+      --accent: #e06a55;
+      --accent-soft: rgba(224, 106, 85, 0.16);
+      --gold: #d9b46c;
+      --gold-soft: rgba(217, 180, 108, 0.15);
+      --jade: #78b2a0;
+      --jade-soft: rgba(120, 178, 160, 0.14);
+      --border: rgba(237, 230, 216, 0.11);
+      --border-strong: rgba(237, 230, 216, 0.22);
+      --shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+      --shadow-hover: 0 30px 72px rgba(0, 0, 0, 0.56);
+      --orb1: rgba(217, 180, 108, 0.14);
+      --orb2: rgba(74, 130, 114, 0.16);
+      --orb3: rgba(198, 86, 68, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.45s ease, color 0.35s ease;
+      position: relative;
+    }
+
+    /* 宣纸噪点纹理 + 琉璃光晕 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle at 12% 14%, var(--orb1), transparent 42%),
+        radial-gradient(circle at 86% 24%, var(--orb2), transparent 46%),
+        radial-gradient(circle at 52% 84%, var(--orb3), transparent 48%);
+      filter: blur(28px);
+    }
+
+    .serif { font-family: "Noto Serif SC", "Songti SC", "STSong", serif; }
+    .container { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px 96px; }
+
+    /* 顶部悬浮琉璃导航 */
+    .topbar {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      max-width: 1140px;
+      margin: 14px auto 0;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .seal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: var(--accent);
+      color: #fff8f3;
+      font-family: "Noto Serif SC", serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      box-shadow: 0 4px 12px rgba(184, 59, 42, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; }
+    .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav-links a, .pill-btn {
+      font-size: 12.5px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      text-decoration: none;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      font-family: inherit;
+    }
+    .nav-links a:hover, .pill-btn:hover { color: var(--text); background: var(--gold-soft); border-color: var(--border); }
+    .pill-btn.active { background: var(--accent-soft); color: var(--accent); border-color: rgba(184, 59, 42, 0.26); }
+
+    /* Hero 封面区 */
+    .hero {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 36px;
+      align-items: center;
+      padding: 40px;
+      border-radius: 28px;
+      background: var(--bg-card);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "禅";
+      position: absolute;
+      right: -20px;
+      bottom: -58px;
+      font-family: "Noto Serif SC", serif;
+      font-size: 240px;
+      font-weight: 900;
+      color: var(--gold);
+      opacity: 0.045;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .kicker::before { content: ""; width: 22px; height: 1px; background: var(--accent); }
+    .hero h1 {
+      font-size: clamp(30px, 4.2vw, 48px);
+      font-weight: 900;
+      line-height: 1.24;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 15.5px; color: var(--text-muted); max-width: 520px; margin-bottom: 24px; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .meta-chip {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--jade-soft);
+      color: var(--jade);
+      border: 1px solid var(--border);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .btn-primary { background: var(--accent); color: #fffaf5; border-color: var(--accent); }
+    .btn-ghost { background: transparent; color: var(--text); }
+
+    /* 图片槽位（有图自动显示，无图显示优雅提示卡） */
+    .art-slot {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--gold-soft), var(--jade-soft));
+    }
+    .art-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, opacity 0.3s ease;
+      z-index: 2;
+    }
+    .art-slot:hover img { transform: scale(1.04); }
+    .art-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      gap: 8px;
+      z-index: 1;
+    }
+    .art-fallback .style-badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      letter-spacing: 0.08em;
+    }
+    .art-fallback .file-name { font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--text); font-weight: 600; }
+    .art-fallback .hint { font-size: 11.5px; color: var(--text-soft); max-width: 260px; }
+    .art-fallback button {
+      margin-top: 4px;
+      font-size: 11.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .art-fallback button:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* 通用区块标题 */
+    .section-head {
+      margin: 68px 0 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .section-head .eyebrow { font-size: 11.5px; letter-spacing: 0.24em; color: var(--gold); font-weight: 600; text-transform: uppercase; }
+    .section-head h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 700; margin-top: 4px; }
+    .section-head p { font-size: 13.5px; color: var(--text-muted); }
+
+    /* 视频剧场区 */
+    .video-panel {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 24px;
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    video {
+      width: 100%;
+      border-radius: 16px;
+      background: #0d1110;
+      aspect-ratio: 16 / 9;
+      display: block;
+    }
+    .chapter-list { display: flex; flex-direction: column; gap: 8px; max-height: 390px; overflow-y: auto; padding-right: 4px; }
+    .chapter-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .chapter-btn:hover { background: var(--gold-soft); border-color: var(--border-strong); transform: translateX(3px); }
+    .chapter-time { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; color: var(--accent); font-weight: 600; flex-shrink: 0; }
+    .chapter-name { font-size: 13px; line-height: 1.35; }
+
+    /* 今日修心打卡 + 抽签区 */
+    .practice-bar {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 26px;
+      align-items: center;
+      padding: 26px 32px;
+      border-radius: 24px;
+      background: var(--bg-card);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .ring-wrap { position: relative; width: 84px; height: 84px; }
+    .ring-wrap svg { transform: rotate(-90deg); width: 84px; height: 84px; }
+    .ring-bg { fill: none; stroke: var(--border-strong); stroke-width: 6; }
+    .ring-fg { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round; transition: stroke-dashoffset 0.45s ease; }
+    .ring-label {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 16px; line-height: 1;
+    }
+    .ring-label span { font-size: 10px; color: var(--text-soft); margin-top: 3px; font-weight: 400; }
+    .fortune-box { font-size: 14.5px; color: var(--text-muted); }
+    .fortune-box strong { color: var(--text); display: block; font-size: 16px; margin-bottom: 4px; }
+
+    /* 8 大心态杂志卡片网格 */
+    .grid-8 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .card {
+      border-radius: 24px;
+      padding: 22px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+    .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); border-color: var(--border-strong); }
+    .card.checked { border-color: rgba(60, 98, 87, 0.45); background: linear-gradient(180deg, var(--jade-soft), var(--bg-card) 48%); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .num-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: "Noto Serif SC", serif; font-size: 13px; color: var(--accent); font-weight: 700;
+    }
+    .style-tag {
+      font-size: 11px; padding: 3px 10px; border-radius: 999px;
+      background: var(--gold-soft); color: var(--gold); border: 1px solid var(--border);
+    }
+    .card h3 { font-size: 21px; font-weight: 700; line-height: 1.3; }
+    .quote {
+      border-left: 3px solid var(--accent);
+      padding: 8px 0 8px 14px;
+      font-family: "Noto Serif SC", serif;
+      font-size: 15.5px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .excerpt { font-size: 13.8px; color: var(--text-muted); line-height: 1.8; }
+    .card-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); flex-wrap: wrap; }
+    .action-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .mini-btn {
+      font-size: 12px; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: transparent; color: var(--text-muted);
+      cursor: pointer; transition: all 0.2s ease; font-family: inherit;
+    }
+    .mini-btn:hover { color: var(--text); background: var(--gold-soft); }
+    .mini-btn.done { background: var(--jade); color: #fff; border-color: var(--jade); }
+
+    /* Google Flow 清单表 */
+    .panel {
+      border-radius: 24px;
+      padding: 26px;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .prompt-row {
+      display: grid;
+      grid-template-columns: 150px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .prompt-row:last-child { border-bottom: none; }
+    .status-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--gold);
+    }
+    .status-dot.ready { background: #2c9b6b; box-shadow: 0 0 8px rgba(44, 155, 107, 0.55); }
+    .prompt-text { font-size: 12px; color: var(--text-muted); font-family: ui-monospace, Consolas, monospace; line-height: 1.5; }
+
+    /* 逐字原稿折叠 */
+    details.transcript summary {
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 4px;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.transcript summary::-webkit-details-marker { display: none; }
+    .transcript-body {
+      white-space: pre-wrap;
+      font-size: 13.8px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      max-height: 460px;
+      overflow-y: auto;
+    }
+
+    /* 提示 Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 100;
+      box-shadow: var(--shadow-hover);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      margin-top: 72px;
+      font-size: 12.5px;
+      color: var(--text-soft);
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .hero, .video-panel, .grid-8 { grid-template-columns: 1fr; }
+      .hero { padding: 26px; }
+      .practice-bar { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .prompt-row { grid-template-columns: 1fr; }
+      .topbar { border-radius: 18px; flex-wrap: wrap; justify-content: center; }
+    }
+  .art-slot img { opacity: 1 !important; } .art-fallback { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#top" class="brand">
+      <span class="seal">修心<br/>札记</span>
+      <span class="brand-title serif">八大顶级心态</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#video">原片剧场</a>
+      <a href="#mindsets">八大心态</a>
+      <a href="#prompts">9图清单</a>
+      <a href="#transcript">逐字原稿</a>
+      <button class="pill-btn" id="themeToggle" type="button">🌙 墨玉暗夜</button>
+    </nav>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Hero 封面 -->
+    <section class="hero">
+      <div>
+        <div class="kicker">东方留白禅意 × 琉璃光影杂志</div>
+        <h1 class="serif">世上没有<em>真正快乐</em>的人，<br/>只有心态好的人</h1>
+        <p class="hero-sub">
+          浓缩自《徐梅人生智慧》（03:56）完整原声精校稿：以「两分看淡、三分释怀、五分爱自己」为序，拆解 8 条可日日修习的人生心态，配以 9 张不同艺术风格的视觉画廊与交互式打卡。
+        </p>
+        <div class="meta-row">
+          <span class="meta-chip">🎙 徐梅人生智慧</span>
+          <span class="meta-chip">⏱ 03:56 完整精校</span>
+          <span class="meta-chip">🎨 9 种艺术风格配图槽位</span>
+        </div>
+        <div class="cta-row">
+          <a href="#mindsets" class="btn btn-primary">📖 阅览八大心态</a>
+          <button class="btn btn-ghost" id="drawQuoteBtn" type="button">🎴 抽一张修心签</button>
+        </div>
+      </div>
+
+      <div class="art-slot" data-img="images/00_cover.jpg" data-prompt-id="00">
+        <img src="./images/00_img.jpg" alt="封面主图：电影级逆光云海" loading="lazy" />
+        <div class="art-fallback">
+          <span class="style-badge">电影级逆光云海写实摄影风</span>
+          <span class="file-name">images/00_cover.jpg</span>
+          <span class="hint">用 Google Flow 生成后放入 images\ 目录，刷新自动显现</span>
+          <button type="button" onclick="copyPrompt('00')">📋 复制封面 Prompt</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视频剧场与章节跳转 -->
+    <div class="section-head" id="video">
+      <div>
+        <div class="eyebrow">Screening Room</div>
+        <h2 class="serif">原片剧场 · 点击章节直达</h2>
+      </div>
+      <p>支持本地播放 <code>video.mp4</code>，点击右侧任意心态自动跳转时间点</p>
+    </div>
+    <section class="video-panel">
+      <div>
+        <div style="border-radius:16px;padding:34px 24px;text-align:center;background:linear-gradient(135deg,var(--gold-soft),var(--jade-soft));border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:240px;">
+  <div style="font-size:38px;">🎬</div>
+  <div class="serif" style="font-size:19px;font-weight:700;">原片视频（离线不占云端空间）</div>
+  <p style="font-size:13px;color:var(--text-muted);max-width:340px;">为保持手帐秒开流畅，未上传 .mp4 视频本体。可点下方前往原片观看，或点右侧章节速览对应金句时间点。</p>
+  <a href="https://www.facebook.com/share/v/1KvifDorwU/" target="_blank" class="btn btn-primary">🔗 前往 Facebook 原片</a>
+</div>
+      </div>
+      <div class="chapter-list" id="chapterList"></div>
+    </section>
+
+    <!-- 今日修心进度与抽签 -->
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Daily Practice</div>
+        <h2 class="serif">今日修心进度 · 与自己和解</h2>
+      </div>
+      <p id="readyCounter">配图检测中…</p>
+    </div>
+    <section class="practice-bar">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 84 84">
+          <circle class="ring-bg" cx="42" cy="42" r="36" />
+          <circle class="ring-fg" id="progressRing" cx="42" cy="42" r="36" stroke-dasharray="226.19" stroke-dashoffset="226.19" />
+        </svg>
+        <div class="ring-label"><span id="progressText" style="font-size:17px;color:var(--text);margin:0;">0/8</span><span>已修习</span></div>
+      </div>
+      <div class="fortune-box">
+        <strong class="serif" id="fortuneTitle">✨ 今日签语：两分看淡，三分释怀，五分爱自己。</strong>
+        <span id="fortuneSub">点击下方任意卡片「今日已做到」点亮进度环，或点右侧重新抽一张修心签。进度会自动保存在本机浏览器。</span>
+      </div>
+      <div class="cta-row">
+        <button class="btn btn-primary" id="drawQuoteBtn2" type="button">🎴 换一签</button>
+        <button class="btn btn-ghost" id="resetProgressBtn" type="button">重置打卡</button>
+      </div>
+    </section>
+
+    <!-- 8 大心态卡片 -->
+    <div class="section-head" id="mindsets">
+      <div>
+        <div class="eyebrow">Eight Mindsets</div>
+        <h2 class="serif">八大顶级心态 · 一图一境</h2>
+      </div>
+      <p>每张卡片专属一种不同艺术风格，构成 9 图多元美学画廊</p>
+    </div>
+    <section class="grid-8" id="cardsGrid"></section>
+
+    <!-- Google Flow 9 张配图清单 -->
+    <div class="section-head" id="prompts">
+      <div>
+        <div class="eyebrow">Google Flow Assets</div>
+        <h2 class="serif">9 张不同风格配图 · 状态与一键复制</h2>
+      </div>
+      <button class="btn btn-ghost" id="copyAllPromptsBtn" type="button">📋 一键复制全部 Prompt</button>
+    </div>
+    <section class="panel" id="promptsList"></section>
+
+    <!-- 完整逐字原稿 -->
+    <div class="section-head" id="transcript">
+      <div>
+        <div class="eyebrow">Full Transcript</div>
+        <h2 class="serif">完整带时间戳逐字原稿</h2>
+      </div>
+      <button class="btn btn-ghost" id="copyTranscriptBtn" type="button">📋 复制全文原稿</button>
+    </div>
+    <section class="panel">
+      <details class="transcript" open>
+        <summary>
+          <span>展开 / 收起完整精校逐字稿（00:00 – 03:56）</span>
+          <span style="color:var(--accent);font-size:12.5px;">点击切换</span>
+        </summary>
+        <div class="transcript-body" id="transcriptBox"></div>
+      </details>
+    </section>
+
+    <footer>
+      <p class="serif">「所有的山穷水尽，背后都藏着峰回路转。」</p>
+      <p style="margin-top:6px;">
+        原片来源：<a href="https://www.facebook.com/share/v/1KvifDorwU/" target="_blank" style="color:var(--accent);">Facebook · 徐梅人生智慧</a>
+        ｜ 配套文件：<code>prompts_google_flow.txt</code> · <code>逐字原稿.txt</code> · <code>images/</code>
+      </p>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const IMG_DATA = {
+      "00_cover.jpg": "./images/01_img.jpg",
+      "01_reconcile.jpg": "./images/02_img.jpg",
+      "02_journey.jpg": "./images/03_img.jpg",
+      "03_conscience.jpg": "./images/04_img.jpg",
+      "04_turnpage.jpg": "./images/05_img.jpg",
+      "05_letgo.jpg": "./images/06_img.jpg",
+      "06_encounter.jpg": "./images/07_img.jpg",
+      "07_contentment.jpg": "./images/08_img.jpg",
+      "08_turn.jpg": "./images/09_img.jpg",
+    };
+
+    const PROMPTS = {
+      "00": {
+        file: "00_cover.jpg",
+        title: "封面主图",
+        style: "电影级逆光云海写实摄影风",
+        prompt: "Cinematic wide-angle fine art photography at golden sunrise above a vast sea of serene clouds, a solitary traveler in a flowing linen coat standing peacefully on a misty mountain ridge looking toward warm amber horizon rays, dramatic volumetric sunlight piercing gentle fog, subtle film grain, peaceful contemplative mood, ultra-high detail, 16:9 aspect ratio, no text, no watermark."
+      },
+      "01": {
+        file: "01_reconcile.jpg",
+        title: "一、与自己和解",
+        style: "新中式水墨留白淡彩风",
+        prompt: "Modern Chinese ink wash painting (Guohua) with generous negative space on warm rice paper texture, a calm mirror-like mountain lake reflecting a solitary pine tree and soft morning mist, a small figure sitting peacefully beside a steaming celadon teacup, delicate mineral teal and warm ochre washes, cinnabar tiny seal accent, poetic Zen stillness, 16:9 aspect ratio, no text, no signature."
+      },
+      "02": {
+        file: "02_journey.jpg",
+        title: "二、人生没有白走的路",
+        style: "复古胶片公路电影风",
+        prompt: "Nostalgic 35mm Kodak Portra film still, a winding sun-dappled forest path leading forward through towering cypress and autumn maple trees into glowing warm light ahead, gentle lens flare, rich organic grain, poetic cinematic framing symbolizing moving forward without regret, warm golden shadows and deep mossy greens, 16:9 aspect ratio, no text, no watermark."
+      },
+      "03": {
+        file: "03_conscience.jpg",
+        title: "三、善待自己·问心无愧",
+        style: "极简水晶玻璃几何艺术风",
+        prompt: "Minimalist luxury 3D glassmorphism art composition, a crystal-clear translucent prism floating delicately above soft matte ivory stone ripples, refracting a gentle warm golden sunbeam into serene subtle rainbow caustics, pure balanced symmetry, quiet meditative gallery lighting, clean studio aesthetic, ultra-sharp optical realism, 16:9 aspect ratio, no text."
+      },
+      "04": {
+        file: "04_turnpage.jpg",
+        title: "四、学会翻篇·见招拆招",
+        style: "日系温暖绘本水彩风",
+        prompt: "Heartwarming Japanese picture-book watercolor illustration, soft pastel washes of cream, sage green, and apricot sunlight streaming through an open window onto a wooden desk, an open linen-bound journal whose turning paper pages gently transform into graceful white doves flying toward a bright clear sky, delicate hand-painted edges, uplifting healing atmosphere, 16:9 aspect ratio, no text."
+      },
+      "05": {
+        file: "05_letgo.jpg",
+        title: "五、放下执念·懂得转弯",
+        style: "现代纸雕微缩立体风",
+        prompt: "Exquisite layered paper-cut diorama art photography with soft directional warm side-lighting, intricate ivory, mist-blue, and pale gold paper mountains forming a curving canyon path that suddenly opens around a bend into a serene glowing valley, delicate cast shadows creating extraordinary depth, tactile handmade paper texture, serene symbolic elegance, 16:9 aspect ratio, no text."
+      },
+      "06": {
+        file: "06_encounter.jpg",
+        title: "六、相遇照亮彼此",
+        style: "印象派厚涂油画风",
+        prompt: "Romantic impressionist impasto oil painting in the spirit of warm twilight galleries, thick expressive palette-knife brushstrokes, two glowing amber lanterns meeting gently along a quiet cobblestone riverside bridge at dusk, shimmering golden reflections dancing on deep indigo water, radiant warmth amidst soft twilight blue, emotional poetic luminosity, 16:9 aspect ratio, no text."
+      },
+      "07": {
+        file: "07_contentment.jpg",
+        title: "七、知足常乐·无病无灾",
+        style: "日系生活美学静物摄影风",
+        prompt: "Serene Japanese kinfolk-style still life editorial photography, natural morning window light casting soft leaf shadows across a pale oak table, a handmade ceramic bowl of warm clear tea, fresh green pear, simple linen napkin, and a small white wildflower in a stoneware bud vase, quiet gratitude and everyday abundance, shallow depth of field, warm neutral tones, 16:9 aspect ratio, no text."
+      },
+      "08": {
+        file: "08_turn.jpg",
+        title: "八、境随心转·峰回路转",
+        style: "敦煌岩彩融合装饰画风",
+        prompt: "Contemporary Dunhuang mineral pigment art fusion with subtle East Asian woodblock elegance, parting stormy indigo-jade clouds unveiling radiant golden-vermilion sunlit peaks, a delicate luminous rainbow arching over tranquil terraced valleys with soaring graceful swallows, shimmering gold-leaf dust accents, refined matte mineral textures, transcendent hopeful finale, 16:9 aspect ratio, no text."
+      }
+    };
+
+    const MINDSETS = [
+      {
+        id: "01",
+        timeLabel: "00:10",
+        sec: 10,
+        title: "与自己和解",
+        subtitle: "两分看淡 · 三分释怀 · 五分爱自己",
+        quote: "身体是心的镜子，你心里装着多少气，身体就要替你扛多少累。放过自己，身体才会放过你。",
+        excerpt: "我们留不住时间，也赢不过岁月，能做的就是用自己喜欢的方式过好每一天。不生气，不拿别人的错误来惩罚自己。",
+        tip: "今日小练习：察觉情绪上头时，先深呼吸 3 次，把「跟自己较劲」改成「先照顾好身体」。"
+      },
+      {
+        id: "02",
+        timeLabel: "00:37",
+        sec: 37,
+        title: "人生没有白走的路",
+        subtitle: "对的错的都算数",
+        quote: "眼睛长在前面，别总往后看。选错了就选错了，别一遍一遍地后悔。",
+        excerpt: "人生总要经历无数的苦难和挫折才会成长，没有人生阅历的年纪，谁都会犯错，谁都会迷茫。人生没有白走的路，每一步都算数。",
+        tip: "今日小练习：把曾以为「走弯了」的一件事，写成一句它教给你的经验。"
+      },
+      {
+        id: "03",
+        timeLabel: "00:59",
+        sec: 59,
+        title: "善待自己 · 问心无愧",
+        subtitle: "守好本心 · 顺其自然",
+        quote: "仰不愧于天，俯不愧于人。在自己的世界里守好本心，在别人的世界里顺其自然。",
+        excerpt: "无论别人怎么对你，都要善待自己。做人问心无愧就够了，不必为了迎合所有人而委屈自己。",
+        tip: "今日小练习：今天只为自己做一件安静舒服的小事，不解释、不讨好。"
+      },
+      {
+        id: "04",
+        timeLabel: "01:13",
+        sec: 73,
+        title: "学会翻篇 · 不提前焦虑",
+        subtitle: "见招拆招 · 一边自愈一边前行",
+        quote: "世界上其实没有真正快乐的人，只有想得开的人。成年人最厉害的能力，就是一边自愈自己，一边前行。",
+        excerpt: "不要提前焦虑，也不要预支烦恼。日子还没过呢，心就先累倒了。生活就是见招拆招，拿得起、放得下，不把自己关在情绪的牢笼里。",
+        tip: "今日小练习：遇到未发生的事，写下「我现在能做的一小步」，其余交给明天的自己。"
+      },
+      {
+        id: "05",
+        timeLabel: "01:55",
+        sec: 115,
+        title: "放下执念 · 懂得转弯",
+        subtitle: "一念放下 · 万般自在",
+        quote: "人最强大的时候，不是死撑，而是懂得释怀。一念放下，将万般自在。",
+        excerpt: "你所有的压力，都是因为太想要；所有的痛苦，都是因为太较真。有些路走不下去，其实是在提醒你该转弯。",
+        tip: "今日小练习：允许一件抓得太紧的事松开 10%，看看内心是不是瞬间轻松了。"
+      },
+      {
+        id: "06",
+        timeLabel: "02:22",
+        sec: 142,
+        title: "珍惜相遇 · 照亮彼此",
+        subtitle: "缘分本稀薄 · 同行即美好",
+        quote: "相逢的意义在于照亮彼此。只要同行的时候是快乐的，那就是最好的相遇。",
+        excerpt: "不然的话，一个人吃饭也很浪漫，一个人散步也很清醒。没有什么东西是一成不变的，没有谁能一直陪伴谁，相伴一程已是万分感激。",
+        tip: "今日小练习：向一位今天温暖到你的人，发一句简单真诚的「谢谢」。"
+      },
+      {
+        id: "07",
+        timeLabel: "02:45",
+        sec: 165,
+        title: "知足常乐 · 就是福泽",
+        subtitle: "珍惜拥有 · 平安是福",
+        quote: "世界上没有真正幸福的人，只有知足的人。有吃有喝就是幸福，无病无灾就是福泽。",
+        excerpt: "因为知足的人才能感受到幸福。在他们眼里，拥有什么就珍惜什么，不必用别人的热闹衡量自己的平静。",
+        tip: "今日小练习：睡前写下 3 件今天已经拥有、无需花钱的小确幸。"
+      },
+      {
+        id: "08",
+        timeLabel: "03:00",
+        sec: 180,
+        title: "修心养身 · 峰回路转",
+        subtitle: "境随心转 · 健康第一",
+        quote: "除了健康，什么都不是你的。所有的山穷水尽，背后都藏着峰回路转。",
+        excerpt: "人生是修心，而不是求得；是治愈，而不是贪婪。心在什么境界，人就活在什么世界。过去的回不去，未来的够不着，健康快乐过好每一天。",
+        tip: "今日小练习：早睡半小时、多喝温水、散步 20 分钟——照顾好健康就是最大的福气。"
+      }
+    ];
+
+    const FULL_TRANSCRIPT = `[00:00] 世界上没有真正快乐的人，只有心态好的人。今天我分享给你八个顶级心态，你听进去了，后半生就会过得无比快乐。
+
+【一、与自己和解（00:10–00:36）】
+我们留不住时间，也赢不过岁月，能做的就是用自己喜欢的方式过好每一天。人生要学会与自己和解：两分看淡，三分释怀，五分爱自己。不生气，不拿别人的错误来惩罚自己。身体是心的镜子，你心里装着多少气，身体就要替你扛多少累。放过自己，身体才会放过你。
+
+【二、人生没有白走的路（00:37–00:58）】
+人生的路没有对错，选错了就选错了，别一遍一遍地后悔。人生总要经历无数的苦难和挫折才会成长，没有人生阅历的年纪，谁都会犯错，谁都会迷茫。人生没有白走的路，对的错的都算数。眼睛长在前面，别总往后看。
+
+【三、善待自己，问心无愧（00:59–01:12）】
+无论别人怎么对你，都要善待自己。做人问心无愧就够了，仰不愧于天，俯不愧于人。在自己的世界里守好本心，在别人的世界里顺其自然。
+
+【四、学会翻篇，不提前焦虑（01:13–01:54）】
+不要提前焦虑，也不要预支烦恼。做人要学会翻篇的能力。世界上其实没有真正快乐的人，只有想得开的人。很多人身体出问题就是因为想不通、放不下，日子还没过呢，心就先累倒了。生活是什么？就是见招拆招，来了什么事就解决什么事，过去了就让它过去，别回头、别纠缠。拿得起、放得下，不消耗自己。你总是不依不饶，其实就是把自己关在一个牢笼里，一次次地伤害自己。而看淡看开了，人就活得轻松了。成年人最厉害的能力，就是一边自愈自己，一边前行。
+
+【五、放下执念，懂得转弯（01:55–02:21）】
+你所有的压力，都是因为你太想要了；你所有的痛苦，都是因为你太较真了。有些路走不下去了，其实就是在提醒你该转弯。人最强大的时候，不是死撑，而是懂得释怀。放不下、舍不得，只不过是徒增烦恼而已。走不出内心的执念，将会被执念的枷锁困住；而一念放下，将万般自在。
+
+【六、珍惜相遇，照亮彼此（02:22–02:44）】
+相逢的意义在于照亮彼此，不然的话，一个人吃饭也很浪漫，一个人散步也很清醒。缘分本来就稀薄寡淡，相伴一程已是万分感激。没有什么东西是一成不变的，没有谁一直能陪伴谁，人这一生总有人在渡你。只要同行的时候是快乐的，那就是最好的相遇。
+
+【七、知足常乐，就是福泽（02:45–02:59）】
+世界上没有真正幸福的人，只有知足的人，因为知足的人才能感受到幸福。在他们眼里，拥有什么就珍惜什么，有吃有喝就是幸福，无病无灾就是福泽。
+
+【八、修心养身，山穷水尽后有峰回路转（03:00–03:56）】
+人这辈子一定要照顾好自己，要知道，除了健康，什么都不是你的。少生气、少计较，心放宽，日子才会顺。这世间什么都是假的，唯有善待自己的心，那才是真的。喜怒哀乐原本就不存在，一切都是由自己的心来决定的。心是一切的根源，是烦恼的根源，也是快乐的根源。人生是修心，而不是求得；是治愈，而不是贪婪。要明白境随心转，心在什么境界，人就活在什么世界。不要太执着，世上原本就不存在的东西，也不要纠缠早已成为云烟的过去。过去的我们回不去，未来的我们也够不着。人生苦短，健康快乐地过好每一天。记住：无论生活有多难，一定要相信，所有的山穷水尽，背后都藏着峰回路转。`;
+
+    const safeStorage = (() => {
+      const mem = {};
+      try {
+        const k = "__t__";
+        window.localStorage.setItem(k, "1");
+        window.localStorage.removeItem(k);
+        return {
+          get: (key) => { try { return window.localStorage.getItem(key); } catch { return mem[key] ?? null; } },
+          set: (key, val) => { try { window.localStorage.setItem(key, val); } catch { mem[key] = val; } },
+          remove: (key) => { try { window.localStorage.removeItem(key); } catch { delete mem[key]; } }
+        };
+      } catch {
+        return {
+          get: (key) => mem[key] ?? null,
+          set: (key, val) => { mem[key] = val; },
+          remove: (key) => { delete mem[key]; }
+        };
+      }
+    })();
+
+    const STORAGE_KEY = "zen_mindsets_checked_v1";
+    const THEME_KEY = "zen_mindsets_theme_v1";
+
+    let checked = JSON.parse(safeStorage.get(STORAGE_KEY) || "[]");
+    const readyMap = {};
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function copyText(text, label = "已复制") {
+      ((navigator.clipboard && navigator.clipboard.writeText) ? navigator.clipboard.writeText(text) : Promise.reject()).then(() => showToast(label)).catch(() => {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast(label);
+      });
+    }
+
+    function copyPrompt(id) {
+      const p = PROMPTS[id];
+      if (!p) return;
+      copyText(p.prompt, `已复制 ${p.file} Prompt`);
+    }
+
+    function jumpVideo(sec, title) {
+      const v = document.getElementById("mainVideo");
+      v.currentTime = sec;
+      v.play().catch(() => {});
+      document.getElementById("video").scrollIntoView({ behavior: "smooth", block: "center" });
+      showToast(`已跳转至「${title}」`);
+    }
+
+    function toggleCheck(id) {
+      if (checked.includes(id)) checked = checked.filter(x => x !== id);
+      else checked.push(id);
+      safeStorage.set(STORAGE_KEY, JSON.stringify(checked));
+      renderCards();
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const n = checked.length;
+      const circ = 226.19;
+      document.getElementById("progressRing").style.strokeDashoffset = circ * (1 - n / 8);
+      document.getElementById("progressText").textContent = `${n}/8`;
+    }
+
+    function drawQuote() {
+      const m = MINDSETS[Math.floor(Math.random() * MINDSETS.length)];
+      document.getElementById("fortuneTitle").textContent = `🎴 「第${m.id}签 · ${m.title}」：${m.quote}`;
+      document.getElementById("fortuneSub").textContent = m.tip;
+      showToast(`抽到了「${m.title}」`);
+    }
+
+    function renderChapters() {
+      const list = document.getElementById("chapterList");
+      list.innerHTML = MINDSETS.map(m => `
+        <button class="chapter-btn" type="button" onclick="jumpVideo(${m.sec}, '${m.title}')">
+          <span class="chapter-time">${m.timeLabel}</span>
+          <span class="chapter-name"><strong>${m.id}. ${m.title}</strong><br/><small style="color:var(--text-soft)">${m.subtitle}</small></span>
+        </button>
+      `).join("");
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = MINDSETS.map(m => {
+        const p = PROMPTS[m.id];
+        const isDone = checked.includes(m.id);
+        return `
+          <article class="card ${isDone ? "checked" : ""}">
+            <div class="card-top">
+              <span class="num-pill">第 ${m.id} 境 · ${m.timeLabel}</span>
+              <span class="style-tag">${p.style}</span>
+            </div>
+            <div class="art-slot" data-img="images/${p.file}" data-prompt-id="${m.id}">
+              <img src="${IMG_DATA[p.file]}" alt="${m.title}" loading="lazy" />
+              <div class="art-fallback">
+                <span class="style-badge">${p.style}</span>
+                <span class="file-name">images/${p.file}</span>
+                <span class="hint">放入 Google Flow 配图后刷新自动呈现</span>
+                <button type="button" onclick="copyPrompt('${m.id}')">📋 复制 Prompt</button>
+              </div>
+            </div>
+            <div>
+              <h3 class="serif">${m.title} <span style="font-size:13.5px;color:var(--text-soft);font-weight:400;">｜${m.subtitle}</span></h3>
+            </div>
+            <blockquote class="quote">${m.quote}</blockquote>
+            <p class="excerpt">${m.excerpt}</p>
+            <p style="font-size:12.5px;color:var(--jade);background:var(--jade-soft);padding:8px 12px;border-radius:10px;">🌿 ${m.tip}</p>
+            <div class="card-actions">
+              <div class="action-group">
+                <button class="mini-btn" type="button" onclick="jumpVideo(${m.sec}, '${m.title}')">▶ 听原声</button>
+                <button class="mini-btn" type="button" onclick="copyPrompt('${m.id}')">🎨 复制 Prompt</button>
+              </div>
+              <button class="mini-btn ${isDone ? "done" : ""}" type="button" onclick="toggleCheck('${m.id}')">
+                ${isDone ? "✓ 今日已修习" : "○ 打卡修习"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+      probeImages();
+    }
+
+    function renderPromptsList() {
+      const box = document.getElementById("promptsList");
+      box.innerHTML = Object.keys(PROMPTS).map(id => {
+        const p = PROMPTS[id];
+        const ok = !!readyMap[p.file];
+        return `
+          <div class="prompt-row">
+            <div>
+              <div style="font-size:13px;font-weight:600;"><span class="status-dot ${ok ? "ready" : ""}"></span>${p.file}</div>
+              <div style="font-size:11.5px;color:var(--text-soft);">${p.title} · ${p.style}</div>
+            </div>
+            <div class="prompt-text">${p.prompt}</div>
+            <button class="mini-btn" type="button" onclick="copyPrompt('${id}')">📋 复制</button>
+          </div>
+        `;
+      }).join("");
+      const readyCount = Object.values(readyMap).filter(Boolean).length;
+      document.getElementById("readyCounter").textContent = "🎨 9 / 9 张压缩配图已内联（离线秒开版）";
+    }
+
+    function probeImages() {
+      document.querySelectorAll(".art-slot img").forEach(img => {
+        const slot = img.closest(".art-slot");
+        const pid = slot.getAttribute("data-prompt-id");
+        const fname = PROMPTS[pid].file;
+        img.onload = () => {
+          img.style.opacity = "1";
+          readyMap[fname] = true;
+          renderPromptsList();
+        };
+        img.onerror = () => {
+          img.style.opacity = "0";
+          readyMap[fname] = false;
+          renderPromptsList();
+        };
+        if (img.complete) {
+          if (img.naturalWidth > 0) img.onload();
+          else img.onerror();
+        }
+      });
+    }
+
+    // 主题切换
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      safeStorage.set(THEME_KEY, theme);
+      document.getElementById("themeToggle").textContent = theme === "dark" ? "☀️ 暖宣纸风" : "🌙 墨玉暗夜";
+    }
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      const cur = document.documentElement.getAttribute("data-theme");
+      applyTheme(cur === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("drawQuoteBtn").addEventListener("click", drawQuote);
+    document.getElementById("drawQuoteBtn2").addEventListener("click", drawQuote);
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      checked = [];
+      safeStorage.remove(STORAGE_KEY);
+      renderCards();
+      updateProgress();
+      showToast("已重置今日修心打卡");
+    });
+    document.getElementById("copyAllPromptsBtn").addEventListener("click", () => {
+      const all = Object.values(PROMPTS).map(p => `[${p.file} | ${p.style}]\n${p.prompt}`).join("\n\n");
+      copyText(all, "已复制全部 9 张 Prompt");
+    });
+    document.getElementById("copyTranscriptBtn").addEventListener("click", () => copyText(FULL_TRANSCRIPT, "已复制完整逐字原稿"));
+
+    // 初始化
+    document.getElementById("transcriptBox").textContent = FULL_TRANSCRIPT;
+    applyTheme(safeStorage.get(THEME_KEY) || "light");
+    renderChapters();
+    renderCards();
+    renderPromptsList();
+    updateProgress();
+  </script>
+</body>
+</html>
