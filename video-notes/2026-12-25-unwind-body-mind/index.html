@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>身心松绑 · 放过自己才能自由｜暮霭觉醒·禅茶光影</title>
+  <style>
+    :root {
+      --bg-deep: #0b1412;
+      --bg-mid: #12211d;
+      --glass: rgba(19, 34, 30, 0.72);
+      --glass-soft: rgba(255, 248, 232, 0.04);
+      --border: rgba(233, 196, 106, 0.22);
+      --gold: #e9c46a;
+      --gold-soft: rgba(233, 196, 106, 0.14);
+      --jade: #74b49b;
+      --jade-soft: rgba(116, 180, 155, 0.14);
+      --text: #f4efe6;
+      --muted: #b8c2bc;
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Noto Serif SC", "PingFang SC", "Microsoft YaHei", Georgia, serif;
+      line-height: 1.9;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(233, 196, 106, 0.14), transparent 38%),
+        radial-gradient(circle at 82% 24%, rgba(116, 180, 155, 0.13), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(233, 196, 106, 0.10), transparent 50%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-mid) 52%, #19241e 100%);
+      min-height: 100vh;
+      padding: 36px 16px 76px;
+      overflow-x: hidden;
+    }
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.32;
+      animation: floatOrb 16s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 320px; height: 320px; background: #e9c46a; top: -80px; right: -60px; }
+    .orb-2 { width: 280px; height: 280px; background: #529982; bottom: -60px; left: -60px; animation-delay: -7s; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(28px, 24px) scale(1.1); }
+    }
+    .scroll-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 52px 44px 36px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(233, 196, 106, 0.08) 0%, rgba(19, 34, 30, 0) 100%);
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tag {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      padding: 4px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+    .tag.gold { background: var(--gold-soft); color: var(--gold); border-color: rgba(233, 196, 106, 0.38); }
+    .tag.jade { background: var(--jade-soft); color: var(--jade); border-color: rgba(116, 180, 155, 0.35); }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(27px, 4.2vw, 38px);
+      line-height: 1.3;
+      background: linear-gradient(120deg, #fffaf0 0%, #f3d58d 65%, #a7dbc7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .content { padding: 34px 44px 48px; }
+    .video-card {
+      margin: 0 0 28px;
+      background: #050807;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    }
+    .video-card video {
+      display: block;
+      width: 100%;
+      max-height: 540px;
+      background: #000;
+    }
+    .video-bar {
+      padding: 11px 18px;
+      background: rgba(12, 22, 19, 0.95);
+      color: var(--muted);
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .breath-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 18px 22px;
+      margin: 0 0 30px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(116, 180, 155, 0.12), rgba(233, 196, 106, 0.08));
+      border: 1px solid rgba(116, 180, 155, 0.3);
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .breath-status { font-size: 14.5px; color: #e2ede8; }
+    .breath-btn {
+      border: 1px solid rgba(233, 196, 106, 0.45);
+      background: var(--gold-soft);
+      color: var(--gold);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+    .breath-btn:hover { background: rgba(233, 196, 106, 0.26); transform: translateY(-1px); }
+    .figure-card {
+      margin: 26px 0 30px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(8, 15, 13, 0.72);
+    }
+    .figure-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .figure-cap {
+      padding: 11px 18px;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(15, 27, 24, 0.9);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .style-pill { color: var(--gold); font-weight: 700; }
+    h2 {
+      font-size: 22px;
+      margin: 38px 0 16px;
+      padding-left: 14px;
+      border-left: 4px solid var(--gold);
+      color: #fff8eb;
+    }
+    .burden-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .burden-counter { color: var(--gold); font-weight: 700; }
+    .burden-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 14px 0 26px;
+    }
+    .burden-card {
+      text-align: left;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.35s ease;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .burden-card:hover {
+      border-color: rgba(233, 196, 106, 0.5);
+      transform: translateY(-2px);
+    }
+    .burden-card strong { display: block; font-size: 15px; margin-bottom: 6px; color: var(--gold); }
+    .burden-card span { font-size: 13px; color: var(--muted); display: block; line-height: 1.55; }
+    .burden-card.released {
+      background: rgba(116, 180, 155, 0.12);
+      border-color: rgba(116, 180, 155, 0.45);
+      opacity: 0.72;
+    }
+    .burden-card.released strong { color: var(--jade); text-decoration: line-through; }
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin: 16px 0 26px;
+    }
+    .key-card {
+      background: var(--glass-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .key-card h3 { margin: 0 0 8px; font-size: 17px; color: var(--gold); }
+    .key-card p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #d6dfd9;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .quote-banner {
+      padding: 20px 24px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(233, 196, 106, 0.12), rgba(116, 180, 155, 0.08));
+      border: 1px solid rgba(233, 196, 106, 0.3);
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff6e0;
+      margin: 20px 0 26px;
+    }
+    .transcript {
+      padding: 24px 26px;
+      background: rgba(7, 13, 11, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      font-size: 15px;
+      color: #d4ddd8;
+    }
+    .transcript p { margin: 0 0 13px; }
+    .transcript p:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) {
+      .hero, .content { padding: 26px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <article class="scroll-wrap">
+    <header class="hero">
+      <div class="tags">
+        <span class="tag gold">🍵 开吉·茶素馆｜心灵觉醒</span>
+        <span class="tag jade">✨ 暮霭觉醒 · 禅茶光影风</span>
+        <span class="tag">⏱️ 05:42</span>
+      </div>
+      <h1>身心松绑 · 放过自己才能自由</h1>
+      <p class="subtitle">「这世上最好的放生，从不是买条锦鲤放河里，而是放生你自己——放生你身后背着的五个人。」</p>
+    </header>
+
+    <main class="content">
+      <div class="video-card">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+        <div class="video-bar">
+          <span>🎬 原片播放：身心松绑_放过自己才能自由.mp4</span>
+          <span>开吉。茶素馆 · Facebook</span>
+        </div>
+      </div>
+
+      <div class="breath-bar">
+        <div class="breath-status" id="breathText">🌿 读前先静心：点右侧按钮，跟着做 1 轮「吸气 4 秒 → 屏息 4 秒 → 缓缓呼出 6 秒」</div>
+        <button type="button" class="breath-btn" id="breathBtn">🌬️ 开始 1 轮禅茶呼吸</button>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/00_img.jpg" alt="暗调电影感极简剪影负重独行图" />
+        <figcaption class="figure-cap">
+          <span>图 1 · 南荣趎走了七天七夜赶到函谷关，却不知自己身后背着「五座大山」</span>
+          <span class="style-pill">风格一：暗调电影感极简剪影风</span>
+        </figcaption>
+      </figure>
+
+      <h2>一、交互式觉察：点击卸下你身后的「五座大山」</h2>
+      <div class="burden-header">
+        <span>点击下方卡片，体验把压在心头的重担一一「放生」：</span>
+        <span class="burden-counter" id="burdenCounter">已放生 0 / 5 座大山</span>
+      </div>
+      <div class="burden-grid" id="burdenGrid">
+        <button type="button" class="burden-card">
+          <strong>1. 他人的期待</strong>
+          <span>「爹娘盼我光宗耀祖，家里等着我撑起门户」——那是他们的牵挂，不是你的枷锁。</span>
+        </button>
+        <button type="button" class="burden-card">
+          <strong>2. 世俗的标准</strong>
+          <span>「旁人说我不成器，学生嫌我教得差」——路边的闲言碎语，不该决定你的方向。</span>
+        </button>
+        <button type="button" class="burden-card">
+          <strong>3. 过往的遗憾</strong>
+          <span>没抓住的机会、没留住的人，都是帮你认清方向的路标，而不是锁链。</span>
+        </button>
+        <button type="button" class="burden-card">
+          <strong>4. 未来的焦虑</strong>
+          <span>水遇坑则填、遇坡则流，从不逼自己非要冲开石头；有些事强求不来。</span>
+        </button>
+        <button type="button" class="burden-card">
+          <strong>5. 自我的苛责</strong>
+          <span>「越活越嫌弃自己」——道家讲大成若缺，月亮从不因缺角而愧于照亮夜空。</span>
+        </button>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/01_img.jpg" alt="新中式水墨留白枯枝月影图" />
+        <figcaption class="figure-cap">
+          <span>图 2 · 「道法自然」从不是让你逆来顺受，而是教你别跟自己较劲</span>
+          <span class="style-pill">风格二：新中式水墨留白风</span>
+        </figcaption>
+      </figure>
+
+      <h2>二、放生自己的三把觉醒钥匙</h2>
+      <div class="keys-grid">
+        <div class="key-card">
+          <h3>🌊 1. 与过往的遗憾和解</h3>
+          <p>奔腾的河水从不倒流，过去的事也不会重开。接受已经发生的一切，把遗憾变成看清前路的路标。</p>
+        </div>
+        <div class="key-card">
+          <h3>🕊️ 2. 放下他人期待的重担</h3>
+          <p>老子说「知人者智，自知者明」。你知道自己要去哪里，就别被旁人的评价和世俗标尺绊住脚。</p>
+        </div>
+        <div class="key-card">
+          <h3>🌙 3. 放下自我苛责的枷锁</h3>
+          <p>「大成若缺」，最美好的事物往往伴随缺憾。每个人都有自己的「缺」与自己的「道」，找到并顺应它。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/02_img.jpg" alt="印象派莫奈光影破云晨光湖面飞鸟图" />
+        <figcaption class="figure-cap">
+          <span>图 3 · 「找到自己，永远比赚多少钱更重要」——顺着自己的道走，结果自然不会太差</span>
+          <span class="style-pill">风格三：印象派莫奈光影油画风</span>
+        </figcaption>
+      </figure>
+
+      <div class="quote-banner">
+        「我三岁半就认识了自己的『缺』，四岁半找到天命确定画画……你可以不努力，但不能不思考；可以犯一百万个错，但不能不顺势找到天命。」
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/03_img.jpg" alt="东方侘寂美学粗陶茶碗暖阳微距图" />
+        <figcaption class="figure-cap">
+          <span>图 4 · 在一杯温热的茶里：沉淀、放下、重新出发</span>
+          <span class="style-pill">风格四：东方侘寂美学微距风</span>
+        </figcaption>
+      </figure>
+
+      <h2>三、完整详细逐字稿</h2>
+      <div class="transcript">
+        <p>这世上最好的放生，从不是买条锦鲤放河里，而是放生你自己，放生你身后背着的五个人。</p>
+        <p>听起来玄幻，但听完南荣趎千里找老子救命的故事，你就懂了。</p>
+        <p>南荣趎走了七天七夜赶到函谷关，见到老子后哭着说：「先生，我被心魔纠缠多年。旁人说我不成器，学生嫌我教得差，爹娘盼我光宗耀祖，家里等着我撑起门户，我自己更是越活越嫌弃自己。我快被逼得不能呼吸，还请您救救我。」</p>
+        <p>老子说：「你已经见过我的徒弟庚桑楚，他怎么说呢？」南荣趎痛苦地摇摇头：「他说的修身养性的道理我都明白，但我知道却做不到啊。」</p>
+        <p>老子看了眼他身后，问：「你后面那五个人跟着你走了多久？」南荣趎猛地回头，却发现身后空无一人。老子说：「你没明白我的意思——<strong>他人的期待、世俗的标准、过往的遗憾、未来的焦虑、自我的苛责</strong>，这五座大山把你压得喘不过气。你总想着给游鱼生路、给鸟兽松绑，却忘了最该被放生的，其实是你自己。」</p>
+        <p>道家讲「道法自然」，从来不是让你逆来顺受，而是教你别跟自己较劲。就像水一样，遇坑则填、遇坡则流，从不逼着自己非要冲开石头，有些事情强求不来。而你如何才能放生自己？务必要做到这三点：</p>
+        <p><strong>第一，与过往的遗憾和解。</strong>你看那奔腾的河水从不倒流，过去的事也不会重开。那些没抓住的机会、没留住的人，都是帮你认清方向的路标，不是绑住你的锁链。</p>
+        <p><strong>第二，放下他人期待的重担。</strong>父母的心愿是他们的牵挂，旁人的评价是他们的看法，这些都不是你的价值标尺。就像老子说的「知人者智，自知者明」，你知道自己要去哪，就别被路边的闲言碎语绊住脚。</p>
+        <p><strong>第三，要放下自我苛责的枷锁。</strong>你不要逼着自己优秀，不允许自己犯一点错。道家讲「大成若缺」，最美好的事物往往都伴随着缺憾。你看月亮就从不因为缺角而愧于照亮夜空，这就是「道」的自在体现。</p>
+        <p>每个人都有自己的「缺」，也有自己的「道」，就看你能不能分清、能不能找到。而这一点，可以说是我成功的秘诀。</p>
+        <p>我三岁半就认识了自己的「缺」。当时村里人都说我身体这么弱，以后只能靠捡牛粪为生。但我没有困在他人的评价里，而是问了自己三个问题：<strong>我的热爱是什么？我的天赋在哪里？我以后要做什么样的人？</strong></p>
+        <p>我四岁半找到天命确定画画，十五岁就辍学离家去台北，三十六岁实现财富自由，但我却突然关了公司去日本闭关。我知道，<strong>找到自己永远比赚多少钱更重要，前者一定是后者的前提。</strong>在日本，我创作的《庄子说》一经出版霸榜十个月；无论是打桥牌拿冠军，还是研究物理发现新公式，总有人说我干一行成一行，其实我不过是跟着自己的「道」走，结果自然不会太差。</p>
+        <p>所以当女儿出生后，我很早就告诉她：「你可以不努力，但不能不思考；可以犯一百万个错，但不能不顺势找到天命。」她小时候数学成绩很差，经常考零分，可她却在十七岁那年被四所顶级名校同时录取。</p>
+        <p>很多人问我怎样培养孩子，其实我做的只有一点：在她很小的时候，我就把孔孟老庄的思想用一个一个小故事讲给她听——儒家的仁义礼智、道家的清净无为、佛家的一念即慧，这些是真正能生慧的东西。</p>
+        <p>你看看现在的小孩，有的抱着手机能刷一整天；有的明明是个小学生，却能用暑假时间去考察市场卖奶茶，每天摆摊两小时、一个月赚四千块。你能说是第一个小孩不如第二个聪明吗？是家长没有尽早教他道理，没有开发他的思维。</p>
+        <p>太多人问我怎么培养出优秀的孩子，问的人多了，我就画了这套《让孩子赢在教养》：上篇是自我修养，中篇是为人处事，下篇是学业有成。书里都是我精挑细选出的国学智慧，好读又好看，孩子们看完后思维会很活泛，口才也会变得很好。精神成长是最重要、也是家庭里最容易缺失的。我推荐大家让孩子读一读这套四册套装，那是我最经典的作品——或许十几年后，你会感谢今天这个决定。</p>
+      </div>
+    </main>
+  </article>
+
+  <script>
+    // 交互 1：点击卸下五座大山
+    const cards = Array.from(document.querySelectorAll('#burdenGrid .burden-card'));
+    const counterEl = document.getElementById('burdenCounter');
+    function updateBurdenCount() {
+      const n = cards.filter(c => c.classList.contains('released')).length;
+      counterEl.textContent = n === 5
+        ? '✨ 已全部放生（5 / 5）—— 此刻，你已轻盈自由'
+        : `已放生 ${n} / 5 座大山`;
+    }
+    cards.forEach(c => {
+      c.addEventListener('click', () => {
+        c.classList.toggle('released');
+        updateBurdenCount();
+      });
+    });
+
+    // 交互 2：禅茶 4-4-6 呼吸引导
+    const breathBtn = document.getElementById('breathBtn');
+    const breathText = document.getElementById('breathText');
+    let breathing = false;
+    breathBtn.addEventListener('click', () => {
+      if (breathing) return;
+      breathing = true;
+      breathBtn.disabled = true;
+      breathText.textContent = '🌬️ 慢慢吸气……感受胸口缓缓打开（4 秒）';
+      setTimeout(() => {
+        breathText.textContent = '✨ 轻轻屏息……把杂念留在这一刻（4 秒）';
+      }, 4000);
+      setTimeout(() => {
+        breathText.textContent = '🍃 缓缓呼出……把不属于你的重担一起吐出去（6 秒）';
+      }, 8000);
+      setTimeout(() => {
+        breathText.textContent = '🍵 呼吸完成——心轻了一点，现在可以安心往下读了。';
+        breathBtn.disabled = false;
+        breathing = false;
+      }, 14000);
+    });
+  </script>
+</body>
+</html>
