@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>停战 · 清场 · 重建：打破胃药死循环</title>
+<style>
+  :root {
+    --bg: #071326;
+    --card: #0e203d;
+    --card-2: #142c52;
+    --coral: #ff5b3e;
+    --emerald: #00e5a0;
+    --amber: #ffc043;
+    --cyan: #38d9ff;
+    --text: #eef6ff;
+    --muted: #a6bddb;
+    --border: rgba(255, 255, 255, 0.14);
+    --font-scale: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255, 91, 62, 0.22), transparent 36%),
+      radial-gradient(circle at 86% 12%, rgba(0, 229, 160, 0.20), transparent 34%),
+      radial-gradient(circle at 50% 88%, rgba(56, 217, 255, 0.14), transparent 40%),
+      var(--bg);
+    color: var(--text); line-height: 1.78;
+    font-size: calc(16px * var(--font-scale));
+    min-height: 100vh; padding-bottom: 64px;
+  }
+  .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.08); z-index: 1000; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--coral), var(--amber), var(--emerald)); }
+  .topbar {
+    position: sticky; top: 4px; z-index: 900; backdrop-filter: blur(14px);
+    background: rgba(7, 19, 38, 0.86); border-bottom: 1px solid var(--border); padding: 10px 16px;
+  }
+  .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand {
+    font-weight: 900; font-size: 0.95rem;
+    background: linear-gradient(90deg, var(--coral), var(--amber), var(--emerald));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: 0.2s ease;
+  }
+  .pill-btn:hover { transform: translateY(-1px); border-color: var(--emerald); color: var(--emerald); }
+  .pill-btn.primary { background: linear-gradient(135deg, var(--coral), #ff3b5c); border-color: transparent; color: #fff; font-weight: 800; }
+  .font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .font-group button { background: var(--card-2); color: var(--text); border: none; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 700; }
+  .font-group button.active { background: var(--emerald); color: #05221a; }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 0; }
+  .hero {
+    border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 91, 62, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); margin-bottom: 22px; background: var(--card);
+  }
+  .hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .hero-body { padding: 24px 24px 26px; background: linear-gradient(180deg, rgba(14,32,61,0.96), rgba(7,19,38,0.99)); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge.co { background: rgba(255,91,62,0.22); color: #ffb2a3; border: 1px solid rgba(255,91,62,0.5); }
+  .badge.em { background: rgba(0,229,160,0.18); color: #8affdc; border: 1px solid rgba(0,229,160,0.45); }
+  .badge.am { background: rgba(255,192,67,0.2); color: #ffe39e; border: 1px solid rgba(255,192,67,0.5); }
+  h1 {
+    font-size: clamp(1.7rem, 4.1vw, 2.5rem); line-height: 1.24; font-weight: 900; margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff, var(--amber), var(--emerald));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--cyan); }
+  .meta-line a { color: var(--amber); }
+
+  .med-alert {
+    background: rgba(255, 192, 67, 0.14); border-left: 5px solid var(--amber);
+    border-radius: 14px; padding: 14px 18px; margin: 18px 0; font-size: 0.92rem; color: #ffe7ad;
+  }
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 1.32rem; font-weight: 900; margin: 32px 0 14px; }
+  .sec-title .dot { width: 12px; height: 28px; border-radius: 6px; background: linear-gradient(180deg, var(--coral), var(--amber), var(--emerald)); }
+
+  .quote-card {
+    background: linear-gradient(135deg, #132c52, #0b1c36);
+    border: 1px solid rgba(0, 229, 160, 0.38);
+    border-radius: 20px; padding: 22px; text-align: center;
+  }
+  .quote-text { font-size: clamp(1.06rem, 2.1vw, 1.28rem); font-weight: 800; color: var(--amber); min-height: 3.1em; display: flex; align-items: center; justify-content: center; }
+  .quote-src { color: var(--emerald); font-size: 0.86rem; margin-top: 8px; font-weight: 700; }
+  .quote-controls { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  .info-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; overflow: hidden; margin-bottom: 20px;
+    box-shadow: 0 16px 38px rgba(0,0,0,0.35);
+  }
+  .info-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .info-body { padding: 20px 22px; }
+  .info-body h3 { font-size: 1.28rem; font-weight: 900; color: var(--emerald); margin-bottom: 8px; }
+  .motto {
+    margin-top: 12px; padding: 12px 16px; border-radius: 12px;
+    background: rgba(255, 91, 62, 0.14); border-left: 4px solid var(--coral);
+    color: #ffc2b5; font-weight: 700;
+  }
+
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 640px) { .tabs { grid-template-columns: 1fr; } }
+  .tab-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 16px; padding: 12px 10px; cursor: pointer; font-weight: 800; transition: 0.2s ease;
+  }
+  .tab-btn .num { display: block; font-size: 0.74rem; opacity: 0.85; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--coral), #ff3b5c);
+    color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(255,91,62,0.35);
+  }
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; }
+  .panel.active { display: block; }
+  .panel img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .panel-body { padding: 20px 22px 24px; }
+  .panel-body h3 { font-size: 1.35rem; font-weight: 900; color: var(--amber); margin-bottom: 8px; }
+
+  .checklist { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 6px; border-bottom: 1px dashed rgba(255,255,255,0.12); cursor: pointer; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { width: 19px; height: 19px; margin-top: 4px; accent-color: var(--emerald); cursor: pointer; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  .check-stat { font-size: 0.88rem; color: var(--amber); font-weight: 700; margin-top: 8px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: var(--card-2); color: var(--amber); }
+
+  .quiz-box { background: var(--card); border: 1px solid rgba(56, 217, 255, 0.35); border-radius: 22px; padding: 20px 22px; }
+  .q-item { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .q-item:last-of-type { border-bottom: none; }
+  .q-title { font-weight: 800; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    text-align: left; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 0.92rem;
+  }
+  .q-opt.selected { background: rgba(0,229,160,0.18); border-color: var(--emerald); color: #9effe0; font-weight: 700; }
+  .quiz-result { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(0,229,160,0.14); border: 1px solid var(--emerald); display: none; }
+
+  .transcript-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .search-input { flex: 1 1 220px; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; outline: none; }
+  .transcript-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; max-height: 440px; overflow-y: auto; }
+  .transcript-wrap.collapsed { display: none; }
+  .tr-line { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 8px 4px; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 0.92rem; }
+  .tr-ts { color: var(--coral); font-weight: 800; font-variant-numeric: tabular-nums; }
+  mark { background: var(--amber); color: #241600; border-radius: 4px; padding: 0 3px; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tag { font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--cyan); border: 1px solid var(--border); }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--emerald); color: #05221a; font-weight: 800;
+    padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">✦ 停战 · 清场 · 重建</div>
+    <div class="top-actions">
+      <a class="pill-btn primary" href="https://www.facebook.com/share/v/1ADbaSeiXd/" target="_blank" rel="noopener">↗ Facebook 原视频</a>
+      <a class="pill-btn" href="#axis">肠脑轴</a>
+      <a class="pill-btn" href="#steps">三步骤</a>
+      <a class="pill-btn" href="#quiz">自测</a>
+      <a class="pill-btn" href="#transcript">逐字原稿</a>
+      <div class="font-group">
+        <button onclick="setFont(0.92, this)">A-</button>
+        <button onclick="setFont(1, this)" class="active">A</button>
+        <button onclick="setFont(1.12, this)">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <img src="./images/01_cover.jpg" alt="警报器电池拔掉但胃里仍在闷烧" />
+    <div class="hero-body">
+      <div class="badges">
+        <span class="badge co">健康科普 · 功能医学</span>
+        <span class="badge em">炫彩医学霓虹杂志风</span>
+        <span class="badge am">11:22 · 完整校对稿</span>
+      </div>
+      <h1>《打破胃药死循环：停战、清场、重建》</h1>
+      <p class="hero-sub">吞制酸剂/PPI 就像拔掉火警警报器电池——声音没了，但底层发炎仍在闷烧。拆解肠脑轴与三步骤修复逻辑。</p>
+      <div class="meta-line">
+        <span>🩺 主讲：王麗惠醫師（康普顿诊所）</span>
+        <span>📅 归档：2026-12-27</span>
+        <span>🔗 <a href="https://www.facebook.com/share/v/1ADbaSeiXd/" target="_blank" rel="noopener">点击直达原视频</a></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="med-alert">
+    <strong>⚠️ 客观医疗提示：</strong>本笔记整理自科普视频内容，涉及诊所静脉「肠胃修复点滴」方案仅供了解功能医学思路。<strong>切勿自行突然停用处方胃药（PPI）</strong>，任何调药或疗程请先咨询肠胃科/主治医师。
+  </div>
+
+  <h2 class="sec-title"><span class="dot"></span>核心金句轮播</h2>
+  <section class="quote-card">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-src" id="quoteSrc"></div>
+    <div class="quote-controls">
+      <button class="pill-btn" onclick="prevQuote()">← 上一句</button>
+      <button class="pill-btn primary" onclick="copyQuote()">复制金句</button>
+      <button class="pill-btn" onclick="nextQuote()">下一句 →</button>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="axis"><span class="dot"></span>为什么慢性胃病会拖垮人？肠脑轴与 PPI 代价</h2>
+  <article class="info-card">
+    <img src="./images/02_gut_brain.jpg" alt="肠脑轴 Gut-Brain Axis 与第二大脑" />
+    <div class="info-body">
+      <h3>第二大脑（Gut-Brain Axis · 01:14 – 03:57）</h3>
+      <p>胃肠道拥有<strong>超过 1 亿颗神经元</strong>，透过迷走神经与大脑双向连接。长期压力与发炎 → 交感神经亢奋 → 内脏微血管收缩 → 黏膜缺氧缺血，导致原本每 <strong>3–5 天</strong>可更新一次的上皮细胞修复停摆（引 <em>Frontiers in Neuroscience</em>）。</p>
+      <div class="motto">长期吃 PPI 的代价（引《Gut》）：胃内 pH 升高 → 蛋白酶失活与杀菌防线下降 → 菌群失衡 / <strong>SIBO（小肠细菌过度增生）</strong>、影响 <strong>维生素 B12、镁、铁</strong> 吸收。</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title" id="steps"><span class="dot"></span>「停战 · 清场 · 重建」三步骤拆解</h2>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('s1', this)"><span class="num">STEP 01 · 04:26</span>停战（抗发炎）</button>
+    <button class="tab-btn" onclick="switchTab('s2', this)"><span class="num">STEP 02 · 06:10</span>清场（排毒排雷）</button>
+    <button class="tab-btn" onclick="switchTab('s3', this)"><span class="num">STEP 03 · 07:30</span>重建（黏膜再生）</button>
+  </div>
+
+  <article class="panel active" id="panel-s1">
+    <img src="./images/03_step1_ceasefire.jpg" alt="第一步停战抗发炎" />
+    <div class="panel-body">
+      <h3>第一步：停战（先熄灭发炎战火 · 04:26 – 06:10）</h3>
+      <p>战争还在打时，做任何建设都是徒劳。通过高纯度<strong>谷胱甘肽 + 抗氧化成分</strong>清除自由基（ROS），下调发炎转录因子 <strong>NF-κB</strong>，抑制 <strong>TNF-α、IL-6</strong> 过度释放（引 <em>Redox Biology</em>、<em>Free Radical Biology and Medicine</em>），让免疫细胞脱离战火迅速停火。</p>
+    </div>
+  </article>
+  <article class="panel" id="panel-s2">
+    <img src="./images/04_step2_cleanup.jpg" alt="第二步清场排毒排雷" />
+    <div class="panel-body">
+      <h3>第二步：清场（排毒与排查过敏地雷 · 06:10 – 07:30）</h3>
+      <p>停火后先清理战场上堆积的代谢废物、细胞残骸、过氧化脂质与乳酸（支持肝脏解毒第二阶段辅酶）。同步排查<strong>慢性食物过敏原</strong>（如麸质、酪蛋白），避免肥大细胞反复去颗粒化引发第二轮免疫风暴。</p>
+    </div>
+  </article>
+  <article class="panel" id="panel-s3">
+    <img src="./images/05_step3_rebuild.jpg" alt="第三步重建黏膜防线" />
+    <div class="panel-body">
+      <h3>第三步：重建（修复紧密连接与黏膜屏障 · 07:30 – 09:40）</h3>
+      <p>肠黏膜上皮细胞首选能量是<strong>谷氨酰胺（Glutamine）</strong>，可上调闭合蛋白 <strong>ZO-1</strong> 修复紧密连接、改善肠漏（引 <em>IJMS</em>）；配合<strong>锌离子 + B 群</strong>提供细胞保护（Cytoprotective），刺激胃壁前列腺素合成，加速溃疡面愈合（引 <em>World Journal of Gastroenterology</em>）。</p>
+    </div>
+  </article>
+
+  <h2 class="sec-title"><span class="dot"></span>三步骤 × 文献速查表</h2>
+  <table>
+    <thead><tr><th>步骤</th><th>核心目标</th><th>提及关键营养/干预</th><th>视频引用期刊</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. 停战</strong></td><td>阻断发炎、清除 ROS</td><td>谷胱甘肽、抗氧化配方</td><td><em>Redox Biology</em> / <em>FRBM</em></td></tr>
+      <tr><td><strong>2. 清场</strong></td><td>排代谢废物、避过敏雷</td><td>肝解毒 II 相辅酶、避开麸质/酪蛋白</td><td>功能医学临床路径</td></tr>
+      <tr><td><strong>3. 重建</strong></td><td>修护紧密连接 ZO-1</td><td>谷氨酰胺、锌离子、B 群</td><td><em>IJMS</em> / <em>WJG</em></td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="dot"></span>日常护胃自检打卡</h2>
+  <section class="checklist" id="checklist">
+    <label class="check-item"><input type="checkbox" data-key="g1" /><span>胃不适时先查原因，不把胃药当日常保健品随意长吃。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="g2" /><span>减少咖啡因等刺激性饮品及明显诱发不消化的食物。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="g3" /><span>留意吃完哪些食物容易胀气/反酸，记下疑似过敏原。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="g4" /><span>做好减压与规律睡眠，稳住「肠脑轴」减少微血管收缩。</span></label>
+    <div class="check-stat" id="checkStat">今日护胃进度：0 / 4</div>
+  </section>
+
+  <h2 class="sec-title" id="quiz"><span class="dot"></span>5 题护胃认知小测</h2>
+  <section class="quiz-box">
+    <div class="q-item" data-q="0">
+      <div class="q-title">1. 视频把「吃 PPI 压胃酸」比喻成什么？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">彻底扑灭大火</button>
+        <button class="q-opt" data-score="1">拔掉火警警报器的电池，底下仍在闷烧</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="1">
+      <div class="q-title">2. 健康的胃上皮细胞大约多久自主更新一次？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">每 3–5 天</button>
+        <button class="q-opt" data-score="0">每 3–5 个月</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="2">
+      <div class="q-title">3. 肠道黏膜上皮细胞最喜欢的能量来源是？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">葡萄糖</button>
+        <button class="q-opt" data-score="1">谷氨酰胺（Glutamine）</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="3">
+      <div class="q-title">4. 长期使用 PPI 可能影响哪些营养吸收？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">维生素 B12、镁、铁</button>
+        <button class="q-opt" data-score="0">仅影响维生素 C</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="4">
+      <div class="q-title">5. 想停用长期服用的处方 PPI，正确做法是？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">明天立刻自行断药</button>
+        <button class="q-opt" data-score="1">配合饮食调整并在主治医师指导下评估逐步调整</button>
+      </div>
+    </div>
+    <button class="pill-btn primary" onclick="calcQuiz()">查看得分</button>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+
+  <h2 class="sec-title" id="transcript"><span class="dot"></span>校对版完整逐字原稿（00:00 – 11:22）</h2>
+  <div class="transcript-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索关键词（如：PPI、谷氨酰胺、SIBO、肠脑轴）" oninput="renderTranscript()" />
+    <button class="pill-btn primary" id="toggleTrBtn" onclick="toggleTranscript()">折叠原稿</button>
+  </div>
+  <div class="transcript-wrap" id="transcriptWrap"></div>
+
+  <div class="tags-row">
+    <span class="tag">#健康</span>
+    <span class="tag">#肠胃</span>
+    <span class="tag">#胃食道逆流</span>
+    <span class="tag">#抗发炎</span>
+    <span class="tag">#功能医学</span>
+    <span class="tag">#视频笔记</span>
+    <span class="tag">#2026</span>
+  </div>
+</main>
+<div class="toast" id="toast">已复制到剪贴板</div>
+<script>
+  const quotes = [
+    { text: "胃药是急救灭火用的，不是帮你重建地基；吞 PPI 只是拔掉火警警报器电池。", src: "核心比喻 · 00:14" },
+    { text: "胃肠道拥有超过一亿颗神经元，它是你的第二大脑。", src: "肠脑轴 · 01:18" },
+    { text: "战争还在打时，做任何建设都是徒劳——先停战、再清场、最后重建。", src: "三步骤逻辑 · 04:26" },
+    { text: "肠道黏膜上皮细胞最喜欢的能量来源不是葡萄糖，而是谷氨酰胺。", src: "重建防线 · 07:57" }
+  ];
+  let qIdx = 0;
+  function showQuote() {
+    document.getElementById('quoteText').textContent = '“' + quotes[qIdx].text + '”';
+    document.getElementById('quoteSrc').textContent = '—— ' + quotes[qIdx].src + '（' + (qIdx+1) + '/' + quotes.length + '）';
+  }
+  function nextQuote() { qIdx = (qIdx + 1) % quotes.length; showQuote(); }
+  function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; showQuote(); }
+  function copyQuote() {
+    const txt = quotes[qIdx].text;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('已复制金句！'));
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1800);
+  }
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+  function setFont(scale, btn) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+    document.querySelectorAll('.font-group button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progressBar').style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100).toFixed(1) + '%';
+  });
+  const LS_KEY = 'stomach_repair_check_v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) {}
+  function updateCheck() {
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    let done = 0;
+    boxes.forEach(b => {
+      const l = b.closest('.check-item');
+      if (b.checked) { done++; l.classList.add('done'); } else l.classList.remove('done');
+    });
+    document.getElementById('checkStat').textContent = '今日护胃进度：' + done + ' / ' + boxes.length;
+  }
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(b => {
+    if (saved[b.dataset.key]) b.checked = true;
+    b.addEventListener('change', () => {
+      saved[b.dataset.key] = b.checked;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch (e) {}
+      updateCheck();
+    });
+  });
+  updateCheck();
+
+  const ans = {};
+  document.querySelectorAll('.q-item').forEach(item => {
+    const q = item.dataset.q;
+    item.querySelectorAll('.q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        item.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected'); ans[q] = Number(opt.dataset.score);
+      });
+    });
+  });
+  function calcQuiz() {
+    if (Object.keys(ans).length < 5) { toast('请先答完 5 题'); return; }
+    const s = Object.values(ans).reduce((a, b) => a + b, 0);
+    const box = document.getElementById('quizResult');
+    box.innerHTML = '<strong style="color:var(--emerald);">得分：' + s + ' / 5 —— ' + (s === 5 ? '🎉 满分掌握护胃核心逻辑！' : '可以再回看上方三步骤速查表巩固一下。') + '</strong>';
+    box.style.display = 'block';
+  }
+
+  const trData = [{"ts": "00:00", "sec": "intro", "text": "胃上皮细胞其实每三到五天就能自主更新一次，为什么你的胃发炎了这么多年都修复不了？"}, {"ts": "00:14", "sec": "intro", "text": "在康普顿诊所的门诊，我常常提醒患者：胃药是一个急救灭火用的东西，胃药从来没有要帮你重建地基。"}, {"ts": "00:28", "sec": "intro", "text": "大部分人只要胃不舒服就吞制酸剂、PPI（质子泵阻断剂）。表面上胃酸被压制了，感觉不那么火烧心，食道烧灼感或胃口灼热感也没那么不舒服了。"}, {"ts": "00:49", "sec": "intro", "text": "但事实上，你只是把大声作响的火警警报器的电池拔掉，然后安慰自己说现在没事了。"}, {"ts": "00:58", "sec": "intro", "text": "可是想想看，警报器电池拔掉，里面的发炎物质和黏膜溃烂真的愈合了吗？根本没有，这把火一直在底层闷烧。"}, {"ts": "01:14", "sec": "axis", "text": "为什么慢性胃病可以拖垮一个人呢？因为在现代神经胃肠病学里，我们认为胃肠道拥有超过一亿颗神经元，复杂程度跟大脑一样，被称为「第二大脑」。"}, {"ts": "01:34", "sec": "axis", "text": "它透过迷走神经跟中枢神经形成双向连结的肠脑轴，叫做 Gut-Brain Axis。"}, {"ts": "01:45", "sec": "axis", "text": "当你的肠胃长期处于黏膜破损、胃酸逆流发炎的状态，就等同于你的肚子里每天都在打仗。"}, {"ts": "02:02", "sec": "axis", "text": "发炎讯号传入神经，使交感神经亢奋。《Frontiers in Neuroscience》研究显示，长期压力与发炎会使内脏微血管剧烈收缩，胃黏膜血流下降，陷入缺氧缺血，上皮细胞修复整个停摆。"}, {"ts": "02:37", "sec": "ppi", "text": "长期吃制酸剂抑制胃酸的代价是什么？胃酸分泌长期被阻断，胃内 pH 值上升，酸度不够会使胃蛋白酶失活（需要酸才能消化蛋白质），同时杀菌防线也没有了。"}, {"ts": "03:03", "sec": "ppi", "text": "发表在期刊《Gut》的研究指出，长期使用 PPI 这类长效型制酸剂，会造成肠道菌群失衡、小肠细菌过度增生（SIBO），并影响维生素 B12、镁和铁的吸收。"}, {"ts": "03:26", "sec": "ppi", "text": "肠胃道战火连天，就像土地被炸烂成一片焦土，吸收功能早已萎缩溃烂。此时吞昂贵的口服保健品或益生菌，肠胃根本吸收不了，反而堆积废物增加负担。"}, {"ts": "03:57", "sec": "s1", "text": "经由学理与医学期刊实证，要真正告别胃药不能盲目压制症状，我采用系统性的「肠胃停战与重建三步骤」。"}, {"ts": "04:26", "sec": "s1", "text": "第一步就是抗发炎——「停战」。战争还在打时，做任何建设都是徒劳。首要任务是阻断黏膜发炎。"}, {"ts": "04:43", "sec": "s1", "text": "我们透过静脉注射绕过已瘫痪的肠道吸收，将高浓度抗发炎成分直接送入静脉微循环，配合高纯度谷胱甘肽与抗氧化配方，直接清除堆积的高活性自由基（ROS）。"}, {"ts": "05:30", "sec": "s1", "text": "《Redox Biology》与《Free Radical Biology and Medicine》文献证实，抗氧化路径可有效下调发炎转录因子 NF-κB，抑制 TNF-α 与 IL-6 过度释放，让免疫细胞脱离战火迅速停火。"}, {"ts": "06:10", "sec": "s2", "text": "第二步：停火之后先「清场」清理战场，排除代谢废物、死亡细胞残骸、过氧化脂质与隐形地雷。"}, {"ts": "06:37", "sec": "s2", "text": "此时配合提供肝脏解毒第二阶段所需的辅酶与抗氧化成分，协助肠黏膜微循环快速清除乳酸与发炎代谢物。"}, {"ts": "06:56", "sec": "s2", "text": "饮食上的排雷也非常重要：检测是否有慢性食物过敏原（例如麸质、酪蛋白），排除过敏原后可避免肥大细胞再次去颗粒化、引发第二轮免疫风暴。"}, {"ts": "07:30", "sec": "s3", "text": "第三步：战火平息、瓦砾清空后才能「重建家园」，给予高阶原料促进黏膜上皮再生，修复细胞之间的紧密连接（防止肠漏症）。"}, {"ts": "07:57", "sec": "s3", "text": "肠道黏膜上皮细胞最喜欢的能量来源不是葡萄糖，而是「谷氨酰胺（Glutamine）」。发表于《临床营养学》及《IJMS》的多项研究证实，谷氨酰胺可显著上调闭合蛋白 ZO-1 的表现，加速伤口愈合。"}, {"ts": "08:34", "sec": "s3", "text": "再辅助微量元素锌与 B 群等重要辅酶。《World Journal of Gastroenterology》研究证实，锌离子与抗氧化微量元素具有细胞保护作用（Cytoprotective），刺激胃壁前列腺素合成，改善溃疡面血流并促进增生愈合。"}, {"ts": "09:17", "sec": "s3", "text": "透过静脉直接送到胃壁微细血管，让受伤数年的上皮组织在最短时间内获得钢筋水泥重建防线。"}, {"ts": "09:40", "sec": "outro", "text": "十九年来我们累积了许多真实案例，遵循「先停火、再清场、后重建」的路径。慢慢停掉无效口服依赖的同时，也需要患者配合管住嘴：避开咖啡因等刺激物与过敏食物。"}, {"ts": "10:50", "sec": "outro", "text": "胃病不只是胃的问题，而是你的「第二大脑」在抗议体内失衡与微循环缺氧。不要把胃药当成日常保健品。"}, {"ts": "11:10", "sec": "outro", "text": "记得今天的逻辑：第一停战抗发炎，第二清理战场，第三重建家园。回到最初的问题：你胃药吃多久了，你的胃病好了吗？"}];
+  function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function toggleTranscript() {
+    const w = document.getElementById('transcriptWrap');
+    const b = document.getElementById('toggleTrBtn');
+    w.classList.toggle('collapsed');
+    b.textContent = w.classList.contains('collapsed') ? '展开原稿' : '折叠原稿';
+  }
+  function renderTranscript() {
+    const q = (document.getElementById('searchInput').value || '').trim();
+    const wrap = document.getElementById('transcriptWrap');
+    const rows = trData.filter(r => !q || r.text.includes(q));
+    wrap.innerHTML = rows.map(r => {
+      let t = escHtml(r.text);
+      if (q) {
+        const eq = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        t = t.replace(new RegExp(eq, 'g'), m => '<mark>' + m + '</mark>');
+      }
+      return '<div class="tr-line"><span class="tr-ts">' + r.ts + '</span><span>' + t + '</span></div>';
+    }).join('');
+  }
+  showQuote();
+  renderTranscript();
+</script>
+</body>
+</html>
