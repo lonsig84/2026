@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>学了一知半解，这不闹笑话了吗？｜朱批考据·辟谣真相局</title>
+  <style>
+    :root {
+      --bg: #f4eee2;
+      --paper: #fcf8f0;
+      --ink: #261f1a;
+      --muted: #6b5f54;
+      --border: #dfd1bc;
+      --red: #b42318;
+      --red-soft: #fef2f2;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --green: #047857;
+      --green-soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Serif SC", "Songti SC", "Microsoft YaHei", Georgia, serif;
+      line-height: 1.85;
+      background:
+        radial-gradient(circle at top left, rgba(180, 35, 24, 0.06), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(4, 120, 87, 0.06), transparent 45%),
+        var(--bg);
+      padding: 34px 16px 70px;
+    }
+    .wrap {
+      max-width: 940px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 18px 46px rgba(38, 31, 26, 0.09);
+      overflow: hidden;
+    }
+    .hero {
+      padding: 44px 40px 30px;
+      border-bottom: 2px double var(--border);
+      background: linear-gradient(180deg, #f8f1e4, #fcf8f0);
+      position: relative;
+    }
+    .stamp {
+      position: absolute;
+      top: 30px;
+      right: 34px;
+      border: 2.5px solid var(--red);
+      color: var(--red);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 800;
+      font-size: 13px;
+      transform: rotate(-8deg);
+      background: rgba(180, 35, 24, 0.05);
+      letter-spacing: 1px;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tag {
+      font-size: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fffdf8;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tag.red { background: var(--red-soft); color: var(--red); border-color: #fecaca; }
+    h1 { margin: 0 0 10px; font-size: clamp(26px, 4vw, 35px); padding-right: 110px; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 15.5px; font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif; }
+    .content { padding: 30px 40px 46px; }
+    .video-card {
+      margin: 0 0 26px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #14110f;
+    }
+    .video-card video { display: block; width: 100%; max-height: 520px; }
+    .video-bar {
+      padding: 10px 16px;
+      background: #251e19;
+      color: #efe6d8;
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .alert-banner {
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: var(--red-soft);
+      border: 1px solid #fca5a5;
+      border-left: 5px solid var(--red);
+      color: #7f1d1d;
+      margin: 0 0 28px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+      font-size: 14.5px;
+    }
+    h2 {
+      font-size: 21px;
+      margin: 34px 0 14px;
+      padding-left: 12px;
+      border-left: 4px solid var(--red);
+    }
+    .check-grid { display: grid; gap: 14px; margin: 16px 0 26px; }
+    .check-card {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .check-card.true { border-left: 5px solid var(--green); }
+    .check-card.partial { border-left: 5px solid var(--amber); }
+    .check-card.false { border-left: 5px solid var(--red); background: #fffafa; }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .badge.true { background: var(--green-soft); color: var(--green); }
+    .badge.partial { background: var(--amber-soft); color: var(--amber); }
+    .badge.false { background: var(--red-soft); color: var(--red); }
+    .check-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .check-card p { margin: 0; font-size: 14px; color: #43382f; }
+    .figure-card {
+      margin: 22px 0 28px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fffdf9;
+    }
+    .figure-card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .figure-cap {
+      padding: 10px 16px;
+      font-size: 13px;
+      color: var(--muted);
+      background: #f5ede0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", sans-serif;
+    }
+    .style-pill { color: var(--red); font-weight: 700; }
+    .transcript {
+      padding: 20px 24px;
+      background: #f6efe3;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 14.5px;
+      color: #3a3028;
+    }
+    .transcript p { margin: 0 0 11px; }
+    @media (max-width: 640px) {
+      .hero, .content { padding: 24px 18px; }
+      h1 { padding-right: 0; }
+      .stamp { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <article class="wrap">
+    <header class="hero">
+      <div class="stamp">朱批辟谣<br />半真半假</div>
+      <div class="tags">
+        <span class="tag red">⚠️ 辟谣考据｜历史真伪核查</span>
+        <span class="tag">📜 朱批考据 · 典故真相局</span>
+        <span class="tag">⏱️ 02:59</span>
+      </div>
+      <h1>学了一知半解，这不闹笑话了吗？</h1>
+      <p class="subtitle">「听历史段子不能只听一半——本页已逐条对照《史记》与考古史料标出 ✅ 真实、⚠️ 片面、❌ 谣言。」</p>
+    </header>
+
+    <main class="content">
+      <div class="video-card">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+        <div class="video-bar">
+          <span>🎬 原片播放：学了一知半解_这不闹笑话了吗.mp4</span>
+          <span>玲珑剪影 · YouTube Shorts</span>
+        </div>
+      </div>
+
+      <div class="alert-banner">
+        <strong>🚨 核查总结提醒：</strong>本视频混杂了<strong>真实考古知识</strong>（汉代「支踵」、古代无裆裤「绔」与「箕踞」）和<strong>网络搞笑谣言/夸大演绎</strong>（「支踵变寿司盘」、「秦王爱惜人才不杀荆轲」）。阅读时请务必以本页下方朱批核查表为准，切勿把段子当史实传播！
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/00_img.jpg" alt="国潮工笔风汉代跪坐与支踵图" />
+        <figcaption class="figure-cap">
+          <span>图 1 · ✅ 史实：汉代确有「支踵」漆木矮凳，垫在臀部与脚跟间缓解跪坐酸麻</span>
+          <span class="style-pill">风格一：国潮工笔插画风</span>
+        </figcaption>
+      </figure>
+
+      <h2>一、逐条真伪核查表（朱批真相）</h2>
+      <div class="check-grid">
+        <div class="check-card true">
+          <span class="badge true">✅ 真实史实</span>
+          <h3>汉代跪坐腿麻，古人垫「支踵」缓解疲劳</h3>
+          <p>汉代无普遍高脚椅，古人「跽坐」久了双腿易酸麻。考古确已出土漆木质「支踵」（T 字或矮柱形），夹在小腿与臀部之间分担体重，相当于人体工学小矮凳。</p>
+        </div>
+        <div class="check-card true">
+          <span class="badge true">✅ 真实史实</span>
+          <h3>古代「绔」无裆、行礼忌「箕踞」</h3>
+          <p>先秦汉初的「胫衣/绔」确实是两截分开的裤管、没有连裆，因此双腿伸直岔开坐（「箕踞」）极易走光且被视为极度傲慢无礼。成语「纨绔子弟」即源于此。</p>
+        </div>
+        <div class="check-card false">
+          <span class="badge false">❌ 谣言 / 网络段子</span>
+          <h3>「日本人把支踵拿去做成寿司盘」</h3>
+          <p><strong>无任何史料依据！</strong> 互联网上曾流传把汉代出土漆盘或「支踵」调侃为「寿司盘」的搞笑段子，纯属现代网友看图戏谑，切勿当真。</p>
+        </div>
+        <div class="check-card partial">
+          <span class="badge partial">⚠️ 片面简化</span>
+          <h3>「日本人照抄汉朝跪坐直接形成正座」</h3>
+          <p>日本跪坐礼仪确受中国大陆礼制传入影响，但平安、室町时期日常仍以盘腿/立膝为主；今天严格双膝并拢的「正座」是在<strong>江户时代</strong>随榻榻米普及与武家礼法推行才定型的。</p>
+        </div>
+        <div class="check-card false">
+          <span class="badge false">❌ 夸大演绎</span>
+          <h3>「秦始皇爱惜人才，所以没立刻杀荆轲」</h3>
+          <p>《史记·刺客列传》载，秦王遇刺时惊慌失措，「剑长，操其室，时惶急」拔不出剑，左右喊「王负剑」后才拔出剑立即砍断荆轲左股，并非视频中说的「爱惜人才舍不得杀」。</p>
+        </div>
+      </div>
+
+      <figure class="figure-card">
+        <img src="./images/01_img.jpg" alt="复古连环画线描荆轲刺秦王图" />
+        <figcaption class="figure-cap">
+          <span>图 2 · ❌ 辟谣：荆轲确实「箕踞以骂」，但秦王是急忙拔不出剑而非「爱才不杀」</span>
+          <span class="style-pill">风格二：复古连环画线描风</span>
+        </figcaption>
+      </figure>
+
+      <figure class="figure-card">
+        <img src="./images/02_img.jpg" alt="温暖胶片幽默插画博物馆考古器物图" />
+        <figcaption class="figure-cap">
+          <span>图 3 · 听历史趣味视频记得多查一步原典，才不会真的「一知半解闹笑话」</span>
+          <span class="style-pill">风格三：温暖胶片幽默插画风</span>
+        </figcaption>
+      </figure>
+
+      <h2>二、视频原声逐字稿（供对照阅读）</h2>
+      <div class="transcript">
+        <p>学东西要学全，学历史要学完，不然是要闹笑话的。汉朝的时候我们顶盛时期，日本来到我们国家非常崇拜我们的文化，但他们看到的只是皮毛没有看到精髓，才会「忌」作用（足字旁一个忌）——就是坐的时候禁止把脚露在外面。</p>
+        <p>那古人是怎么坚持跪坐的呢？古人屁股下面实际上有个小凳子，把两个小腿中间坐下去，代替脚后跟承受上半身压力，古人把脚后跟叫「踵」，所以这个凳子在汉朝叫「支踵」。<span style="color:#b42318;font-weight:700;">【辟谣注：支踵属实；但后续称「日本人把支踵拿去做成寿司盘」系网络段子，并无史实依据。】</span></p>
+        <p>接着讲到裤子的演变：早期汉服没有裤子，后来向草原民族学来骑马穿的裤子（叫「绔/纨绔」），但都没有裆，遮不住隐私部位，所以古代最受不了的侮辱叫「胯下之辱」，坐凳子时为了防止走光就把脚放后面。</p>
+        <p>最后讲到荆轲刺秦王，秦王绕柱跑了三圈把荆轲刺死——<span style="color:#b42318;font-weight:700;">【辟谣注：视频称「秦王爱惜人才不当场杀荆轲」属演绎，《史记》记载是秦王剑长惶急拔不出剑，左右提醒「王负剑」后才拔剑砍伤荆轲，荆轲自知事不就才「倚柱而笑，箕踞以骂」。】</span></p>
+      </div>
+    </main>
+  </article>
+</body>
+</html>
