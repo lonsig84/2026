@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如何自然的解决高血压(下) · 暗黑科学杂志版</title>
+<style>
+:root{
+  --bg:#060a14;
+  --card:rgba(15,23,42,.74);
+  --line:rgba(148,163,184,.18);
+  --cyan:#22d3ee;
+  --teal:#2dd4bf;
+  --amber:#fbbf24;
+  --coral:#fb7185;
+  --text:#e2e8f0;
+  --muted:#94a3b8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(34,211,238,.14), transparent 60%),
+    radial-gradient(ellipse 65% 45% at 88% 12%, rgba(251,113,133,.12), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgba(45,212,191,.09), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.78;
+  padding:28px 18px 80px;
+}
+.wrap{max-width:1080px;margin:0 auto}
+.hero{
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:24px;
+  overflow:hidden;
+  margin-bottom:26px;
+  background:linear-gradient(135deg,rgba(8,47,73,.88),rgba(15,23,42,.92) 55%,rgba(76,5,25,.65));
+  box-shadow:0 28px 70px rgba(0,0,0,.55);
+}
+.hero-inner{padding:40px 36px 34px;position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--cyan);background:rgba(34,211,238,.12);
+  border:1px solid rgba(34,211,238,.28);
+  padding:5px 12px;border-radius:999px;margin-bottom:16px;
+}
+.hero h1{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.01em;color:#fff;margin-bottom:12px;line-height:1.2}
+.hero p.lead{font-size:15.5px;color:#cbd5e1;max-width:780px}
+.meta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;font-size:13px;color:var(--muted)}
+.meta-pill{padding:5px 12px;border-radius:10px;background:rgba(15,23,42,.65);border:1px solid var(--line)}
+.hero-media{padding:0 28px 28px;display:grid;grid-template-columns:1.1fr 1fr;gap:18px}
+@media(max-width:820px){.hero-media{grid-template-columns:1fr}}
+.media-box{
+  border-radius:16px;overflow:hidden;border:1px solid var(--line);
+  background:#020617;position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+}
+.media-box video,.media-box img{width:100%;height:100%;object-fit:cover;display:block}
+.img-fallback{
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:18px;font-size:13px;color:var(--muted);
+}
+.img-fallback code{margin-top:6px;color:var(--cyan);background:#0f172a;padding:3px 9px;border-radius:6px;font-size:12px}
+
+.section{
+  background:var(--card);backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:20px;
+  padding:28px 30px;margin-bottom:22px;
+  box-shadow:0 16px 40px rgba(0,0,0,.28);
+}
+.section h2{font-size:21px;color:#f8fafc;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.section h2 .dot{width:10px;height:10px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+
+.safety{
+  border:1px solid rgba(251,191,36,.45);
+  border-left:5px solid var(--amber);
+  background:linear-gradient(135deg,rgba(120,53,15,.22),rgba(15,23,42,.82));
+}
+.safety h2 .dot{background:var(--amber);box-shadow:0 0 12px var(--amber)}
+.safety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.s-card{background:rgba(2,6,23,.55);border:1px solid rgba(251,191,36,.2);border-radius:12px;padding:14px 16px;font-size:13.5px}
+.s-card strong{color:#fde68a;display:block;margin-bottom:4px}
+
+.quote-bar{
+  border-left:4px solid var(--teal);
+  background:rgba(15,118,110,.14);
+  padding:16px 20px;border-radius:0 14px 14px 0;
+  font-size:15px;color:#ccfbf1;margin:14px 0;
+}
+
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tab-btn{
+  cursor:pointer;border:1px solid var(--line);
+  background:rgba(2,6,23,.55);color:#cbd5e1;
+  padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;
+  transition:.2s;
+}
+.tab-btn:hover{border-color:rgba(34,211,238,.5);color:#fff}
+.tab-btn.active{background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(45,212,191,.18));border-color:var(--cyan);color:#fff;box-shadow:0 0 20px rgba(34,211,238,.18)}
+.panel{display:none}
+.panel.active{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.panel-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:22px;align-items:start}
+@media(max-width:860px){.panel-grid{grid-template-columns:1fr}}
+.pillar-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.pillar-list li{
+  background:rgba(2,6,23,.48);border:1px solid var(--line);
+  border-radius:12px;padding:12px 15px;font-size:14.2px;
+}
+.pillar-list li strong{color:#7dd3fc}
+.pillar-fig{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#020617}
+.pillar-fig .media-box{border:none;border-radius:0}
+.pillar-fig figcaption{padding:11px 14px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
+.pillar-fig figcaption strong{color:#e2e8f0}
+
+table{width:100%;border-collapse:collapse;font-size:13.8px;margin-top:10px}
+th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--cyan);font-weight:700}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.t-ok{background:rgba(45,212,191,.18);color:#5eead4}
+.t-warn{background:rgba(251,191,36,.18);color:#fde047}
+.t-risk{background:rgba(251,113,133,.18);color:#fda4af}
+
+details{background:rgba(2,6,23,.5);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-size:15px;font-weight:700;color:#7dd3fc;user-select:none}
+.transcript{margin-top:14px;font-size:14px;color:#cbd5e1;white-space:pre-line;line-height:1.9}
+.ts{color:var(--teal);font-family:monospace;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">BIO-SCIENCE EDITORIAL · 08:49</div>
+      <h1>如何自然的解决高血压（下）</h1>
+      <p class="lead">
+        UP 主「雪糕不是冰棍」提出的<strong>「能量复苏方案」</strong>完整拆解：从血管壁电荷斥力（磁悬浮血流）、二氧化碳扩血管、甲状腺与醛固酮，到植物种子油氧化与肠漏内毒素四大板块——<strong>100% 忠实收录原片要点 + 逐字原稿 + 主流医学安全对照</strong>。
+      </p>
+      <div class="meta-row">
+        <span class="meta-pill">来源：Facebook（雪糕不是冰棍）</span>
+        <span class="meta-pill">时长：08:49</span>
+        <span class="meta-pill">归档：2026-12-22</span>
+        <span class="meta-pill">配图：5 张不同风格（Google Flow 2K）</span>
+      </div>
+    </div>
+    <div class="hero-media">
+      <div class="media-box">
+        <div style="padding:14px;text-align:center;color:#d6d3d1;font-size:13px;">🎬 原视频已保留于本地电脑，手帐版仅含图文精华</div>
+      </div>
+      <div class="media-box">
+        <img src="./images/00_img.jpg" alt="封面主图：发光微循环与心脏脉动" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="img-fallback">待放入 Google Flow 封面图<code>01_hero_circulation.jpg</code></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- CORE PREMISE -->
+  <section class="section">
+    <h2><span class="dot"></span>核心世界观：视频怎么定义高血压？</h2>
+    <div class="quote-bar">
+      「高血压不是一种孤立的疾病，它是身体在能量不足或应激状态下，为了活命做出的代偿反应。就像水压不够时加增压泵——只盯着把指标降下来而不解决能量不足，就像拆除家里的警报器。」
+    </div>
+    <p style="font-size:14.5px;color:#cbd5e1">
+      视频提出一个与传统医学教科书不同的假说：人体血管总长约 9 万公里（可绕地球两圈），仅 400 多克的心脏无法单独靠机械压力完成供血。心脏更重要的作用是让血液形成涡流、给血液「充电」，促使血管壁内侧排列出带电荷的<strong>结构化水保护层</strong>；血液细胞表面带相同电荷，根据<strong>同性相斥</strong>产生类似「磁悬浮列车」的静电斥力，大幅降低摩擦阻力。一旦血管壁受损、电荷分离消失，阻力变大，血压就自然升高。
+    </p>
+  </section>
+
+  <!-- INTERACTIVE 4 PILLARS -->
+  <section class="section">
+    <h2><span class="dot"></span>四大核心板块详解（点击切换）</h2>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab(0,this)">① 修复血管壁结构</button>
+      <button class="tab-btn" onclick="showTab(1,this)">② 代谢与二氧化碳</button>
+      <button class="tab-btn" onclick="showTab(2,this)">③ 甲状腺与醛固酮</button>
+      <button class="tab-btn" onclick="showTab(3,this)">④ 油脂氧化与肠道</button>
+    </div>
+
+    <!-- Panel 1 -->
+    <div class="panel active" id="tab-0">
+      <div class="panel-grid">
+        <ul class="pillar-list">
+          <li><strong>问题本质：</strong>许多血管弹性下降、阻力升高的问题，视频将其归因于血管壁受损后「电荷分离 / 磁悬浮效应」减弱，并引用鲍林观点称之为「慢性坏血病」。</li>
+          <li><strong>结构基础：</strong>血管壁的主要结构成分是<strong>胶原蛋白（Collagen）</strong>，而身体合成胶原蛋白的必需辅因子是<strong>维生素 C</strong>。</li>
+          <li><strong>视频行动建议：</strong>补充足量的<strong>维生素 C</strong> 与<strong>胶原蛋白</strong>，先修复「磁悬浮轨道」，降低血液流动的物理摩擦阻力。</li>
+        </ul>
+        <figure class="pillar-fig">
+          <div class="media-box">
+            <img src="./images/01_img.jpg" alt="磁悬浮血流蓝图" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="img-fallback">待放入 Google Flow 图 02<code>02_maglev_vessel.jpg</code></div>
+          </div>
+          <figcaption><strong>图 02 · 精密工程蓝图风</strong>：视频所提「结构化水 + 电荷斥力磁悬浮血流」示意</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Panel 2 -->
+    <div class="panel" id="tab-1">
+      <div class="panel-grid">
+        <ul class="pillar-list">
+          <li><strong>反转认知：</strong>视频强调二氧化碳（CO₂）不只是代谢废气，而是体内最强大的<strong>天然血管扩张剂之一</strong>。</li>
+          <li><strong>作用机制：</strong>代谢旺盛、能量充沛时产生的 CO₂ 溶解在血液中，可放松血管平滑肌、增大血管直径、降低血压，并促进氧气从血红蛋白更高效地释放给细胞。</li>
+          <li><strong>体检自查参考：</strong>视频建议翻看体检报告里的<strong>「二氧化碳结合力」</strong>——若低于 <code>24</code> 甚至 <code>22</code>，提示代谢偏低（甲减人群尤易出现）。</li>
+          <li><strong>视频行动建议：</strong>上集提到的<strong>袋式呼吸法</strong>，并适当补充<strong>苯磷硫胺（Benfotiamine）</strong>、<strong>小苏打水</strong>、<strong>碳酸饮料</strong>来提高体内 CO₂。</li>
+        </ul>
+        <figure class="pillar-fig">
+          <div class="media-box">
+            <img src="./images/02_img.jpg" alt="CO2舒张血管平滑肌" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="img-fallback">待放入 Google Flow 图 03<code>03_co2_vasodilation.jpg</code></div>
+          </div>
+          <figcaption><strong>图 03 · 日系科学绘本水彩风</strong>：线粒体能量代谢与 CO₂ 舒张血管平滑肌</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Panel 3 -->
+    <div class="panel" id="tab-2">
+      <div class="panel-grid">
+        <ul class="pillar-list">
+          <li><strong>恶性循环链路：</strong>甲状腺功能偏低 → 细胞能量不足 → 启动压力系统分泌<strong>醛固酮（Aldosterone）</strong> → 促炎伤血管内皮 → 肾脏拼命<strong>锁钠、排钾排镁</strong> → 缺镁引发血管痉挛收缩、血压飙升。</li>
+          <li><strong>为何半夜/凌晨易出事：</strong>夜间肝糖原耗尽、出现低血糖能量危机时，压力激素飙升引发血管收缩，因此视频借此解释为何心梗/脑出血多发于夜间凌晨。</li>
+          <li><strong>甲状腺检查提示：</strong>不要只看「是否在正常范围内」，若本身有高血压且指标贴近正常值<strong>中下水平</strong>，值得关注是否偏低。</li>
+          <li><strong>视频行动建议：</strong>① <strong>不盲目极端控盐</strong>（按口味适量吃盐以抑制醛固酮）；② <strong>补充足量钾与镁</strong>；③ <strong>避免过度低碳饮食</strong>；④ 夜间血压偏高者睡前可喝<strong>加一点盐和糖的热牛奶或吃点蜂蜜</strong>稳定夜间血糖。</li>
+        </ul>
+        <figure class="pillar-fig">
+          <div class="media-box">
+            <img src="./images/03_img.jpg" alt="甲状腺与醛固酮平衡" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="img-fallback">待放入 Google Flow 图 04<code>04_hormone_balance.jpg</code></div>
+          </div>
+          <figcaption><strong>图 04 · 复古医疗信息图风</strong>：甲状腺 → 醛固酮 → 钾/镁/钠与夜间血糖稳定曲线</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- Panel 4 -->
+    <div class="panel" id="tab-3">
+      <div class="panel-grid">
+        <ul class="pillar-list">
+          <li><strong>易氧化的植物种子油：</strong>视频批评大豆油、玉米油等多不饱和脂肪酸在体内极不稳定，易像铁生锈一样氧化产生自由基，损伤血管内皮，被免疫细胞吞噬堆积形成斑块。</li>
+          <li><strong>视频推荐替代油脂：</strong>换成<strong>橄榄油、山茶油、黄油、椰子油</strong>（甚至猪牛羊油），并建议每天补充<strong>全谱维生素 E</strong> 对抗体内已储存的不稳定脂肪氧化损伤。</li>
+          <li><strong>肠漏与内毒素：</strong>若肠道屏障受损（「肠漏」），细菌<strong>内毒素</strong>会渗入血液触发全身炎症、攻击血管内皮并加剧收缩。视频预告胃肠道修复会单独再出新片。</li>
+        </ul>
+        <figure class="pillar-fig">
+          <div class="media-box">
+            <img src="./images/04_img.jpg" alt="稳定油脂与肠道屏障" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="img-fallback">待放入 Google Flow 图 05<code>05_oils_gut_barrier.jpg</code></div>
+          </div>
+          <figcaption><strong>图 05 · 现代杂志静物摄影风</strong>：稳定油脂 vs 易氧化种子油与肠道屏障健康示意</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAINSTREAM MEDICAL CHECK -->
+  <section class="section safety">
+    <h2><span class="dot"></span>主流医学核对 &amp; 个人控压安全提示（必看）</h2>
+    <p style="font-size:14px;color:#fef3c7">
+      此视频属于典型的<strong>「生物能量 / 另类代谢派」科普风格</strong>（观点犀利、思路有趣），但其中不少建议与现代循证高血压指南存在明显分歧。结合你目前的<strong>实测晨起舒张压（90–106 mmHg）</strong>与<strong>素食 + 16:8 + 规律跑步</strong>习惯，以下为客观对照：
+    </p>
+    <table>
+      <tr><th>视频观点</th><th>评价</th><th>循证医学 / 个人实操建议</th></tr>
+      <tr>
+        <td>多吃钾、镁、深绿叶菜与天然食物</td>
+        <td><span class="tag t-ok">✅ 一致支持</span></td>
+        <td>完全符合 DASH 控压饮食；你的素食路线尤其适合通过菠菜/菜心/豆腐/燕麦/坚果补钾补镁。</td>
+      </tr>
+      <tr>
+        <td>关注甲状腺功能、避免长期过度节食/脱水</td>
+        <td><span class="tag t-ok">✅ 合理</span></td>
+        <td>定期体检看 TSH/FT4 确实有价值；跑步日也不建议空腹过久导致皮质醇偏高。</td>
+      </tr>
+      <tr>
+        <td>适量吃盐以抑制醛固酮</td>
+        <td><span class="tag t-warn">⚠️ 因人而异</span></td>
+        <td>对低钠/出汗极多者避免极端无盐；但多数高血压人群<strong>高钠仍会直接推高舒张压</strong>，不建议刻意加盐。</td>
+      </tr>
+      <tr>
+        <td>换黄油/椰子油/猪牛羊油、戒植物油</td>
+        <td><span class="tag t-warn">⚠️ 争议较大</span></td>
+        <td><strong>橄榄油/山茶油</strong>公认友好；但大量饱和脂肪（黄油/猪油/椰子油）可能升高 LDL 胆固醇，心血管风险人群需慎重。</td>
+      </tr>
+      <tr>
+        <td>喝小苏打水、碳酸饮料、睡前喝加盐糖热牛奶</td>
+        <td><span class="tag t-risk">❌ 谨慎勿照搬</span></td>
+        <td>小苏打含钠量极高，碳酸含糖饮料易推高血糖体重与血压，睡前加盐糖也不利于控压。</td>
+      </tr>
+      <tr>
+        <td>「高血压不是病 / 别光吃降压药」</td>
+        <td><span class="tag t-risk">❌ 高风险误导</span></td>
+        <td>长期高血压确实会损伤心脑肾；<strong>生活方式与运动不能擅自替代医生处方药</strong>，任何调整请先咨询医生。</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- VERBATIM TRANSCRIPT -->
+  <section class="section">
+    <h2><span class="dot"></span>完整带时间戳逐字原稿（已另存 逐字原稿.txt）</h2>
+    <details>
+      <summary>📜 点击展开 / 收起全部 8 分 49 秒逐字原稿</summary>
+      <div class="transcript"><span class="ts">[00:01]</span> 上一个关于高血压的视频超过了200万播放，今天的视频是下集，没有看上集的，建议去我的主页补个课。
+<span class="ts">[00:09]</span> 首先我们希望达成一个共识，高血压不是一种孤立的疾病，它是身体在能量不足或者应激状态下面，为了“活命”而做出的一种代偿反应。什么叫代偿？就像你家里水压不够，水龙头不出水，你必须加一个增压泵一样。当你的细胞缺氧缺营养，无法产生足够的能量时，身体只能被迫升高血压，加快运输速度，把仅有的资源硬塞给细胞。所以如果你只想着怎么去把指标降下来，而不去解决能量不足的问题，那就是在拆除家里的警报器。
+<span class="ts">[00:40]</span> 那么今天这个视频就是教大家从能量的角度，尝试带你打破高血压的恶性循环。为什么我一直在强调，身体的能量水平才是最终影响血压的根本原因？这个和传统医学的观点实际上不一样。目前最主流的针对血压方面的观点是：心脏是一个泵，将血液泵送到全身，血压就是血液在动脉中间流动遭受的反作用力。医生受到的所有的教育都是这样的，认为心脏负责向所有的组织供血。但从基础物理学的角度来看，心脏其实无法完成这么大的工作量——如果把人身上所有的血管连成一条线，长度约为9万公里，可以绕地球两圈，一个只有400多克的心脏，不可能单独泵血到整个系统。
+<span class="ts">[01:23]</span> 那么有一些新的研究发现，心脏一个重要的作用就是给血液“充电”。心脏独特的形状和结构会让血液形成涡流，这种涡流促使血液中的水分转化为结构化水。结构化水有序地排列在血管壁内侧，形成特有的电荷保护层。由于血液中的细胞表面也带有相同的电荷，根据同性相斥的原理，血管壁与血液之间形成了一种强大的静电斥力。那么这种斥力让血液和血管壁保持微小的距离，从而实现顺畅的流动，就像磁悬浮列车利用磁力排斥悬浮在轨道上面滑行一样，极大地降低了摩擦阻力。
+<span class="ts">[02:02]</span> 那么在这种机制下面，心脏不仅像液压泵一样地推动血液，更负责给血液充电，而每一段血管壁利用电荷斥力辅助血液向前推进，共同完成了全身的血液循环。所以很多有血压问题的人，通常和血管壁受损以后无法产生电荷分离有关，那么这种磁悬浮的效应就消失了，阻力变大，血压自然就高了。
+<span class="ts">[02:25]</span> 那怎么修复血管壁？诺贝尔奖得主鲍林早就说过，血管壁的主要成分是胶原蛋白，而合成胶原蛋白必须要有维生素C。那么很多人的血管问题本质上是慢性坏血病，所以补充足量的维生素C和胶原蛋白，修复“磁悬浮轨道”，是解决物理阻力的第一步，最终有利于血压问题。
+<span class="ts">[02:46]</span> 第二点，血压高通常和身体能量低下导致的更低水平的二氧化碳有关。我们从小会被教育吸入氧气、呼出二氧化碳，认为二氧化碳是代谢废物。事实上，二氧化碳是体内最强大的天然血管扩张剂之一。当我们的细胞新陈代谢旺盛、能量充沛的时候，会产生足量的二氧化碳。那么这些二氧化碳溶解在血液中间，能够放松血管的平滑肌，显著地增加血管的直径，从而降低血压。更奇妙的是，它还能够促进氧气从血红蛋白上面更有效地释放到组织细胞中间。因此呢，一个健康代谢的状态，意味着更多的二氧化碳、更舒张的血管，以及细胞能够获得更高效的氧气利用。细胞氧合不足的时候，身体也会提升血压作为补偿机制。
+<span class="ts">[03:34]</span> 补充说明一下，很多甲状腺功能减退的人最容易出现二氧化碳不足，那么这个时候血压升高就不足为奇了。大家可以去翻看自己的体检报告，看看“二氧化碳结合力”这一项，如果低于24甚至22，说明你的代谢已经很差了。那么怎么去提升二氧化碳呢？除了上一集视频中间教大家的袋式呼吸法，每天适当地去补充苯磷硫胺、小苏打水、碳酸饮料，都是去提升体内二氧化碳水平的好方法。
+<span class="ts">[04:02]</span> 第三点，血压高通常还和甲状腺功能减退有关。当甲状腺功能减退、能量生产水平降低，身体觉得“我们要破产了”，那么就会去启动压力系统，分泌大量的压力激素，特别是醛固酮，来弥补能量生产的不足。醛固酮这个东西很坏，它是一种强效的促炎介质，它会激活我们体内的炎症通路，导致血管内皮损伤，让血管壁变厚、变硬。同时它还会命令肾脏拼命地去锁住钠，强制地排出钾和镁。镁是血管平滑肌放松的关键矿物质，缺镁就会导致血管持续地痉挛收缩，直接推高血压。
+<span class="ts">[04:39]</span> 这个也解释了为什么很多心梗、脑溢血多发生在半夜或者凌晨——因为夜间肝糖原耗尽，身体会陷入低血糖的能量危机，压力激素飙升导致血管收缩。所以要解决这个问题，不是光吃降压药，而是要告诉身体“我们能量很充足，不需要启动压力系统”。
+<span class="ts">[04:55]</span> ……（不要因为控盐导致身体缺钠，从而诱发）疯狂地分泌肾素和醛固酮来锁住体内的钠。所以根据自己的口味，适量地去吃盐，当钠摄入充足的时候，醛固酮的分泌会被自然地抑制。
+<span class="ts">[05:17]</span> 其次，优化甲状腺功能。甲状腺激素能够提高细胞产生能量的能力，维持线粒体的健康。甲减患者通常伴有高醛固酮，因为身体流失盐分过快，需要醛固酮来代偿。所以去做一个甲状腺功能检查非常有必要。并不是说你的甲状腺指标在标准范围内就代表正常——如果你本身高血压，同时呢检查指标又处于标准值的中下水平，那么实际上就可能是因为它引发的压力激素升高，进而导致血压升高的一个重要原因。
+<span class="ts">[05:48]</span> 第三个建议，就是补充足量的钾和镁。虽然醛固酮排钾，但高钾饮食可以直接抑制肾素的分泌，从而降低醛固酮；镁呢则能够对抗醛固酮引起的血管收缩。当然，身体的高压力激素还有很多来源，那么最常见的就是饮食不合理、过度控制碳水，特别是前几年流行的低碳饮食。如果燃料不够，低血糖会触发身体的“战斗或者逃跑”的反应，释放肾上腺素和皮质醇，进而激活醛固酮系统。我反而会建议一些晚上有血压问题的人，在睡觉前加餐，比如说喝一杯加了一点盐和糖的热牛奶，或者吃点蜂蜜，保证夜间的血糖稳定，抑制压力激素。
+<span class="ts">[06:28]</span> 最后，我们要聊聊吃进去的“毒”。几十年来，我们被告知要吃植物油、大豆油啊、玉米油，因为它们含有多不饱和脂肪酸。但实际上这些油在体内极不稳定，就像铁会生锈一样，它们会产生自由基，直接攻击我们的血管内皮。免疫细胞为了清理这些氧化垃圾，会把它吞噬后堆积在血管壁里面，那么这个也是斑块形成的一个重要原因。建议大家可以把家里的油换成橄榄油、山茶油、黄油、椰子油，甚至猪牛羊油这些更稳定的脂肪。同时每天可以去补充全谱的维生素E，来对抗身体在过去储存在体内的不稳定脂肪的氧化损伤。
+<span class="ts">[07:08]</span> 另外，肠道健康也很关键。我们常说“病从口入”，但很少有人会把肠道健康和远在天边的血压问题联系起来。那么如果肠道屏障受损，也就是“肠漏”，细菌的内毒素会渗漏进血液。那么这些内毒素是强大的炎症触发器，它们在全身循环，会直接攻击和损伤血管的内皮细胞，使其变得僵硬和功能失调。同时，它们还会激活免疫系统和应激反应，进一步加剧血管的炎症和收缩。那么这个机制呢，揭示了为何消化不良、肠道菌群失调的人群更容易出现高血压等代谢问题。它提醒我们，血管的健康始于一个健康的肠道。因为这又是一个大的话题，那么涉及到调整恢复胃肠道健康，等后面我单独再出视频分享吧。
+<span class="ts">[07:54]</span> 那么最后总结一下，如何从根源上解决高血压？今天的这个视频我实际上提供了一套系统的“能量复苏方案”：首先修复结构（维生素C + 胶原蛋白）；其次提升代谢（二氧化碳）；同时抑制压力激素（适量盐 + 睡前糖/蜂蜜 + 镁和钾）；最后拒绝毒素（戒掉植物种子油、保护肠道、维生素E）。高血压不是病，它是身体发出的求救信号。房子着火了，各位别光顾着去关警报器、去灭火，去给身体能量。我们下个视频再见。</div>
+    </details>
+  </section>
+
+</div>
+
+<script>
+function showTab(idx, btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-'+idx).classList.add('active');
+}
+</script>
+</body>
+</html>
