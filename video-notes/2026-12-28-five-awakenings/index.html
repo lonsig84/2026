@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>人一生要经历的5次开窍 · 敦煌琉璃互动笔记</title>
+<style>
+  :root {
+    --bg: #0a1b3d;
+    --card: #12264f;
+    --card-2: #183263;
+    --cinnabar: #e84a36;
+    --malachite: #18b88a;
+    --gold: #f5c04f;
+    --amber: #ff9d42;
+    --text: #fff9ef;
+    --muted: #c2cfe8;
+    --border: rgba(245, 192, 79, 0.25);
+    --font-scale: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 10% 8%, rgba(232, 74, 54, 0.20), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(24, 184, 138, 0.20), transparent 36%),
+      radial-gradient(circle at 50% 88%, rgba(245, 192, 79, 0.16), transparent 42%),
+      var(--bg);
+    color: var(--text); line-height: 1.8;
+    font-size: calc(16px * var(--font-scale));
+    min-height: 100vh; padding-bottom: 64px;
+  }
+  .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.08); z-index: 1000; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--cinnabar), var(--gold), var(--malachite)); }
+  .topbar {
+    position: sticky; top: 4px; z-index: 900; backdrop-filter: blur(14px);
+    background: rgba(10, 27, 61, 0.88); border-bottom: 1px solid var(--border); padding: 10px 16px;
+  }
+  .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand {
+    font-weight: 900; font-size: 0.96rem;
+    background: linear-gradient(90deg, var(--gold), var(--amber), var(--malachite));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: 0.2s ease;
+  }
+  .pill-btn:hover { transform: translateY(-1px); border-color: var(--gold); color: var(--gold); }
+  .pill-btn.primary { background: linear-gradient(135deg, var(--cinnabar), var(--amber)); border-color: transparent; color: #fff; font-weight: 800; }
+  .font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .font-group button { background: var(--card-2); color: var(--text); border: none; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 700; }
+  .font-group button.active { background: var(--gold); color: #2b1800; }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 0; }
+  .hero {
+    border-radius: 24px; overflow: hidden; border: 1px solid rgba(245, 192, 79, 0.5);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); margin-bottom: 24px; background: var(--card);
+  }
+  .hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .hero-body { padding: 24px 24px 26px; background: linear-gradient(180deg, rgba(18,38,79,0.96), rgba(10,27,61,0.99)); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge.cin { background: rgba(232,74,54,0.25); color: #ffc0b7; border: 1px solid rgba(232,74,54,0.55); }
+  .badge.gld { background: rgba(245,192,79,0.2); color: #ffe7a3; border: 1px solid rgba(245,192,79,0.5); }
+  .badge.mal { background: rgba(24,184,138,0.2); color: #96ffdd; border: 1px solid rgba(24,184,138,0.45); }
+  h1 {
+    font-size: clamp(1.72rem, 4.1vw, 2.5rem); line-height: 1.24; font-weight: 900; margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff6df, var(--gold), var(--malachite));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--gold); }
+  .meta-line a { color: #96ffdd; }
+
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 1.32rem; font-weight: 900; margin: 32px 0 14px; }
+  .sec-title .dot { width: 12px; height: 28px; border-radius: 6px; background: linear-gradient(180deg, var(--cinnabar), var(--gold), var(--malachite)); }
+
+  .quote-card {
+    background: linear-gradient(135deg, #1a3568, #0f2247);
+    border: 1px solid rgba(245, 192, 79, 0.45);
+    border-radius: 20px; padding: 24px 22px; text-align: center;
+  }
+  .quote-text { font-size: clamp(1.08rem, 2.2vw, 1.3rem); font-weight: 800; color: var(--gold); min-height: 3.1em; display: flex; align-items: center; justify-content: center; }
+  .quote-src { color: #96ffdd; font-size: 0.86rem; margin-top: 8px; font-weight: 700; }
+  .quote-controls { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 16px; }
+  @media (max-width: 720px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+  .tab-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 16px; padding: 11px 8px; cursor: pointer; font-weight: 800; transition: 0.2s ease;
+  }
+  .tab-btn .num { display: block; font-size: 0.72rem; opacity: 0.85; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--cinnabar), var(--amber));
+    color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(232,74,54,0.38);
+    transform: translateY(-2px);
+  }
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 42px rgba(0,0,0,0.4); }
+  .panel.active { display: block; }
+  .panel img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .panel-body { padding: 22px 22px 24px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .panel-head h3 { font-size: 1.4rem; font-weight: 900; color: var(--gold); }
+  .panel-time { font-size: 0.84rem; color: #96ffdd; font-weight: 700; }
+  .motto {
+    margin-top: 12px; padding: 12px 16px; border-radius: 12px;
+    background: rgba(24, 184, 138, 0.14); border-left: 4px solid var(--malachite);
+    color: #b7ffea; font-weight: 700;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: var(--card-2); color: var(--gold); }
+
+  .checklist { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 6px; border-bottom: 1px dashed rgba(255,255,255,0.12); cursor: pointer; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { width: 19px; height: 19px; margin-top: 4px; accent-color: var(--malachite); cursor: pointer; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  .check-stat { font-size: 0.88rem; color: var(--gold); font-weight: 700; margin-top: 8px; }
+
+  .quiz-box { background: var(--card); border: 1px solid rgba(24, 184, 138, 0.4); border-radius: 22px; padding: 20px 22px; }
+  .q-item { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .q-item:last-of-type { border-bottom: none; }
+  .q-title { font-weight: 800; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    text-align: left; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 0.92rem;
+  }
+  .q-opt.selected { background: rgba(245,192,79,0.2); border-color: var(--gold); color: #ffeab3; font-weight: 700; }
+  .quiz-result { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(24,184,138,0.16); border: 1px solid var(--malachite); display: none; }
+
+  .transcript-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .search-input { flex: 1 1 220px; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; outline: none; }
+  .transcript-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; max-height: 440px; overflow-y: auto; }
+  .transcript-wrap.collapsed { display: none; }
+  .tr-line { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 8px 4px; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 0.92rem; }
+  .tr-ts { color: var(--amber); font-weight: 800; font-variant-numeric: tabular-nums; }
+  mark { background: var(--gold); color: #2b1800; border-radius: 4px; padding: 0 3px; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tag { font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #96ffdd; border: 1px solid var(--border); }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--gold); color: #2b1800; font-weight: 800;
+    padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">✦ 人生 5 次开窍 · 敦煌琉璃版</div>
+    <div class="top-actions">
+      <a class="pill-btn primary" href="https://www.facebook.com/share/v/1JwrF9yXbi/" target="_blank" rel="noopener">↗ Facebook 原视频</a>
+      <a class="pill-btn" href="#stages">五层开窍</a>
+      <a class="pill-btn" href="#table">对照表</a>
+      <a class="pill-btn" href="#quiz">自测</a>
+      <a class="pill-btn" href="#transcript">逐字原稿</a>
+      <div class="font-group">
+        <button onclick="setFont(0.92, this)">A-</button>
+        <button onclick="setFont(1, this)" class="active">A</button>
+        <button onclick="setFont(1.12, this)">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <img src="./images/05_huigui.jpg" alt="回归：看破之后仍热气腾腾地生活" />
+    <div class="hero-body">
+      <div class="badges">
+        <span class="badge cin">人生感悟 · 觉醒</span>
+        <span class="badge gld">敦煌琉璃壁画撞色风</span>
+        <span class="badge mal">07:00 · 完整校对稿</span>
+      </div>
+      <h1>《人一生要经历的 5 次开窍》</h1>
+      <p class="hero-sub">祛魅、忘情、归己、泯生、回归 —— 第二次最痛，第四次最难，第五次最容易走偏。</p>
+      <div class="meta-line">
+        <span>🎬 UP主：娛樂天下</span>
+        <span>📅 归档：2026-12-28</span>
+        <span>🔗 <a href="https://www.facebook.com/share/v/1JwrF9yXbi/" target="_blank" rel="noopener">点击直达原视频</a></span>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec-title"><span class="dot"></span>核心金句轮播</h2>
+  <section class="quote-card">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-src" id="quoteSrc"></div>
+    <div class="quote-controls">
+      <button class="pill-btn" onclick="prevQuote()">← 上一句</button>
+      <button class="pill-btn primary" onclick="copyQuote()">复制金句</button>
+      <button class="pill-btn" onclick="nextQuote()">下一句 →</button>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="stages"><span class="dot"></span>五层开窍 · 图文详解</h2>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('s1', this)"><span class="num">01 · 00:00</span>祛魅</button>
+    <button class="tab-btn" onclick="switchTab('s2', this)"><span class="num">02 · 最痛</span>忘情</button>
+    <button class="tab-btn" onclick="switchTab('s3', this)"><span class="num">03 · 02:45</span>归己</button>
+    <button class="tab-btn" onclick="switchTab('s4', this)"><span class="num">04 · 最难</span>泯生</button>
+    <button class="tab-btn" onclick="switchTab('s5', this)"><span class="num">05 · 回归</span>回归</button>
+  </div>
+
+  <article class="panel active" id="panel-s1">
+    <img src="./images/01_qumei.jpg" alt="第一次开窍：祛魅" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>一、祛魅 —— 放下权威神坛幻觉</h3><span class="panel-time">⏱ 00:00 – 01:41</span></div>
+      <p>身份只能增加一句话的分量，不能增加它的正确率。孟子云：<strong>「尽信书，则不如无书」</strong>。真正的祛魅不是把仰望换成轻蔑，而是既看得见别人的长处，也看得见他的边界。</p>
+      <div class="motto">人与人拉开差距的，不是谁永远正确，而是谁更早发现自己错了并愿意修正。</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-s2">
+    <img src="./images/02_wangqing.jpg" alt="第二次开窍：忘情" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>二、忘情（最痛）—— 忘掉感情里的「执」</h3><span class="panel-time">⏱ 01:41 – 02:45</span></div>
+      <p>庄子说<strong>「相濡以沫，不如相忘于江湖」</strong>。忘情不是无情，而是把两件事分开：别人爱不爱你决定关系能否继续，却决定不了你值不值得被爱。</p>
+      <div class="motto">学会在爱里保留自己：情来时不躲，情尽时不困。</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-s3">
+    <img src="./images/03_guiji.jpg" alt="第三次开窍：归己" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>三、归己 —— 摆脱人群的默认进度条</h3><span class="panel-time">⏱ 02:45 – 04:01</span></div>
+      <p>比较最厉害的地方是<strong>篡改你的欲望</strong>。陶渊明写下<strong>「归去来兮，田园将芜胡不归」</strong>——当一条被众人认可的路与内心长期冲突，走得再远也未必是在靠近自己。</p>
+      <div class="motto">外面的声音听得见，但不会每听见一次，就立刻修改自己的人生。</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-s4">
+    <img src="./images/04_minsheng.jpg" alt="第四次开窍：泯生" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>四、泯生（最难）—— 松开身份与评价外壳</h3><span class="panel-time">⏱ 04:01 – 05:09</span></div>
+      <p>《庄子·齐物论》开篇云：<strong>「今者吾丧我」</strong>。职位、财富、学历只是人生的一部分；一次失败从「这件事没做好」变成「我这个人不行」，才是真正困住人的地方。</p>
+      <div class="motto">你可以认真做好每一个角色，却不必把任何一个角色当成自己的全部。</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-s5">
+    <img src="./images/05_huigui.jpg" alt="第五次开窍：回归" />
+    <div class="panel-body">
+      <div class="panel-head"><h3>五、回归（最易走偏）—— 看破后仍认真生活</h3><span class="panel-time">⏱ 05:09 – 07:00</span></div>
+      <p>把冷漠当通透，不过是从一种执念走进另一种执念。真正的回归非常具体：<strong>名利可以看淡但身体不能透支，结果可以不执着但过程不能敷衍，关系未必永恒但眼前人值得珍惜。</strong></p>
+      <div class="motto">祛魅之后仍然尊重，忘情之后依然敢爱，归己之后仍能与人同行，泯生之后依然认真生活。</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title" id="table"><span class="dot"></span>五层开窍对照表</h2>
+  <table>
+    <thead><tr><th>层次</th><th>关键词</th><th>放下什么</th><th>留下什么</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. 祛魅</strong></td><td>祛除光环</td><td>权威一定对的幻觉</td><td>独立判断 + 依然尊重</td></tr>
+      <tr><td><strong>2. 忘情（最痛）</strong></td><td>相忘江湖</td><td>感情里的「执」</td><td>自我价值 + 依然敢爱</td></tr>
+      <tr><td><strong>3. 归己</strong></td><td>建立尺度</td><td>众人默认的人生进度</td><td>真实欲望 + 与人同行</td></tr>
+      <tr><td><strong>4. 泯生（最难）</strong></td><td>今者吾丧我</td><td>身份标签与评价外壳</td><td>角色清醒 + 接纳变化</td></tr>
+      <tr><td><strong>5. 回归（易走偏）</strong></td><td>把日子过具体</td><td>冷漠与虚无的错觉</td><td>认真投入当下每件事</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="dot"></span>每日「开窍」自省打卡</h2>
+  <section class="checklist" id="checklist">
+    <label class="check-item"><input type="checkbox" data-key="a1" /><span><strong>祛魅：</strong>听建议时先判断逻辑对错，不盲信头衔。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="a2" /><span><strong>忘情：</strong>把「对方态度」和「我的价值」分开看待。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="a3" /><span><strong>归己：</strong>发现自己在嫉妒/焦虑时，问一句：这是我真想要的吗？</span></label>
+    <label class="check-item"><input type="checkbox" data-key="a4" /><span><strong>泯生：</strong>把「我这个人不行」改成「这件事还有改进空间」。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="a5" /><span><strong>回归：</strong>今天好好吃饭、照顾身体、珍惜眼前人。</span></label>
+    <div class="check-stat" id="checkStat">今日自省进度：0 / 5</div>
+  </section>
+
+  <h2 class="sec-title" id="quiz"><span class="dot"></span>5 题自测：你目前在哪一层开窍？</h2>
+  <section class="quiz-box">
+    <div class="q-item" data-q="0">
+      <div class="q-title">1. 面对很厉害的专家/领导提出不同意见时，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">觉得他位高权重肯定是对的</button>
+        <button class="q-opt" data-score="1">听其长处也保留自己的核实与判断</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="1">
+      <div class="q-title">2. 一段重要关系降温或结束时，你最常想？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">一定是自己不够好才失败</button>
+        <button class="q-opt" data-score="1">只是不能同行，不否定自己值得被爱</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="2">
+      <div class="q-title">3. 看到同龄人晒升职、买房或旅行，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">立刻焦虑，觉得自己也必须追上</button>
+        <button class="q-opt" data-score="1">分辨这是别人的赛道还是自己真想要的</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="3">
+      <div class="q-title">4. 当一件事彻底做砸了，你会怎么定义？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">觉得自己整个人都很失败</button>
+        <button class="q-opt" data-score="1">只是某个阶段的一件事没做好</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="4">
+      <div class="q-title">5. 看清世界不完美、很多事未必有回报后，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">觉得没意思、算了摆烂吧</button>
+        <button class="q-opt" data-score="1">依然照顾好身体、认真把手头的事做好</button>
+      </div>
+    </div>
+    <button class="pill-btn primary" onclick="calcQuiz()">查看我的觉醒阶段</button>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+
+  <h2 class="sec-title" id="transcript"><span class="dot"></span>校对版完整逐字原稿（00:00 – 07:00）</h2>
+  <div class="transcript-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索关键词（如：孟子、庄子、陶渊明、回归）" oninput="renderTranscript()" />
+    <button class="pill-btn primary" id="toggleTrBtn" onclick="toggleTranscript()">折叠原稿</button>
+  </div>
+  <div class="transcript-wrap" id="transcriptWrap"></div>
+
+  <div class="tags-row">
+    <span class="tag">#人生感悟</span>
+    <span class="tag">#心理成长</span>
+    <span class="tag">#庄子</span>
+    <span class="tag">#觉醒</span>
+    <span class="tag">#视频笔记</span>
+    <span class="tag">#2026</span>
+  </div>
+</main>
+<div class="toast" id="toast">已复制到剪贴板</div>
+<script>
+  const quotes = [
+    { text: "身份只能增加一句话的分量，不能增加它的正确率。", src: "一、祛魅 · 00:56" },
+    { text: "别人爱不爱你决定关系能不能继续，却决定不了你值不值得被爱。", src: "二、忘情 · 02:24" },
+    { text: "比较最厉害的地方不是让你羡慕别人，而是会慢慢篡改你的欲望。", src: "三、归己 · 03:16" },
+    { text: "你可以认真做好每一个角色，却不必把任何一个角色当成自己的全部。", src: "四、泯生 · 05:04" },
+    { text: "祛魅之后仍然尊重，忘情之后依然敢爱，归己之后仍能与人同行，泯生之后依然认真生活。", src: "五、回归 · 06:44" }
+  ];
+  let qIdx = 0;
+  function showQuote() {
+    document.getElementById('quoteText').textContent = '“' + quotes[qIdx].text + '”';
+    document.getElementById('quoteSrc').textContent = '—— ' + quotes[qIdx].src + '（' + (qIdx+1) + '/' + quotes.length + '）';
+  }
+  function nextQuote() { qIdx = (qIdx + 1) % quotes.length; showQuote(); }
+  function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; showQuote(); }
+  function copyQuote() {
+    const txt = quotes[qIdx].text;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('已复制金句！'));
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1800);
+  }
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+  function setFont(scale, btn) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+    document.querySelectorAll('.font-group button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progressBar').style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100).toFixed(1) + '%';
+  });
+  const LS_KEY = 'five_awaken_check_v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) {}
+  function updateCheck() {
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    let done = 0;
+    boxes.forEach(b => {
+      const l = b.closest('.check-item');
+      if (b.checked) { done++; l.classList.add('done'); } else l.classList.remove('done');
+    });
+    document.getElementById('checkStat').textContent = '今日自省进度：' + done + ' / ' + boxes.length;
+  }
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(b => {
+    if (saved[b.dataset.key]) b.checked = true;
+    b.addEventListener('change', () => {
+      saved[b.dataset.key] = b.checked;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch (e) {}
+      updateCheck();
+    });
+  });
+  updateCheck();
+
+  const ans = {};
+  document.querySelectorAll('.q-item').forEach(item => {
+    const q = item.dataset.q;
+    item.querySelectorAll('.q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        item.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected'); ans[q] = Number(opt.dataset.score);
+      });
+    });
+  });
+  function calcQuiz() {
+    if (Object.keys(ans).length < 5) { toast('请先答完 5 题'); return; }
+    const s = Object.values(ans).reduce((a, b) => a + b, 0);
+    const box = document.getElementById('quizResult');
+    const msg = s >= 4 ? '🌟 已走在「回归」层（' + s + '/5）：懂了很多道理，仍愿意把日子过具体、过热腾腾！' : (s >= 2 ? '🌿 正在「归己 / 泯生」进阶（' + s + '/5）：你已看清不少幻觉，继续给自己多留一点松弛与空间。' : '💡 刚刚踏上「祛魅」起点（' + s + '/5）：不急，每早一点看清自己，就是最好的开窍。');
+    box.innerHTML = '<strong style="color:var(--gold);">' + msg + '</strong>';
+    box.style.display = 'block';
+  }
+
+  const trData = [{"ts": "00:00", "sec": "s1", "text": "人这一生大概要经历五次开窍：祛魅、忘情、归己、泯生、回归。第二次最痛，第四次最难，而第五次最容易走偏。接下来不妨看一看，你如今走到了哪一层。"}, {"ts": "00:10", "sec": "s1", "text": "第一次开窍，叫祛魅。人在年轻的时候，很容易把位置和正确画上等号。小时候相信老师，进入社会以后相信领导、专家和那些已经取得成绩的人，总觉得一个人站得越高，看得就越多，说出来的话自然也更接近答案。"}, {"ts": "00:24", "sec": "s1", "text": "可真正经历一些事情以后，你会发现位置可以带来经验，却无法消除一个人的局限；再厉害的人也只能站在自己的经历、利益和认知里看世界。很多时候，我们真正需要去掉的并不是对强者的尊重，而是那种「他比我厉害，所以他一定是对的」的幻觉。"}, {"ts": "00:42", "sec": "s1", "text": "孟子有句话叫「尽信书，则不如无书」。连被写进典籍里的话，孟子都提醒后人不要失去自己的判断，更何况现实中的某一个人。这句话真正值得记住的不是让你怀疑权威，而是别把权威当成思考的终点。"}, {"ts": "00:56", "sec": "s1", "text": "因为身份只能增加一句话的分量，不能增加它的正确率。所以祛魅以后一个人最大的变化并不是觉得谁都不过如此，而是终于能把「这个人很厉害」和「他说的一定对」分成两件事。"}, {"ts": "01:08", "sec": "s1", "text": "如果只是从盲目崇拜走向盲目否定，那仍然没有真正建立自己的判断，不过是把仰望换成了轻蔑。真正的祛魅，是既看得见别人的长处，也看得见他的边界；既愿意借别人的经验走路，也不会把自己的方向盘一并交出去。"}, {"ts": "01:23", "sec": "s1", "text": "所谓「世界是个巨大的草台班子」，并不是说没有高手，而是你终于发现那些曾被放在神坛上的人，也是在有限的信息里做决定，也会试错，也会推翻昨天的判断。人与人真正拉开差距的，往往不是谁永远正确，而是谁更早发现自己错了，也更愿意修正。"}, {"ts": "01:41", "sec": "s2", "text": "第二次开窍，叫忘情。忘情不是无情，而是忘掉感情里的那个「执」。庄子里有一句很有名的话：「相濡以沫，不如相忘于江湖。」很多人把它理解成留不住就干脆忘掉，可它真正提醒人的是：有些关系走到尽头以后，继续靠消耗彼此来维持，并不一定比放手更加深情。"}, {"ts": "02:01", "sec": "s2", "text": "而人真正难放下的往往也不只是那个人，可能是曾经投入的时间、一起设想过的未来、自己为这段关系改变过的部分，甚至是那个曾经被坚定选择、被认真爱过的自己。"}, {"ts": "02:13", "sec": "s2", "text": "所以一段关系发生改变以后，人最容易动摇的其实不是感情，而是自己的价值。你会反复想：是不是哪里不够好？是不是再做得好一点，事情就不会走到今天？"}, {"ts": "02:24", "sec": "s2", "text": "可真正成熟的忘情，就是慢慢把两件事分开：别人爱不爱你，决定的是一段关系能不能继续，却决定不了你值不值得被爱；一段感情有没有结果，说明的是两个人能不能同行，却不能证明其中谁的人生失败了。"}, {"ts": "02:38", "sec": "s2", "text": "这就是为什么第二次开窍最痛。它不是让你从此不再爱，而是让你学会在爱里保留自己：情来时不躲，情尽时不困。"}, {"ts": "02:45", "sec": "s3", "text": "第三次开窍，叫归己。这一次要摆脱的不是某一个具体的人，而是人群对你的塑形。人群里总有一套默认的人生进度：什么时候应该稳定、买房、升职、成家。置身其中久了，你很容易把众人认可的生活误认为自己真正想要的生活。"}, {"ts": "03:02", "sec": "s3", "text": "很多人的焦虑也真正从这里开始。原本觉得自己不错，看到别人走得更快心里立刻失衡；原本没那么想要某件东西，看到别人拥有以后忽然觉得自己也不能没有。比较最厉害的地方不是让你羡慕别人，而是它会慢慢篡改你的欲望，久了你甚至分不清是真的想要，还是仅仅害怕落在人后。"}, {"ts": "03:25", "sec": "s3", "text": "陶渊明辞去彭泽县令以后写下「归去来兮，田园将芜胡不归」。真正值得看的不是辞官回家，而是他终于意识到：一条被所有人认可的路，如果与自己的内心长期冲突，走得再远也未必是在靠近自己。"}, {"ts": "03:40", "sec": "s3", "text": "所以归己并不是任性，也不是把不合群当成清醒；它只是重新分辨哪些东西是你真正愿意用几年甚至十几年去交换的，哪些选择就算成功也不过是为了换取旁人的羡慕。一旦分开，才真正有了自己的尺度：外面的声音听得见，但不会每听见一次就立刻修改自己的人生。"}, {"ts": "04:01", "sec": "s4", "text": "第四次开窍，叫泯生。《庄子·齐物论》开篇有一句很重要的话：「今者吾丧我。」这里的「丧我」不是否定自己或失去自我，而是放下那个被身份、得失和评价层层包裹起来的我。"}, {"ts": "04:16", "sec": "s4", "text": "职位、财富、学历、能力、关系，这些原本都只是人生的一部分，可当一个人在某个位置上待太久，就很容易把它误认为自己本身。于是职位一变就觉得价值没了，关系一散就觉得生活失去意义，一次失败也迅速从「这件事没做好」变成「我这个人不行」。"}, {"ts": "04:35", "sec": "s4", "text": "这时候真正困住人的，不是失去了什么，而是失去这些以后不知道自己是谁。这也是为什么第四次最难：第一次放下对权威的仰望，第二次放下对关系的依附，第三次放下别人规定的人生，第四次轮到松开那个辛苦建立了很多年的自己。"}, {"ts": "04:54", "sec": "s4", "text": "你开始承认过去的自己会过去，现在的自己也会改变；一个阶段的成功不必变成终身的身份，一次失败也没资格定义你余下的人生。你可以认真做好每一个角色，却不必把任何一个角色当成自己的全部。"}, {"ts": "05:09", "sec": "s5", "text": "第五次开窍，叫回归。一个人看懂的越多，越容易产生一种错觉：既然权威并不全知、感情终究会变化、很多欲望来自比较、连自我都不断改变，那还有什么值得认真？这就是第五次最容易走偏的地方。"}, {"ts": "05:21", "sec": "s5", "text": "看破一件事并不难，难的是看破以后仍然愿意重新投入生活。有些人把冷漠当成通透，把不在乎当成自由，把什么都无所谓当成境界；可如果所谓的清醒只是让你越来越无法感受生活，那只是从一种执念走进了另一种执念。"}, {"ts": "05:40", "sec": "s5", "text": "真正的回归反而非常具体：知道身体终究会衰老，所以更愿意照顾它；知道关系未必永远，所以相处时少一些敷衍；明白很多努力未必都有回报，手里的事情还是认真完成；也懂聚散本是寻常，不因此提前退出每一次相逢。"}, {"ts": "05:59", "sec": "s5", "text": "前面四次开窍并不是为了让你什么都不要，而是让你终于知道什么东西值得认真。名利可以看淡，但身体不能透支；结果可以不执着，但过程不能敷衍；关系未必永恒，但眼前的人仍然值得珍惜。"}, {"ts": "06:13", "sec": "s5", "text": "所谓回归不是重新变回什么都不懂的人，而是懂了很多以后仍然愿意把日子过具体。这五次开窍从来不会严格按顺序发生：你可能不再迷信权威却困在关系里，找到自己又会某天羡慕别人，这都很正常。"}, {"ts": "06:35", "sec": "s5", "text": "所谓开窍从来不是从此不再迷惑，而是同样的事情再次发生时，你能更早一点看清，也能更快把自己带回来。祛魅之后仍然尊重，忘情之后依然敢爱，归己之后仍能与人同行，泯生之后依然认真生活。"}, {"ts": "06:52", "sec": "s5", "text": "最后所谓的回归，也不过是终于明白：很多事情终究留不住，但今天还在手里的东西，不必因此过得潦草。"}];
+  function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function toggleTranscript() {
+    const w = document.getElementById('transcriptWrap');
+    const b = document.getElementById('toggleTrBtn');
+    w.classList.toggle('collapsed');
+    b.textContent = w.classList.contains('collapsed') ? '展开原稿' : '折叠原稿';
+  }
+  function renderTranscript() {
+    const q = (document.getElementById('searchInput').value || '').trim();
+    const wrap = document.getElementById('transcriptWrap');
+    const rows = trData.filter(r => !q || r.text.includes(q));
+    wrap.innerHTML = rows.map(r => {
+      let t = escHtml(r.text);
+      if (q) {
+        const eq = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        t = t.replace(new RegExp(eq, 'g'), m => '<mark>' + m + '</mark>');
+      }
+      return '<div class="tr-line"><span class="tr-ts">' + r.ts + '</span><span>' + t + '</span></div>';
+    }).join('');
+  }
+  showQuote();
+  renderTranscript();
+</script>
+</body>
+</html>
