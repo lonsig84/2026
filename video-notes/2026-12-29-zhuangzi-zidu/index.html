@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>莊子：所有靠近，皆為自渡 · 浮世绘互动笔记</title>
+<style>
+  :root {
+    --bg: #0c1f33;
+    --card: #122a45;
+    --card-2: #18375a;
+    --crimson: #d94136;
+    --gold: #e8b85a;
+    --jade: #3eb59e;
+    --ivory: #f9f2e3;
+    --muted: #b8c9d9;
+    --border: rgba(232, 184, 90, 0.28);
+    --font-scale: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(217, 65, 54, 0.18), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(232, 184, 90, 0.16), transparent 36%),
+      radial-gradient(circle at 50% 88%, rgba(62, 181, 158, 0.14), transparent 42%),
+      var(--bg);
+    color: var(--ivory); line-height: 1.82;
+    font-size: calc(16px * var(--font-scale));
+    min-height: 100vh; padding-bottom: 64px;
+  }
+  .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.08); z-index: 1000; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--crimson), var(--gold), var(--jade)); }
+  .topbar {
+    position: sticky; top: 4px; z-index: 900; backdrop-filter: blur(14px);
+    background: rgba(12, 31, 51, 0.88); border-bottom: 1px solid var(--border); padding: 10px 16px;
+  }
+  .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand {
+    font-weight: 900; font-size: 0.96rem;
+    background: linear-gradient(90deg, var(--gold), var(--ivory), var(--jade));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card-2); color: var(--ivory); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: 0.2s ease;
+  }
+  .pill-btn:hover { transform: translateY(-1px); border-color: var(--gold); color: var(--gold); }
+  .pill-btn.primary { background: linear-gradient(135deg, var(--crimson), #b82d24); border-color: transparent; color: #fff; font-weight: 800; }
+  .font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .font-group button { background: var(--card-2); color: var(--ivory); border: none; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 700; }
+  .font-group button.active { background: var(--gold); color: #241600; }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 0; }
+  .hero {
+    border-radius: 24px; overflow: hidden; border: 1px solid rgba(232, 184, 90, 0.5);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); margin-bottom: 24px; background: var(--card);
+  }
+  .hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .hero-body { padding: 24px 24px 26px; background: linear-gradient(180deg, rgba(18,42,69,0.96), rgba(12,31,51,0.99)); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge.cri { background: rgba(217,65,54,0.24); color: #ffc2bc; border: 1px solid rgba(217,65,54,0.55); }
+  .badge.gld { background: rgba(232,184,90,0.2); color: #ffebb8; border: 1px solid rgba(232,184,90,0.5); }
+  .badge.jad { background: rgba(62,181,158,0.2); color: #a7ffec; border: 1px solid rgba(62,181,158,0.45); }
+  h1 {
+    font-size: clamp(1.7rem, 4.1vw, 2.45rem); line-height: 1.24; font-weight: 900; margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--ivory), var(--gold), var(--jade));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--gold); }
+  .meta-line a { color: #a7ffec; }
+
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 1.32rem; font-weight: 900; margin: 32px 0 14px; }
+  .sec-title .dot { width: 12px; height: 28px; border-radius: 6px; background: linear-gradient(180deg, var(--crimson), var(--gold), var(--jade)); }
+
+  .quote-card {
+    background: linear-gradient(135deg, #19375a, #10243d);
+    border: 1px solid rgba(232, 184, 90, 0.45);
+    border-radius: 20px; padding: 24px 22px; text-align: center;
+  }
+  .quote-text { font-size: clamp(1.08rem, 2.2vw, 1.3rem); font-weight: 800; color: var(--gold); min-height: 3.1em; display: flex; align-items: center; justify-content: center; }
+  .quote-src { color: var(--jade); font-size: 0.86rem; margin-top: 8px; font-weight: 700; }
+  .quote-controls { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  .story-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; overflow: hidden; margin-bottom: 22px;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.4);
+  }
+  .story-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .story-body { padding: 22px; }
+  .story-body h3 { font-size: 1.32rem; font-weight: 900; color: var(--gold); margin-bottom: 8px; }
+  .motto {
+    margin-top: 12px; padding: 12px 16px; border-radius: 12px;
+    background: rgba(62, 181, 158, 0.14); border-left: 4px solid var(--jade);
+    color: #c2fff1; font-weight: 700;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: var(--card-2); color: var(--gold); }
+
+  .checklist { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 6px; border-bottom: 1px dashed rgba(255,255,255,0.12); cursor: pointer; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { width: 19px; height: 19px; margin-top: 4px; accent-color: var(--jade); cursor: pointer; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  .check-stat { font-size: 0.88rem; color: var(--gold); font-weight: 700; margin-top: 8px; }
+
+  .quiz-box { background: var(--card); border: 1px solid rgba(62, 181, 158, 0.4); border-radius: 22px; padding: 20px 22px; }
+  .q-item { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .q-item:last-of-type { border-bottom: none; }
+  .q-title { font-weight: 800; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    background: var(--card-2); border: 1px solid var(--border); color: var(--ivory);
+    text-align: left; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 0.92rem;
+  }
+  .q-opt.selected { background: rgba(232,184,90,0.2); border-color: var(--gold); color: #ffebb8; font-weight: 700; }
+  .quiz-result { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(62,181,158,0.16); border: 1px solid var(--jade); display: none; }
+
+  .transcript-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .search-input { flex: 1 1 220px; background: var(--card-2); border: 1px solid var(--border); color: var(--ivory); border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; outline: none; }
+  .transcript-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; max-height: 440px; overflow-y: auto; }
+  .transcript-wrap.collapsed { display: none; }
+  .tr-line { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 8px 4px; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 0.92rem; }
+  .tr-ts { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+  mark { background: var(--gold); color: #241600; border-radius: 4px; padding: 0 3px; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tag { font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #a7ffec; border: 1px solid var(--border); }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--gold); color: #241600; font-weight: 800;
+    padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">✦ 莊子 · 所有靠近，皆為自渡</div>
+    <div class="top-actions">
+      <a class="pill-btn primary" href="https://www.facebook.com/share/v/1JgVnk1L1S/" target="_blank" rel="noopener">↗ Facebook 原视频</a>
+      <a class="pill-btn" href="#chapters">章节精读</a>
+      <a class="pill-btn" href="#quiz">自测</a>
+      <a class="pill-btn" href="#transcript">逐字原稿</a>
+      <div class="font-group">
+        <button onclick="setFont(0.92, this)">A-</button>
+        <button onclick="setFont(1, this)" class="active">A</button>
+        <button onclick="setFont(1.12, this)">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <img src="./images/01_cover.jpg" alt="物来则应物去不留" />
+    <div class="hero-body">
+      <div class="badges">
+        <span class="badge cri">庄子 · 人间清醒</span>
+        <span class="badge gld">浮世绘青金绯红浪潮风</span>
+        <span class="badge jad">09:20 · 完整校对稿</span>
+      </div>
+      <h1>《不必珍惜任何人，所有靠近，皆为自渡》</h1>
+      <p class="hero-sub">物来则应，物去不留；聚散随缘，心无挂碍 —— 别人的课题随缘旁观，自己的人生全力以赴。</p>
+      <div class="meta-line">
+        <span>🎬 UP主：樂慧芯gg</span>
+        <span>📅 归档：2026-12-29</span>
+        <span>🔗 <a href="https://www.facebook.com/share/v/1JgVnk1L1S/" target="_blank" rel="noopener">点击直达原视频</a></span>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec-title"><span class="dot"></span>核心金句轮播</h2>
+  <section class="quote-card">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-src" id="quoteSrc"></div>
+    <div class="quote-controls">
+      <button class="pill-btn" onclick="prevQuote()">← 上一句</button>
+      <button class="pill-btn primary" onclick="copyQuote()">复制金句</button>
+      <button class="pill-btn" onclick="nextQuote()">下一句 →</button>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="chapters"><span class="dot"></span>五大章节图文精读</h2>
+
+  <article class="story-card">
+    <img src="./images/02_truth.jpg" alt="所有靠近皆为自渡" />
+    <div class="story-body">
+      <h3>一、人间真相：三种靠近，皆是他人自渡（00:59 – 03:06）</h3>
+      <p>没有人无缘无故靠近你：<strong>情绪解药</strong>（倾听治愈焦虑）、<strong>价值跳板</strong>（靠谱助人晋升）、<strong>临时避风港</strong>（低谷取暖陪伴）。等对方课题完成，自然会转身离开。</p>
+      <div class="motto">你以为的双向奔赴，其实都是他人的单方面自渡。人间聚散不由人，只由需求定。</div>
+    </div>
+  </article>
+
+  <article class="story-card">
+    <img src="./images/03_flow.jpg" alt="人心流动" />
+    <div class="story-body">
+      <h3>二、庄子大智慧：人心本就是流动的（03:06 – 04:26）</h3>
+      <p>《庄子·大宗师》：「死生命也，聚散时也。」世间 <strong>99% 的人际关系都是阶段性陪跑</strong>；花开会落，潮起会退，无常才是人间常态。</p>
+      <div class="motto">当你不再执着、不再紧抓，心态瞬间松弛，心境瞬间自由。</div>
+    </div>
+  </article>
+
+  <article class="story-card">
+    <img src="./images/04_three_laws.jpg" alt="越真心越容易失去" />
+    <div class="story-body">
+      <h3>三、为何越真心越容易失去？（04:26 – 06:25）</h3>
+      <p>① <strong>真心变成理所当然</strong>（易得者不贵）；② <strong>关系都是阶段性匹配</strong>（认知错位自然渐行渐远）；③ <strong>过度执念消耗气场</strong>（困在过去耽误福气）。</p>
+      <div class="motto">执念生苦，强求生累，紧抓生失。万物无常，强求皆是苦。</div>
+    </div>
+  </article>
+
+  <article class="story-card">
+    <img src="./images/05_free.jpg" alt="心无挂碍渡己山海" />
+    <div class="story-body">
+      <h3>四 & 五、人生三件事与最高活法：心无挂碍（06:25 – 09:20）</h3>
+      <p><strong>人生三件事</strong>：别人的课题随缘旁观、自己的人生全力以赴、世间的聚散顺其自然。<strong>最高活法</strong>：对人不痴迷、对缘聚散随缘、对己自在随心。</p>
+      <div class="motto">凡是你不强留的，都会长久；凡是你不执念的，都会圆满；凡是你看淡的，皆无烦恼。</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title"><span class="dot"></span>三大关系处世速查表</h2>
+  <table>
+    <thead><tr><th>维度</th><th>处世准则</th><th>一句提醒</th></tr></thead>
+    <tbody>
+      <tr><td><strong>对人</strong></td><td>不痴迷、不依赖</td><td>淡淡相处，浅浅陪伴；情太深寿必损</td></tr>
+      <tr><td><strong>对缘</strong></td><td>聚散随缘、得失随意</td><td>该留的赶不走，该走的留不住</td></tr>
+      <tr><td><strong>对己</strong></td><td>放下执念、自在随心</td><td>心中无执念，眼底无遗憾，身上无牵绊</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="sec-title"><span class="dot"></span>每日「心无挂碍」自省打卡</h2>
+  <section class="checklist" id="checklist">
+    <label class="check-item"><input type="checkbox" data-key="z1" /><span>不强求留住已经渐行渐远的关系，坦然祝福。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="z2" /><span>别人冷淡时，不急着自我怀疑，先问是不是对方课题已变。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="z3" /><span>把 90% 的精力收回来，放在修好自己的心、走好自己的路。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="z4" /><span>允许一切发生，接受所有离开，睡前心无挂碍。</span></label>
+    <div class="check-stat" id="checkStat">今日自省进度：0 / 4</div>
+  </section>
+
+  <h2 class="sec-title" id="quiz"><span class="dot"></span>5 题自测：你的「聚散通透度」</h2>
+  <section class="quiz-box">
+    <div class="q-item" data-q="0">
+      <div class="q-title">1. 曾经天天联系的朋友突然变冷淡，你会？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">反复自责并拼命找话题讨好挽留</button>
+        <button class="q-opt" data-score="1">坦然接纳，各自完成各自的人生课题</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="1">
+      <div class="q-title">2. 视频提到「你以为的双向奔赴」，本质往往是什么？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">他人的单方面自渡与阶段性需求匹配</button>
+        <button class="q-opt" data-score="0">注定一生一世的永恒承诺</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="2">
+      <div class="q-title">3. 毫无底线地对一个人好，最容易换来什么？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">必定换来同等深情</button>
+        <button class="q-opt" data-score="1">易被当成理所当然，随意消耗</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="3">
+      <div class="q-title">4. 「人生三件事」正确的应对态度是？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">别人课题随缘旁观，自己人生全力以赴，聚散顺其自然</button>
+        <button class="q-opt" data-score="0">操心好每个人，留住每段缘分</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="4">
+      <div class="q-title">5. 你认为此生最重要的使命是？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">留住和讨好身边所有重要的人</button>
+        <button class="q-opt" data-score="1">渡自己、圆满自己、安顿好自己</button>
+      </div>
+    </div>
+    <button class="pill-btn primary" onclick="calcQuiz()">查看我的通透度</button>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+
+  <h2 class="sec-title" id="transcript"><span class="dot"></span>校对版完整逐字原稿（00:00 – 09:20）</h2>
+  <div class="transcript-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索关键词（如：自渡、避风港、阶段性、随缘）" oninput="renderTranscript()" />
+    <button class="pill-btn primary" id="toggleTrBtn" onclick="toggleTranscript()">折叠原稿</button>
+  </div>
+  <div class="transcript-wrap" id="transcriptWrap"></div>
+
+  <div class="tags-row">
+    <span class="tag">#庄子</span>
+    <span class="tag">#处世智慧</span>
+    <span class="tag">#人间清醒</span>
+    <span class="tag">#反内耗</span>
+    <span class="tag">#视频笔记</span>
+    <span class="tag">#自我成长</span>
+    <span class="tag">#2026</span>
+  </div>
+</main>
+<div class="toast" id="toast">已复制到剪贴板</div>
+<script>
+  const quotes = [
+    { text: "物来则应，物去不留；聚散随缘，心无挂碍。", src: "《庄子》核心心法" },
+    { text: "你以为的双向奔赴，其实都是他人的单方面自渡。", src: "一、人间真相 · 02:53" },
+    { text: "世间 99% 的人际关系都是阶段性陪跑。", src: "二、人心流动 · 03:45" },
+    { text: "别人的课题随缘旁观，自己的人生全力以赴，世间的聚散顺其自然。", src: "四、人生三件事 · 07:15" },
+    { text: "凡是你不强留的，都会长久；凡是你不执念的，都会圆满。", src: "五、心无挂碍 · 08:46" }
+  ];
+  let qIdx = 0;
+  function showQuote() {
+    document.getElementById('quoteText').textContent = '“' + quotes[qIdx].text + '”';
+    document.getElementById('quoteSrc').textContent = '—— ' + quotes[qIdx].src + '（' + (qIdx+1) + '/' + quotes.length + '）';
+  }
+  function nextQuote() { qIdx = (qIdx + 1) % quotes.length; showQuote(); }
+  function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; showQuote(); }
+  function copyQuote() {
+    const txt = quotes[qIdx].text;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('已复制金句！'));
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1800);
+  }
+  function setFont(scale, btn) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+    document.querySelectorAll('.font-group button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progressBar').style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100).toFixed(1) + '%';
+  });
+  const LS_KEY = 'zhuangzi_zidu_check_v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) {}
+  function updateCheck() {
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    let done = 0;
+    boxes.forEach(b => {
+      const l = b.closest('.check-item');
+      if (b.checked) { done++; l.classList.add('done'); } else l.classList.remove('done');
+    });
+    document.getElementById('checkStat').textContent = '今日自省进度：' + done + ' / ' + boxes.length;
+  }
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(b => {
+    if (saved[b.dataset.key]) b.checked = true;
+    b.addEventListener('change', () => {
+      saved[b.dataset.key] = b.checked;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch (e) {}
+      updateCheck();
+    });
+  });
+  updateCheck();
+
+  const ans = {};
+  document.querySelectorAll('.q-item').forEach(item => {
+    const q = item.dataset.q;
+    item.querySelectorAll('.q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        item.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected'); ans[q] = Number(opt.dataset.score);
+      });
+    });
+  });
+  function calcQuiz() {
+    if (Object.keys(ans).length < 5) { toast('请先答完 5 题'); return; }
+    const s = Object.values(ans).reduce((a, b) => a + b, 0);
+    const box = document.getElementById('quizResult');
+    box.innerHTML = '<strong style="color:var(--gold);">通透度得分：' + s + ' / 5 —— ' + (s >= 4 ? '🌊 心无挂碍，自在渡己山海！' : '🌿 正在练习放下执念，一切随缘会更轻松。') + '</strong>';
+    box.style.display = 'block';
+  }
+
+  const trData = [{"ts": "00:00", "sec": "intro", "text": "《庄子》：不必珍惜任何人，不必执念任何人，所有靠近，皆为自渡。年少读庄子，读的是逍遥自在、无拘无束、洒脱肆意；中年再读庄子，终于读懂最扎心也最治愈的人性真相。"}, {"ts": "00:18", "sec": "intro", "text": "这世间所有的相遇、所有的靠近、所有的陪伴，本质上都不是为了你，而是为了他们自己。每个人来到你生命里，都是为了解决自己的课题、完成自己的修行。"}, {"ts": "00:30", "sec": "intro", "text": "有人靠近你，是为了取暖；有人陪伴你，只是恰逢一程。从来没有谁是为你而来，从来没有谁能为你停留一生。《庄子》早言：「物来则应，物去不留；聚散随缘，心无挂碍。」"}, {"ts": "00:46", "sec": "intro", "text": "人这一生最大的内耗、痛苦、执念与不舍，皆源于一句：太珍惜、太当真、太想留住、太不愿散。真正通透的人生，不攀缘、不强留，不执念聚散，不困于人情。"}, {"ts": "00:59", "sec": "intro", "text": "你来，我欣然接纳；你走，我坦然放手。万般关系，随心、随缘、随命。"}, {"ts": "01:06", "sec": "p1", "text": "一、人间真相：所有靠近，皆是他人渡己，与你无关。很多人一辈子活得深情、沉重、委屈，根源就是把别人的出现当成命中注定，把别人的陪伴当成专属深情。别人对你好一点，你掏心掏肺；陪你走一程，你认定一生一世。"}, {"ts": "01:30", "sec": "p1", "text": "可庄子的人间清醒一句话戳破所有假象：众生渡己而非渡人，世人相逢，皆为自救。没有人无缘无故靠近你，所有的缘分本质都是因缘和合、各取所需。"}, {"ts": "01:48", "sec": "p1", "text": "有人靠近你，是因为你温柔善良、情绪稳定，能治愈他的焦虑——你是他的「情绪解药」；比如朋友天天找你吐槽，等他找到对象日子顺了，就不怎么找你了。"}, {"ts": "02:08", "sec": "p1", "text": "有人靠近你，是因为你踏实靠谱、愿意付出——你是他的「价值跳板」；比如同事天天称兄道弟，等你帮他调岗加薪，转头就跟新领导走得近了。"}, {"ts": "02:26", "sec": "p1", "text": "有人靠近你，是因为恰逢低谷无人相伴，刚好你在、刚好温暖——你是他临时的「避风港」。等他难关度过、课题完成，自然会转身离开。"}, {"ts": "02:45", "sec": "p1", "text": "不是你做错了什么，而是他的人生课题已结束，你的使命已完成。你以为的双向奔赴，其实都是他人的单方面自渡。人间聚散从来不由人，只由需求定。"}, {"ts": "03:06", "sec": "p2", "text": "二、庄子大智慧：不必执着任何人，人心本就是流动的。《庄子·大宗师》有言：「死生命也，聚散时也。」顺其自然方能安心。"}, {"ts": "03:20", "sec": "p2", "text": "花开会落，潮起会退，月圆会缺，人聚会散；无常才是人间常态，流动才是人生真相。普通人最愚蠢的执念，就是妄图把无常的人情变成永恒的陪伴。"}, {"ts": "03:45", "sec": "p2", "text": "世间 99% 的人际关系都是阶段性陪跑：父母只能陪你前半生，爱人未必陪你终老，朋友陪你一程山水，知己伴你一时风雨。"}, {"ts": "04:01", "sec": "p2", "text": "你越是拼命珍惜、死死捆绑、卑微挽留，对方越想逃离、越想疏远。反之，当你不再执着、不再紧抓，心态瞬间松弛，人生瞬间通透，心境瞬间自由。"}, {"ts": "04:32", "sec": "p3", "text": "三、为什么越真心越容易失去？庄子说：执念生苦，强求生累，紧抓生失。你看得越重，失去越快，原因只有三点："}, {"ts": "04:55", "sec": "p3", "text": "第一，你的真心会变成别人的理所当然。人性本贱，易得者不贵；毫无底线的包容付出，只会换来肆无忌惮的随意消耗。"}, {"ts": "05:25", "sec": "p3", "text": "第二，所有关系都是阶段性匹配。此阶段同频，下一阶段认知错位、需求消失，自然渐行渐远——不是人变了，是课题完成了。"}, {"ts": "06:00", "sec": "p3", "text": "第三，过度执念会消耗自己的气场。困在过去、纠结离别、放不下遗憾，只会消耗福气、耽误人生。"}, {"ts": "06:25", "sec": "p4", "text": "四、顶级通透：众生皆在自渡，你只需独善其身。读懂庄子真正成熟的状态，是不珍惜（不执着）任何人、不怨恨任何人、不强留任何人。"}, {"ts": "06:46", "sec": "p4", "text": "你此生最大的使命，不是留住谁、讨好谁、陪伴谁，而是渡自己、圆满自己、成全自己、安顿自己。"}, {"ts": "07:15", "sec": "p4", "text": "人生三件事越早明白越幸福：别人的课题随缘旁观，自己的人生全力以赴，世间的聚散顺其自然。别人来渡他的人生，你来渡你的山海。"}, {"ts": "07:35", "sec": "p5", "text": "五、最高级的活法：心无挂碍，物来则应，物去不留。"}, {"ts": "07:46", "sec": "p5", "text": "第一，对人不痴迷：不依赖、不眷恋，所有关系淡淡相处、浅浅陪伴、随缘往来。情太深，寿必损；念太重，福必薄。"}, {"ts": "08:06", "sec": "p5", "text": "第二，对缘聚散随缘：遇见不问缘由，相伴不求永久，离别不生怨恨。该留的赶不走，该走的留不住。"}, {"ts": "08:23", "sec": "p5", "text": "第三，对己自在随心：不困于过往，不忧于未来，不惧于离别。心中无执念，眼底无遗憾，身上无牵绊。"}, {"ts": "08:46", "sec": "p5", "text": "凡是你不强留的，都会长久；凡是你不执念的，都会圆满；凡是你看淡的，皆无烦恼。"}, {"ts": "08:58", "sec": "outro", "text": "结语：世间所有相逢，皆为他人自渡；人间所有陪伴，皆是阶段性因缘。众生皆有自己的课题，人人皆有自己的归途。"}];
+  function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function toggleTranscript() {
+    const w = document.getElementById('transcriptWrap');
+    const b = document.getElementById('toggleTrBtn');
+    w.classList.toggle('collapsed');
+    b.textContent = w.classList.contains('collapsed') ? '展开原稿' : '折叠原稿';
+  }
+  function renderTranscript() {
+    const q = (document.getElementById('searchInput').value || '').trim();
+    const wrap = document.getElementById('transcriptWrap');
+    const rows = trData.filter(r => !q || r.text.includes(q));
+    wrap.innerHTML = rows.map(r => {
+      let t = escHtml(r.text);
+      if (q) {
+        const eq = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        t = t.replace(new RegExp(eq, 'g'), m => '<mark>' + m + '</mark>');
+      }
+      return '<div class="tr-line"><span class="tr-ts">' + r.ts + '</span><span>' + t + '</span></div>';
+    }).join('');
+  }
+  showQuote();
+  renderTranscript();
+</script>
+</body>
+</html>
