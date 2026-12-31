@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>半夜醒的原因及解決方案 · 午夜星月互动笔记</title>
+<style>
+  :root {
+    --bg: #0c1029;
+    --card: #151b40;
+    --card-2: #1d2554;
+    --amber: #ffb84d;
+    --coral: #ff5e5b;
+    --cyan: #2ce8c2;
+    --violet: #a78bfa;
+    --text: #f5f7ff;
+    --muted: #b4bedf;
+    --border: rgba(255, 184, 77, 0.25);
+    --font-scale: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255, 184, 77, 0.16), transparent 36%),
+      radial-gradient(circle at 86% 12%, rgba(44, 232, 194, 0.16), transparent 34%),
+      radial-gradient(circle at 50% 88%, rgba(255, 94, 91, 0.14), transparent 40%),
+      var(--bg);
+    color: var(--text); line-height: 1.8;
+    font-size: calc(16px * var(--font-scale));
+    min-height: 100vh; padding-bottom: 64px;
+  }
+  .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.08); z-index: 1000; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--coral), var(--amber), var(--cyan)); }
+  .topbar {
+    position: sticky; top: 4px; z-index: 900; backdrop-filter: blur(14px);
+    background: rgba(12, 16, 41, 0.88); border-bottom: 1px solid var(--border); padding: 10px 16px;
+  }
+  .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand {
+    font-weight: 900; font-size: 0.96rem;
+    background: linear-gradient(90deg, var(--amber), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: 0.2s ease;
+  }
+  .pill-btn:hover { transform: translateY(-1px); border-color: var(--amber); color: var(--amber); }
+  .pill-btn.primary { background: linear-gradient(135deg, var(--amber), var(--coral)); border-color: transparent; color: #1f0e00; font-weight: 800; }
+  .font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .font-group button { background: var(--card-2); color: var(--text); border: none; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 700; }
+  .font-group button.active { background: var(--cyan); color: #05221d; }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 0; }
+  .hero {
+    border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 184, 77, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); margin-bottom: 22px; background: var(--card);
+  }
+  .hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .hero-body { padding: 24px 24px 26px; background: linear-gradient(180deg, rgba(21,27,64,0.96), rgba(12,16,41,0.99)); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge.am { background: rgba(255,184,77,0.2); color: #ffe3b0; border: 1px solid rgba(255,184,77,0.5); }
+  .badge.co { background: rgba(255,94,91,0.22); color: #ffb8b7; border: 1px solid rgba(255,94,91,0.5); }
+  .badge.cy { background: rgba(44,232,194,0.18); color: #9effeb; border: 1px solid rgba(44,232,194,0.45); }
+  h1 {
+    font-size: clamp(1.7rem, 4.1vw, 2.48rem); line-height: 1.24; font-weight: 900; margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff, var(--amber), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--amber); }
+  .meta-line a { color: var(--cyan); }
+
+  .med-alert {
+    background: rgba(255, 94, 91, 0.14); border-left: 5px solid var(--coral);
+    border-radius: 14px; padding: 14px 18px; margin: 18px 0; font-size: 0.92rem; color: #ffcfce;
+  }
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 1.32rem; font-weight: 900; margin: 32px 0 14px; }
+  .sec-title .dot { width: 12px; height: 28px; border-radius: 6px; background: linear-gradient(180deg, var(--coral), var(--amber), var(--cyan)); }
+
+  .quote-card {
+    background: linear-gradient(135deg, #1b2458, #111638);
+    border: 1px solid rgba(44, 232, 194, 0.4);
+    border-radius: 20px; padding: 22px; text-align: center;
+  }
+  .quote-text { font-size: clamp(1.06rem, 2.1vw, 1.28rem); font-weight: 800; color: var(--amber); min-height: 3.1em; display: flex; align-items: center; justify-content: center; }
+  .quote-src { color: var(--cyan); font-size: 0.86rem; margin-top: 8px; font-weight: 700; }
+  .quote-controls { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  .info-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; overflow: hidden; margin-bottom: 22px;
+    box-shadow: 0 16px 38px rgba(0,0,0,0.4);
+  }
+  .info-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .info-body { padding: 20px 22px; }
+  .info-body h3 { font-size: 1.28rem; font-weight: 900; color: var(--cyan); margin-bottom: 8px; }
+  .motto {
+    margin-top: 12px; padding: 12px 16px; border-radius: 12px;
+    background: rgba(255, 184, 77, 0.14); border-left: 4px solid var(--amber);
+    color: #ffe9be; font-weight: 700;
+  }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: var(--card-2); color: var(--amber); }
+
+  .checklist { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 6px; border-bottom: 1px dashed rgba(255,255,255,0.12); cursor: pointer; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { width: 19px; height: 19px; margin-top: 4px; accent-color: var(--cyan); cursor: pointer; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  .check-stat { font-size: 0.88rem; color: var(--amber); font-weight: 700; margin-top: 8px; }
+
+  .quiz-box { background: var(--card); border: 1px solid rgba(44, 232, 194, 0.35); border-radius: 22px; padding: 20px 22px; }
+  .q-item { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .q-item:last-of-type { border-bottom: none; }
+  .q-title { font-weight: 800; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    text-align: left; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 0.92rem;
+  }
+  .q-opt.selected { background: rgba(44,232,194,0.18); border-color: var(--cyan); color: #a7ffec; font-weight: 700; }
+  .quiz-result { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(255,184,77,0.14); border: 1px solid var(--amber); display: none; }
+
+  .transcript-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .search-input { flex: 1 1 220px; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; outline: none; }
+  .transcript-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; max-height: 440px; overflow-y: auto; }
+  .transcript-wrap.collapsed { display: none; }
+  .tr-line { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 8px 4px; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 0.92rem; }
+  .tr-ts { color: var(--amber); font-weight: 800; font-variant-numeric: tabular-nums; }
+  mark { background: var(--amber); color: #1f0e00; border-radius: 4px; padding: 0 3px; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tag { font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--cyan); border: 1px solid var(--border); }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--cyan); color: #05221d; font-weight: 800;
+    padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">✦ 半夜醒 · 原因与解决方案</div>
+    <div class="top-actions">
+      <a class="pill-btn primary" href="https://www.facebook.com/share/v/1AJQkzoio8/" target="_blank" rel="noopener">↗ Facebook 原视频</a>
+      <a class="pill-btn" href="#timeline">血糖接力</a>
+      <a class="pill-btn" href="#solutions">五大方案</a>
+      <a class="pill-btn" href="#quiz">自测</a>
+      <a class="pill-btn" href="#transcript">逐字原稿</a>
+      <div class="font-group">
+        <button onclick="setFont(0.92, this)">A-</button>
+        <button onclick="setFont(1, this)" class="active">A</button>
+        <button onclick="setFont(1.12, this)">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <img src="./images/01_cover.jpg" alt="凌晨惊醒与压力激素" />
+    <div class="hero-body">
+      <div class="badges">
+        <span class="badge am">健康 · 睡眠科学</span>
+        <span class="badge cy">午夜星月琥珀霓虹风</span>
+        <span class="badge co">06:20 · 完整校对稿</span>
+      </div>
+      <h1>《半夜醒的原因及解決方案》</h1>
+      <p class="hero-sub">凌晨 1–3 点突然惊醒、心慌出汗？根源多是夜间血糖交接没接上，触发压力激素硬顶血糖。</p>
+      <div class="meta-line">
+        <span>🌙 UP主：雪糕不是冰棍</span>
+        <span>📅 归档：2026-12-31</span>
+        <span>🔗 <a href="https://www.facebook.com/share/v/1AJQkzoio8/" target="_blank" rel="noopener">点击直达原视频</a></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="med-alert">
+    <strong>⚠️ 客观健康提醒：</strong>本笔记整理自科普视频个人观点。若本身有<strong>血糖、血脂、血压控制目标</strong>或长期反复失眠/夜尿，关于睡前喝橙汁、吃土豆、换黄油/椰子油或补剂用量，请结合自身体检指标与医师建议调整，勿盲目照搬。
+  </div>
+
+  <h2 class="sec-title"><span class="dot"></span>核心金句轮播</h2>
+  <section class="quote-card">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-src" id="quoteSrc"></div>
+    <div class="quote-controls">
+      <button class="pill-btn" onclick="prevQuote()">← 上一句</button>
+      <button class="pill-btn primary" onclick="copyQuote()">复制金句</button>
+      <button class="pill-btn" onclick="nextQuote()">下一句 →</button>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="timeline"><span class="dot"></span>整夜血糖接力时间轴（01:11 – 02:16）</h2>
+  <article class="info-card">
+    <img src="./images/02_timeline.jpg" alt="整夜血糖接力：胰岛素到肝糖原到糖异生" />
+    <div class="info-body">
+      <h3>大脑不存糖，全靠肝脏接班供血</h3>
+      <table>
+        <thead><tr><th>饭后时间</th><th>大概时段</th><th>身体供糖机制</th><th>如果卡住会怎样</th></tr></thead>
+        <tbody>
+          <tr><td><strong>0–2 小时</strong></td><td>晚饭后</td><td>胰岛素分配摄入糖分</td><td>刚入睡前血糖波动</td></tr>
+          <tr><td><strong>3–4 小时</strong></td><td>初入睡</td><td>肝脏拆解<strong>肝糖原</strong>供血</td><td>缺 B6 易打不开糖原仓库</td></tr>
+          <tr><td><strong>5–6 小时</strong></td><td>凌晨 1–2 点</td><td>切换为<strong>糖异生</strong>（造糖）</td><td>交接失败 → 肾上腺素/皮质醇飙升惊醒</td></tr>
+          <tr><td><strong>后半夜</strong></td><td>凌晨 3–4 点</td><td>持续糖异生撑到天亮</td><td>能力不足 → 醒后再难睡回去</td></tr>
+        </tbody>
+      </table>
+      <div class="motto">每次半夜突然惊醒（伴心慌、出汗、想上厕所），多是压力激素把你唤醒。</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title" id="solutions"><span class="dot"></span>五大根本优化方案（02:16 – 05:18）</h2>
+  <article class="info-card">
+    <img src="./images/03_nutrients.jpg" alt="三大原料点亮肝脏发电厂" />
+    <div class="info-body">
+      <h3>1–3. 补齐肝脏造糖的三大关键原料</h3>
+      <p>① <strong>肉碱（脂肪搬运工）</strong>：糖异生非常耗能，需靠肉碱把脂肪运进细胞燃烧；晚饭常吃牛肉/羊肉等红肉。<br />
+         ② <strong>维生素 B6 / B 族</strong>：前半夜拆肝糖原的酶依赖 B6；体检谷丙、谷草转氨酶贴着参考下限可能是缺 B6 信号。<br />
+         ③ <strong>生物素 + 镁</strong>：糖异生第一步「丙酮酸羧化酶」的关键辅因子；蛋黄、猪肝（每周一次）富含生物素。</p>
+    </div>
+  </article>
+
+  <article class="info-card">
+    <img src="./images/04_carbs_oil.jpg" alt="晚餐碳水与稳定油脂" />
+    <div class="info-body">
+      <h3>4–5. 晚餐稳糖原 + 换掉易氧化种子油</h3>
+      <p>④ <strong>晚餐别彻底断碳水</strong>：甲状腺素与黄体酮帮肝脏存糖原（雌激素偏高易干扰）；肝脏将 T4 转为活性 T3 也需要葡萄糖，晚饭只吃菜不吃主食容易清空糖原仓库。<br />
+         ⑤ <strong>换掉易氧化种子油</strong>：少用大豆油、玉米油、葵花籽油，改用更稳定的椰子油、黄油、橄榄油或山茶油，同时调理肠道内毒素负荷与肝脏。</p>
+    </div>
+  </article>
+
+  <article class="info-card">
+    <img src="./images/05_rescue.jpg" alt="睡前应急能量垫底" />
+    <div class="info-body">
+      <h3>今晚应急方案：睡前小垫底（05:18 – 06:18）</h3>
+      <p>想今晚少醒一次，睡前可少量吃一点：<strong>半个熟土豆</strong>、<strong>一杯温牛奶</strong>或<strong>一杯橙汁</strong>（果糖擅长帮肝脏快速补糖原，渡过交接点）。已醒来则床头喝几口橙汁压住压力激素——但治本仍要靠前 5 条。</p>
+      <div class="motto">注：控制血糖/血脂或减重期人群，请先结合医生建议评估是否适合睡前加餐。</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title"><span class="dot"></span>日常助眠自检打卡</h2>
+  <section class="checklist" id="checklist">
+    <label class="check-item"><input type="checkbox" data-key="s1" /><span>晚餐保证优质蛋白质（适度红肉补充肉碱）与主食，不饥饿入睡。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="s2" /><span>留意体检单 B6 / 镁 / 肝酶指标，必要时均衡补充。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="s3" /><span>检查厨房烹饪用油，减少高温易氧化种子油摄入。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="s4" /><span>记录自己半夜醒的时间点（1–2 点 vs 3–4 点）便于观察规律。</span></label>
+    <div class="check-stat" id="checkStat">今日助眠进度：0 / 4</div>
+  </section>
+
+  <h2 class="sec-title" id="quiz"><span class="dot"></span>5 题助眠认知小测</h2>
+  <section class="quiz-box">
+    <div class="q-item" data-q="0">
+      <div class="q-title">1. 视频认为半夜突然惊醒（心慌出汗）的直接原因是？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">压力激素（肾上腺素/皮质醇）升高顶血糖</button>
+        <button class="q-opt" data-score="0">纯粹睡前喝多了一口水</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="1">
+      <div class="q-title">2. 饭后 5–6 小时（凌晨 1–2 点）肝脏需要切换成什么模式？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">胰岛素储糖模式</button>
+        <button class="q-opt" data-score="1">糖异生（用氨基酸/乳酸造糖）</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="2">
+      <div class="q-title">3. 糖异生第一步「丙酮酸羧化酶」依赖哪两样关键营养？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">生物素 + 镁</button>
+        <button class="q-opt" data-score="0">维生素 C + 钙</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="3">
+      <div class="q-title">4. 前半夜拆解肝糖原的酶主要依赖哪种维生素？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">维生素 B6</button>
+        <button class="q-opt" data-score="0">维生素 K</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="4">
+      <div class="q-title">5. 想从根本上改善半夜醒，关键在于？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">只靠每晚睡前喝橙汁应急</button>
+        <button class="q-opt" data-score="1">调好肝脏存糖与糖异生能力，结合自身健康指标调整</button>
+      </div>
+    </div>
+    <button class="pill-btn primary" onclick="calcQuiz()">查看得分</button>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+
+  <h2 class="sec-title" id="transcript"><span class="dot"></span>校对版完整逐字原稿（00:00 – 06:20）</h2>
+  <div class="transcript-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索关键词（如：皮质醇、糖异生、B6、生物素、橙汁）" oninput="renderTranscript()" />
+    <button class="pill-btn primary" id="toggleTrBtn" onclick="toggleTranscript()">折叠原稿</button>
+  </div>
+  <div class="transcript-wrap" id="transcriptWrap"></div>
+
+  <div class="tags-row">
+    <span class="tag">#健康</span>
+    <span class="tag">#睡眠</span>
+    <span class="tag">#半夜醒</span>
+    <span class="tag">#肝脏代谢</span>
+    <span class="tag">#营养科普</span>
+    <span class="tag">#视频笔记</span>
+    <span class="tag">#2026</span>
+  </div>
+</main>
+<div class="toast" id="toast">已复制到剪贴板</div>
+<script>
+  const quotes = [
+    { text: "每次半夜醒过来，都是因为身体的压力激素（肾上腺素/皮质醇）升高造成的。", src: "核心机制 · 00:26" },
+    { text: "饭后 5–6 小时是肝脏从肝糖原切换糖异生的交接点，没接上就会惊醒。", src: "时间轴 · 01:45" },
+    { text: "前半夜拆肝糖原靠 B6，糖异生第一步靠生物素和镁。", src: "营养原料 · 03:11" },
+    { text: "睡前橙汁/土豆只是应急垫底，治本还是要调理好肝脏代谢。", src: "应急与治本 · 06:09" }
+  ];
+  let qIdx = 0;
+  function showQuote() {
+    document.getElementById('quoteText').textContent = '“' + quotes[qIdx].text + '”';
+    document.getElementById('quoteSrc').textContent = '—— ' + quotes[qIdx].src + '（' + (qIdx+1) + '/' + quotes.length + '）';
+  }
+  function nextQuote() { qIdx = (qIdx + 1) % quotes.length; showQuote(); }
+  function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; showQuote(); }
+  function copyQuote() {
+    const txt = quotes[qIdx].text;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('已复制金句！'));
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1800);
+  }
+  function setFont(scale, btn) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+    document.querySelectorAll('.font-group button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progressBar').style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100).toFixed(1) + '%';
+  });
+  const LS_KEY = 'midnight_waking_check_v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) {}
+  function updateCheck() {
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    let done = 0;
+    boxes.forEach(b => {
+      const l = b.closest('.check-item');
+      if (b.checked) { done++; l.classList.add('done'); } else l.classList.remove('done');
+    });
+    document.getElementById('checkStat').textContent = '今日助眠进度：' + done + ' / ' + boxes.length;
+  }
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(b => {
+    if (saved[b.dataset.key]) b.checked = true;
+    b.addEventListener('change', () => {
+      saved[b.dataset.key] = b.checked;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch (e) {}
+      updateCheck();
+    });
+  });
+  updateCheck();
+
+  const ans = {};
+  document.querySelectorAll('.q-item').forEach(item => {
+    const q = item.dataset.q;
+    item.querySelectorAll('.q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        item.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected'); ans[q] = Number(opt.dataset.score);
+      });
+    });
+  });
+  function calcQuiz() {
+    if (Object.keys(ans).length < 5) { toast('请先答完 5 题'); return; }
+    const s = Object.values(ans).reduce((a, b) => a + b, 0);
+    const box = document.getElementById('quizResult');
+    box.innerHTML = '<strong style="color:var(--cyan);">得分：' + s + ' / 5 —— ' + (s === 5 ? '🌙 满分掌握夜间稳糖助眠原理！' : '可再回看上方时间轴与营养速查表。') + '</strong>';
+    box.style.display = 'block';
+  }
+
+  const trData = [{"ts": "00:00", "sec": "intro", "text": "今天我们来讲讲半夜睡觉老是醒的问题。很多人晚上十点多睡着了，到了凌晨一两点突然醒过来，有时还会心慌出汗；要么就是凌晨三点钟醒，醒了之后再也睡不着，眼睛盯着天花板等天亮。而且醒来第一件事就想上厕所，于是很多人怪自己喝水喝多了，甚至晚饭后一口水都不敢喝。"}, {"ts": "00:26", "sec": "intro", "text": "其实一句话就能解释为什么会半夜醒：每次醒过来，都是因为身体的压力激素升高造成的，比如肾上腺素、皮质醇等等。压力激素上升会造成半夜出汗，也会把你唤醒。"}, {"ts": "00:40", "sec": "intro", "text": "那压力激素为什么会上升呢？大家知道，我们的大脑没有存储糖的功能，只能依赖血液里的糖维持工作。晚上睡觉食物消化完毕进入空腹状态，血糖会出现下降，身体只能提升压力激素帮助制造血糖，而核心器官就是肝脏。"}, {"ts": "01:11", "sec": "time", "text": "按时间顺序来看肝脏一整晚怎么维持血糖：如果你晚上七八点吃晚饭，饭后头两个小时主要靠胰岛素把吃进去的糖分到全身。到了第三、第四个小时，肝脏开始把白天存起来的「肝糖原」一点点拆开释放到血液里，这时候很多人刚入睡没多久。"}, {"ts": "01:29", "sec": "time", "text": "可是肝糖原存储量有限，一般到饭后第五、六个小时（约凌晨一两点），肝脏就要换一种方法自己动手造糖——这个过程叫「糖异生」，也就是把氨基酸、乳酸这些本来不是糖的东西重新拼成葡萄糖。"}, {"ts": "01:45", "sec": "time", "text": "这就是肝脏换班的交接点。交接要是没接上、血糖往下一掉，就极易醒过来。因为血糖下降对身体是紧急情况，肾上腺素、皮质醇一下子冲上来把血糖硬顶上去，我们就是被这一下惊醒的，甚至心慌、做噩梦、出汗。"}, {"ts": "02:04", "sec": "time", "text": "如果肝脏勉强撑过了一两点，却撑不到天亮（约三四点醒），那可能是糖异生能力有问题；醒了之后压力激素还在，当然就睡不回去了。"}, {"ts": "02:16", "sec": "opt", "text": "针对这些情况，我们能做什么呢？第一个：造糖特别费能量，肝脏要先燃烧脂肪才能有能量去制造血糖。脂肪要进细胞炉子烧，得靠搬运工「肉碱」，而肉碱基本只有红肉里才有足够量。牛肉、羊肉一周吃不上一次，搬运工就不够用——所以优化方式是晚饭里经常有牛肉、羊肉。"}, {"ts": "02:44", "sec": "opt", "text": "第二点：前半夜拆肝糖原的酶要靠维生素 B6。这里有个冷知识：体检报告上的谷丙、谷草这两个转氨酶靠 B6 帮助合成，如果贴着参考范围下限，不要觉得是好事，很多时候是 B6 不够了，导致打开肝糖原仓库的钥匙不够用。每天可以适当补充一点 B6 或 B 族。"}, {"ts": "03:11", "sec": "opt", "text": "第三个：糖异生的第一步需要「丙酮酸羧化酶」，它依赖生物素和镁才能干活。从经验上看，半夜醒的人最常见就是缺生物素和镁。生物素在蛋黄和猪肝里较多，猪肝一周可以吃一次，是给肝脏补原料的直接办法。"}, {"ts": "03:30", "sec": "opt", "text": "第四个：肝脏能存多少糖，一方面与食物有关（尤其碳水吃得很少、甚至带着饥饿感入睡，或有脂肪肝，本来存储空间就不够）；同时要看甲状腺素和黄体酮水平（它们帮肝脏存糖原），而雌激素正好相反会干扰肝脏存糖原。"}, {"ts": "04:09", "sec": "opt", "text": "肝脏还要把甲状腺素转化成活性的 T3，这一步也需要葡萄糖。所以有人吃完一碗米饭或喝杯橙汁，手脚会慢慢变热。反过来晚饭不吃主食只吃一盘菜减肥，等于睡前把肝脏仓库清空了，甲状腺素跟着掉、更存不住糖，形成恶性循环。担心碳水超标可以把全天碳水挪到晚上，晚饭的主食和水果不能砍。"}, {"ts": "04:45", "sec": "opt", "text": "第五个：家里炒菜用的大豆油、玉米油、葵花籽油这些种子油吃多了会让肝脏低效，降低造糖效率，还会不断消耗肝脏的抗氧化物质。强烈建议换成更稳定的椰子油、黄油、橄榄油或山茶油。同时如果肠道不好导致内毒素负荷高或有肝损伤，也要慢慢调理好肝脏。"}, {"ts": "05:18", "sec": "rescue", "text": "如果你今晚就想少醒一次，有没有应急办法？有的：睡前吃一点点东西，比如半个煮熟的土豆、一杯温牛奶或一杯橙汁。好处有二：① 消化过程中慢慢释放能量，帮肝脏分担前半夜供糖；② 橙汁里的果糖特别擅长给肝脏补糖原，交接点更容易接过去。"}, {"ts": "06:01", "sec": "rescue", "text": "如果已经醒了，也可以床头放一杯橙汁，醒来喝几口，激素降下来就能接着睡。当然这只是应急办法，治本还是要把前面五条做好。肝脏健康真的很重要。"}];
+  function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function toggleTranscript() {
+    const w = document.getElementById('transcriptWrap');
+    const b = document.getElementById('toggleTrBtn');
+    w.classList.toggle('collapsed');
+    b.textContent = w.classList.contains('collapsed') ? '展开原稿' : '折叠原稿';
+  }
+  function renderTranscript() {
+    const q = (document.getElementById('searchInput').value || '').trim();
+    const wrap = document.getElementById('transcriptWrap');
+    const rows = trData.filter(r => !q || r.text.includes(q));
+    wrap.innerHTML = rows.map(r => {
+      let t = escHtml(r.text);
+      if (q) {
+        const eq = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        t = t.replace(new RegExp(eq, 'g'), m => '<mark>' + m + '</mark>');
+      }
+      return '<div class="tr-line"><span class="tr-ts">' + r.ts + '</span><span>' + t + '</span></div>';
+    }).join('');
+  }
+  showQuote();
+  renderTranscript();
+</script>
+</body>
+</html>
