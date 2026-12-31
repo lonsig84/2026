@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>納瓦爾：只管早睡、運動和讀書 · 极光自律笔记</title>
+<style>
+  :root {
+    --bg: #0c0a24;
+    --card: #151238;
+    --card-2: #1f1a4e;
+    --mag: #ff2eb3;
+    --cyan: #00e8c6;
+    --gold: #ffd452;
+    --violet: #9d7bff;
+    --text: #f7f4ff;
+    --muted: #bbb4db;
+    --border: rgba(255, 255, 255, 0.14);
+    --font-scale: 1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255, 46, 179, 0.22), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(0, 232, 198, 0.20), transparent 34%),
+      radial-gradient(circle at 50% 88%, rgba(255, 212, 82, 0.14), transparent 40%),
+      var(--bg);
+    color: var(--text); line-height: 1.8;
+    font-size: calc(16px * var(--font-scale));
+    min-height: 100vh; padding-bottom: 64px;
+  }
+  .progress-wrap { position: fixed; top: 0; left: 0; width: 100%; height: 4px; background: rgba(255,255,255,0.08); z-index: 1000; }
+  .progress-bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mag), var(--gold), var(--cyan)); }
+  .topbar {
+    position: sticky; top: 4px; z-index: 900; backdrop-filter: blur(14px);
+    background: rgba(12, 10, 36, 0.88); border-bottom: 1px solid var(--border); padding: 10px 16px;
+  }
+  .topbar-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .brand {
+    font-weight: 900; font-size: 0.96rem;
+    background: linear-gradient(90deg, var(--mag), var(--gold), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .pill-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 999px; padding: 5px 12px; font-size: 0.82rem; font-weight: 600;
+    text-decoration: none; cursor: pointer; transition: 0.2s ease;
+  }
+  .pill-btn:hover { transform: translateY(-1px); border-color: var(--cyan); color: var(--cyan); }
+  .pill-btn.primary { background: linear-gradient(135deg, var(--mag), #b833ff); border-color: transparent; color: #fff; font-weight: 800; }
+  .font-group { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .font-group button { background: var(--card-2); color: var(--text); border: none; padding: 5px 10px; font-size: 0.8rem; cursor: pointer; font-weight: 700; }
+  .font-group button.active { background: var(--cyan); color: #04211b; }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 20px 16px 0; }
+  .hero {
+    border-radius: 24px; overflow: hidden; border: 1px solid rgba(255, 46, 179, 0.45);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52); margin-bottom: 24px; background: var(--card);
+  }
+  .hero img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .hero-body { padding: 24px 24px 26px; background: linear-gradient(180deg, rgba(21,18,56,0.96), rgba(12,10,36,0.99)); }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
+  .badge.mag { background: rgba(255,46,179,0.22); color: #ffa6e0; border: 1px solid rgba(255,46,179,0.5); }
+  .badge.cy { background: rgba(0,232,198,0.18); color: #9effeb; border: 1px solid rgba(0,232,198,0.45); }
+  .badge.gld { background: rgba(255,212,82,0.2); color: #ffeaad; border: 1px solid rgba(255,212,82,0.5); }
+  h1 {
+    font-size: clamp(1.7rem, 4.1vw, 2.48rem); line-height: 1.24; font-weight: 900; margin-bottom: 10px;
+    background: linear-gradient(90deg, #fff, var(--gold), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 12px; }
+  .meta-line { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--gold); }
+  .meta-line a { color: var(--cyan); }
+
+  .sec-title { display: flex; align-items: center; gap: 10px; font-size: 1.32rem; font-weight: 900; margin: 32px 0 14px; }
+  .sec-title .dot { width: 12px; height: 28px; border-radius: 6px; background: linear-gradient(180deg, var(--mag), var(--gold), var(--cyan)); }
+
+  .quote-card {
+    background: linear-gradient(135deg, #211a56, #130f36);
+    border: 1px solid rgba(0, 232, 198, 0.42);
+    border-radius: 20px; padding: 22px; text-align: center;
+  }
+  .quote-text { font-size: clamp(1.06rem, 2.1vw, 1.28rem); font-weight: 800; color: var(--gold); min-height: 3.1em; display: flex; align-items: center; justify-content: center; }
+  .quote-src { color: var(--cyan); font-size: 0.86rem; margin-top: 8px; font-weight: 700; }
+  .quote-controls { margin-top: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+  @media (max-width: 640px) { .tabs { grid-template-columns: 1fr; } }
+  .tab-btn {
+    background: var(--card); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 16px; padding: 12px 10px; cursor: pointer; font-weight: 800; transition: 0.2s ease;
+  }
+  .tab-btn .num { display: block; font-size: 0.74rem; opacity: 0.85; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--mag), #9a33ff);
+    color: #fff; border-color: transparent; box-shadow: 0 10px 24px rgba(255,46,179,0.35);
+    transform: translateY(-2px);
+  }
+  .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: 0 18px 42px rgba(0,0,0,0.4); }
+  .panel.active { display: block; }
+  .panel img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .panel-body { padding: 20px 22px 24px; }
+  .panel-body h3 { font-size: 1.35rem; font-weight: 900; color: var(--cyan); margin-bottom: 8px; }
+  .motto {
+    margin-top: 12px; padding: 12px 16px; border-radius: 12px;
+    background: rgba(255, 212, 82, 0.14); border-left: 4px solid var(--gold);
+    color: #ffefba; font-weight: 700;
+  }
+
+  .info-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; overflow: hidden; margin-bottom: 22px;
+  }
+  .info-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .info-body { padding: 20px 22px; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.92rem; }
+  th, td { border: 1px solid var(--border); padding: 10px 12px; text-align: left; }
+  th { background: var(--card-2); color: var(--gold); }
+
+  .checklist { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; }
+  .check-item { display: flex; align-items: flex-start; gap: 12px; padding: 10px 6px; border-bottom: 1px dashed rgba(255,255,255,0.12); cursor: pointer; }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input { width: 19px; height: 19px; margin-top: 4px; accent-color: var(--cyan); cursor: pointer; }
+  .check-item.done span { text-decoration: line-through; color: var(--muted); }
+  .check-stat { font-size: 0.88rem; color: var(--gold); font-weight: 700; margin-top: 8px; }
+
+  .quiz-box { background: var(--card); border: 1px solid rgba(0, 232, 198, 0.35); border-radius: 22px; padding: 20px 22px; }
+  .q-item { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .q-item:last-of-type { border-bottom: none; }
+  .q-title { font-weight: 800; margin-bottom: 8px; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    text-align: left; border-radius: 12px; padding: 10px 14px; cursor: pointer; font-size: 0.92rem;
+  }
+  .q-opt.selected { background: rgba(0,232,198,0.18); border-color: var(--cyan); color: #a7ffec; font-weight: 700; }
+  .quiz-result { margin-top: 14px; padding: 16px 18px; border-radius: 14px; background: rgba(255,46,179,0.14); border: 1px solid var(--mag); display: none; }
+
+  .transcript-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .search-input { flex: 1 1 220px; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 999px; padding: 8px 14px; font-size: 0.9rem; outline: none; }
+  .transcript-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px 16px; max-height: 440px; overflow-y: auto; }
+  .transcript-wrap.collapsed { display: none; }
+  .tr-line { display: grid; grid-template-columns: 62px 1fr; gap: 10px; padding: 8px 4px; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 0.92rem; }
+  .tr-ts { color: var(--gold); font-weight: 800; font-variant-numeric: tabular-nums; }
+  mark { background: var(--gold); color: #1f0e00; border-radius: 4px; padding: 0 3px; }
+
+  .tags-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .tag { font-size: 0.8rem; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--cyan); border: 1px solid var(--border); }
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--cyan); color: #04211b; font-weight: 800;
+    padding: 9px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: 0.25s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">✦ 納瓦爾 · 早睡 / 運動 / 讀書</div>
+    <div class="top-actions">
+      <a class="pill-btn primary" href="https://www.facebook.com/share/v/1AYvaA1MXk/" target="_blank" rel="noopener">↗ Facebook 原视频</a>
+      <a class="pill-btn" href="#pillars">三件事</a>
+      <a class="pill-btn" href="#circle">圈内圈外</a>
+      <a class="pill-btn" href="#quiz">自测</a>
+      <a class="pill-btn" href="#transcript">逐字原稿</a>
+      <div class="font-group">
+        <button onclick="setFont(0.92, this)">A-</button>
+        <button onclick="setFont(1, this)" class="active">A</button>
+        <button onclick="setFont(1.12, this)">A+</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <img src="./images/01_cover.jpg" alt="早睡运动读书三环" />
+    <div class="hero-body">
+      <div class="badges">
+        <span class="badge mag">自我成长 · 自律</span>
+        <span class="badge cy">极光蓝紫霓虹风</span>
+        <span class="badge gld">04:51 · 完整校对稿</span>
+      </div>
+      <h1>《不要去管别人，你只管早睡、运动和读书》</h1>
+      <p class="hero-sub">我们 90% 的痛苦都源于对他人的过度关注 —— 把心理能量收回来，重塑神经系统与自我掌控感。</p>
+      <div class="meta-line">
+        <span>🎬 UP主：Business Education【商業教育】</span>
+        <span>📅 归档：2026-12-31</span>
+        <span>🔗 <a href="https://www.facebook.com/share/v/1AYvaA1MXk/" target="_blank" rel="noopener">点击直达原视频</a></span>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="sec-title"><span class="dot"></span>清醒金句轮播</h2>
+  <section class="quote-card">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-src" id="quoteSrc"></div>
+    <div class="quote-controls">
+      <button class="pill-btn" onclick="prevQuote()">← 上一句</button>
+      <button class="pill-btn primary" onclick="copyQuote()">复制金句</button>
+      <button class="pill-btn" onclick="nextQuote()">下一句 →</button>
+    </div>
+  </section>
+
+  <h2 class="sec-title" id="pillars"><span class="dot"></span>低成本翻盘三件事</h2>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('sleep', this)"><span class="num">01 · 00:54</span>早睡（重装大脑）</button>
+    <button class="tab-btn" onclick="switchTab('move', this)"><span class="num">02 · 01:52</span>运动（精神解药）</button>
+    <button class="tab-btn" onclick="switchTab('read', this)"><span class="num">03 · 02:45</span>读书（心理护城河）</button>
+  </div>
+
+  <article class="panel active" id="panel-sleep">
+    <img src="./images/02_sleep.jpg" alt="早睡清理大脑缓存" />
+    <div class="panel-body">
+      <h3>一、早睡 —— 对大脑最温柔的系统重装（00:54 – 01:52）</h3>
+      <p>长期熬夜让负责恐惧焦虑的<strong>杏仁核</strong>过度敏感；闭眼后大脑的<strong>类淋巴系统</strong>像深夜清洁工，把代谢废物一一扫除。醒来的清爽感，是面对嘈杂世界最实在的底气。</p>
+      <div class="motto">今晚一个动作：把手机留在客厅充电，卧室只用来睡觉。坚持一周，重新认识「睡饱」的感觉！</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-move">
+    <img src="./images/03_exercise.jpg" alt="运动建立自我效能感" />
+    <div class="panel-body">
+      <h3>二、运动 —— 成本最低的精神解药（01:52 – 02:45）</h3>
+      <p>身心分离是焦虑的最大源头。大汗淋漓时分泌多巴胺与<strong>内啡肽</strong>（长久平静的愉悦），更建立起<strong>自我效能感</strong>——我是有力量的，我是能掌控生活的。</p>
+      <div class="motto">不用办卡、不用装备：一双鞋下楼跑 15 分钟，今天就开始！</div>
+    </div>
+  </article>
+  <article class="panel" id="panel-read">
+    <img src="./images/04_reading.jpg" alt="读书获得抽离视角" />
+    <div class="panel-body">
+      <h3>三、读书 —— 抵御外界噪音的心理护城河（02:45 – 03:35）</h3>
+      <p>借用最厉害的头脑重新打量世界：看穿朋友圈炫耀（补偿心理）与冷嘲热讽（心理投射），获得站上山顶看争吵的<strong>抽离视角</strong>。</p>
+      <div class="motto">不用多，一天 10 页，从一直想看但总说没时间的那本书开始。</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title" id="circle"><span class="dot"></span>开启「关我什么事」模式：成长的复利</h2>
+  <article class="info-card">
+    <img src="./images/05_compound.jpg" alt="90天成长复利阶梯" />
+    <div class="info-body">
+      <table>
+        <thead><tr><th>圈内事（全力抓住）</th><th>圈外事（果断放下）</th></tr></thead>
+        <tbody>
+          <tr><td>今晚几点睡、手机放客厅</td><td>同事晋升、别人过得多精致</td></tr>
+          <tr><td>明天跑多远、动几分钟</td><td>别人的评价、冷嘲热讽</td></tr>
+          <tr><td>今天读哪本书的 10 页</td><td>市场起伏、谁说了什么</td></tr>
+        </tbody>
+      </table>
+      <div class="motto">相信复利：三个月后，你会变得极其平和、专注，不容易被外界晃动。</div>
+    </div>
+  </article>
+
+  <h2 class="sec-title"><span class="dot"></span>每日「三件事」自律打卡</h2>
+  <section class="checklist" id="checklist">
+    <label class="check-item"><input type="checkbox" data-key="n1" /><span><strong>晚 10 点社交隔离：</strong>手机放客厅充电，卧室只睡觉。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="n2" /><span><strong>运动 15 分钟+：</strong>出门跑步/快走，分泌内啡肽找回掌控感。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="n3" /><span><strong>读书 10 页：</strong>构建心理护城河，获得抽离视角。</span></label>
+    <label class="check-item"><input type="checkbox" data-key="n4" /><span><strong>只管圈内事：</strong>今日不眼红、不比较、不为别人内耗。</span></label>
+    <div class="check-stat" id="checkStat">今日自律进度：0 / 4</div>
+  </section>
+
+  <h2 class="sec-title" id="quiz"><span class="dot"></span>5 题能量自测：你的注意力放在哪？</h2>
+  <section class="quiz-box">
+    <div class="q-item" data-q="0">
+      <div class="q-title">1. 视频说我们 90% 的痛苦源于？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">对他人的过度关注</button>
+        <button class="q-opt" data-score="0">自己不够合群</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="1">
+      <div class="q-title">2. 闭眼睡觉时，帮大脑清理代谢废物的系统叫？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">类淋巴系统</button>
+        <button class="q-opt" data-score="0">交感神经系统</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="2">
+      <div class="q-title">3. 运动带来「长久平静的愉悦」的激素是？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">肾上腺素</button>
+        <button class="q-opt" data-score="1">内啡肽</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="3">
+      <div class="q-title">4. 以下哪项属于斯多葛学派说的「圈内事」？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="1">几点睡、跑多远、读哪本书</button>
+        <button class="q-opt" data-score="0">别人的评价与市场起伏</button>
+      </div>
+    </div>
+    <div class="q-item" data-q="4">
+      <div class="q-title">5. 把三件事变成固定动作后，大约多久感受到明显复利？</div>
+      <div class="q-opts">
+        <button class="q-opt" data-score="0">1 天立刻脱胎换骨</button>
+        <button class="q-opt" data-score="1">约 3 个月明显平和专注</button>
+      </div>
+    </div>
+    <button class="pill-btn primary" onclick="calcQuiz()">查看得分</button>
+    <div class="quiz-result" id="quizResult"></div>
+  </section>
+
+  <h2 class="sec-title" id="transcript"><span class="dot"></span>校对版完整逐字原稿（00:00 – 04:51）</h2>
+  <div class="transcript-controls">
+    <input type="text" id="searchInput" class="search-input" placeholder="🔍 搜索关键词（如：杏仁核、内啡肽、斯多葛、复利）" oninput="renderTranscript()" />
+    <button class="pill-btn primary" id="toggleTrBtn" onclick="toggleTranscript()">折叠原稿</button>
+  </div>
+  <div class="transcript-wrap" id="transcriptWrap"></div>
+
+  <div class="tags-row">
+    <span class="tag">#自我成长</span>
+    <span class="tag">#自律</span>
+    <span class="tag">#纳瓦尔</span>
+    <span class="tag">#早睡运动读书</span>
+    <span class="tag">#反内耗</span>
+    <span class="tag">#视频笔记</span>
+    <span class="tag">#2026</span>
+  </div>
+</main>
+<div class="toast" id="toast">已复制到剪贴板</div>
+<script>
+  const quotes = [
+    { text: "我们 90% 的痛苦都源于对他人的过度关注。", src: "纳瓦尔 · 00:18" },
+    { text: "早睡是对大脑最温柔的系统重装——把手机留在客厅充电。", src: "一、早睡 · 00:54" },
+    { text: "运动是成本最低的精神解药，是重新把人拼回来的过程。", src: "二、运动 · 01:52" },
+    { text: "读书是抵御外界噪音的心理护城河。", src: "三、读书 · 02:45" },
+    { text: "你的生命是一场孤独的修炼，不是一场嘈杂的比赛。", src: "结语 · 04:34" }
+  ];
+  let qIdx = 0;
+  function showQuote() {
+    document.getElementById('quoteText').textContent = '“' + quotes[qIdx].text + '”';
+    document.getElementById('quoteSrc').textContent = '—— ' + quotes[qIdx].src + '（' + (qIdx+1) + '/' + quotes.length + '）';
+  }
+  function nextQuote() { qIdx = (qIdx + 1) % quotes.length; showQuote(); }
+  function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; showQuote(); }
+  function copyQuote() {
+    const txt = quotes[qIdx].text;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => toast('已复制金句！'));
+  }
+  function toast(msg) {
+    const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 1800);
+  }
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+  function setFont(scale, btn) {
+    document.documentElement.style.setProperty('--font-scale', scale);
+    document.querySelectorAll('.font-group button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    document.getElementById('progressBar').style.width = ((h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100).toFixed(1) + '%';
+  });
+  const LS_KEY = 'naval_focus_check_v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch (e) {}
+  function updateCheck() {
+    const boxes = document.querySelectorAll('#checklist input[type="checkbox"]');
+    let done = 0;
+    boxes.forEach(b => {
+      const l = b.closest('.check-item');
+      if (b.checked) { done++; l.classList.add('done'); } else l.classList.remove('done');
+    });
+    document.getElementById('checkStat').textContent = '今日自律进度：' + done + ' / ' + boxes.length;
+  }
+  document.querySelectorAll('#checklist input[type="checkbox"]').forEach(b => {
+    if (saved[b.dataset.key]) b.checked = true;
+    b.addEventListener('change', () => {
+      saved[b.dataset.key] = b.checked;
+      try { localStorage.setItem(LS_KEY, JSON.stringify(saved)); } catch (e) {}
+      updateCheck();
+    });
+  });
+  updateCheck();
+
+  const ans = {};
+  document.querySelectorAll('.q-item').forEach(item => {
+    const q = item.dataset.q;
+    item.querySelectorAll('.q-opt').forEach(opt => {
+      opt.addEventListener('click', () => {
+        item.querySelectorAll('.q-opt').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected'); ans[q] = Number(opt.dataset.score);
+      });
+    });
+  });
+  function calcQuiz() {
+    if (Object.keys(ans).length < 5) { toast('请先答完 5 题'); return; }
+    const s = Object.values(ans).reduce((a, b) => a + b, 0);
+    const box = document.getElementById('quizResult');
+    box.innerHTML = '<strong style="color:var(--cyan);">得分：' + s + ' / 5 —— ' + (s === 5 ? '🚀 满分！你的注意力已牢牢回到自己身上！' : '把早睡、运动、读书设成固定动作，90 天见复利。') + '</strong>';
+    box.style.display = 'block';
+  }
+
+  const trData = [{"ts": "00:00", "sec": "intro", "text": "《纳瓦尔》：不要去管别人，你只管早睡、运动和读书。当你开始早睡、运动、读书，你会发现不再需要通过别人的认可来确认自己活着的意义。如果你觉得生活乱成一团，那是因为你把自己最宝贵的注意力放在了别人身上。"}, {"ts": "00:18", "sec": "intro", "text": "纳瓦尔说过一句直击本质的话：我们 90% 的痛苦都源于对他人的过度关注。盯着同事晋升眼红，盯着朋友圈精致生活焦虑，盯着前任动态反复内耗。你的注意力像撒在地上的米，被四面八方的人啄食干净，留给自己的空空如也。"}, {"ts": "00:38", "sec": "intro", "text": "心理学上有个词叫「心理能量」，一个人的能量是有限的。当你把注意力全部投射在外界时，留给升级自我的能量就枯竭了。想要翻盘，其实只需要做最简单的三件事：早睡、运动、读书。"}, {"ts": "00:54", "sec": "s1", "text": "别小看它们，这是重塑神经系统、找回自我掌控感的最低成本路径。一、早睡是对大脑最温柔的系统重装。"}, {"ts": "01:04", "sec": "s1", "text": "心理学研究表明，长期熬夜的人，大脑里负责恐惧和焦虑的「杏仁核」会变得过度敏感。熬夜不仅让你皮肤变差、反应变慢，更让你变得易碎——一点小事就原地爆炸，或者深夜躺在床上越想越崩溃。"}, {"ts": "01:22", "sec": "s1", "text": "早睡不是为了养生，而是为了给大脑一个清理缓存的机会。闭上眼后，大脑的「类淋巴系统」就开始工作，像深夜的清洁工，把白天焦虑混乱的代谢废物一点点扫出去。第二天醒来的清爽感，是你面对嘈杂世界最实在的底气。"}, {"ts": "01:40", "sec": "s1", "text": "一个动作：今晚开始把手机留在客厅充电。卧室只用来睡觉，不刷不看不响；坚持一周，你会重新认识睡饱了是什么感觉。"}, {"ts": "01:52", "sec": "s2", "text": "二、运动是成本最低的精神解药。为什么总觉得心累？因为大脑在飞速旋转，身体却在原地不动。这种身心分离的状态是焦虑的最大源头，运动是重新把人拼回来的过程。"}, {"ts": "02:07", "sec": "s2", "text": "当你大汗淋漓时，大脑分泌多巴胺和「内啡肽」：多巴胺给你短暂的爽感，内啡肽提供长久平静的愉悦——不是兴奋，是踏实。更重要的是，运动建立「自我效能感」：多跑一公里、多撑一组平板支撑，潜意识就收到信号：我是有力量的，我是能掌控生活的。"}, {"ts": "02:32", "sec": "s2", "text": "这种掌控感不会只停留在跑道上，会悄悄渗透到工作和关系里，让你不再轻易被人牵着鼻子走。不用办卡，不用装备，一双鞋下楼跑 15 分钟，今天就开始。"}, {"ts": "02:45", "sec": "s3", "text": "三、读书是抵御外界噪音的心理护城河。很多人忍不住管别人、盯着别人，说白了是内心太荒芜，只能靠外界噪音填满。书读得多，你对世界的滤镜就变了——读书的本质是借用最厉害的头脑重新打量世界。"}, {"ts": "03:04", "sec": "s3", "text": "读过一点心理学，你就会发现朋友圈里的炫耀不过是补偿心理在作祟；别人对你的冷嘲热讽本质上是他的投射，他对自己不满才把刺扎向你。看穿这些把戏，你自然失去了参与的兴趣。"}, {"ts": "03:20", "sec": "s3", "text": "读书让你获得「抽离视角」，像站在山上看山脚下的人争吵，听得到声音但不会被卷进去，别人的评价很难再伤到你分毫。不用多，一天十页，从一直想看但没时间的那本开始。"}, {"ts": "03:35", "sec": "act", "text": "怎么开启「关我什么事」模式？第一，设定社交隔离时段：社会比较是偷走幸福感的小偷，每天晚上十点后放下手机，别人的生活里没有你的解药。"}, {"ts": "03:50", "sec": "act", "text": "第二，只关注圈内事，放弃圈外事。斯多葛学派早就说透了：只操心你能控制的事。别人的看法、市场起伏与你无关；你几点睡、跑多远、读哪本书，才是你真正能抓住的东西。"}, {"ts": "04:07", "sec": "act", "text": "第三，相信成长的复利。早睡一天看不出变化，运动一次看不出体质改善，读书十页看不出气质提升；但三个月后你会发现自己变得极其平和、专注，不容易被外界晃动。"}, {"ts": "04:24", "sec": "outro", "text": "在这个人人争夺你注意力的时代，不关注别人是一种极其高级的能力。不要管别人走得快还是慢，不要问别人怎么看你。你的生命是一场孤独的修炼，不是一场嘈杂的比赛。当你把早睡、运动、读书变成每天的固定动作，那一刻你才是真正自由的。"}];
+  function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function toggleTranscript() {
+    const w = document.getElementById('transcriptWrap');
+    const b = document.getElementById('toggleTrBtn');
+    w.classList.toggle('collapsed');
+    b.textContent = w.classList.contains('collapsed') ? '展开原稿' : '折叠原稿';
+  }
+  function renderTranscript() {
+    const q = (document.getElementById('searchInput').value || '').trim();
+    const wrap = document.getElementById('transcriptWrap');
+    const rows = trData.filter(r => !q || r.text.includes(q));
+    wrap.innerHTML = rows.map(r => {
+      let t = escHtml(r.text);
+      if (q) {
+        const eq = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        t = t.replace(new RegExp(eq, 'g'), m => '<mark>' + m + '</mark>');
+      }
+      return '<div class="tr-line"><span class="tr-ts">' + r.ts + '</span><span>' + t + '</span></div>';
+    }).join('');
+  }
+  showQuote();
+  renderTranscript();
+</script>
+</body>
+</html>
