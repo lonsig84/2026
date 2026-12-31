@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>无情破全局（活在缘分中，而非关系里）｜互动视频笔记</title>
+<style>
+  :root {
+    --cream: #fff6ec;
+    --cream-2: #ffebd8;
+    --ink: #1e1926;
+    --ink-soft: #433b52;
+    --charcoal: #221d2b;
+    --charcoal-2: #2d253a;
+    --coral: #ff5b37;
+    --coral-light: #ff8c70;
+    --sakura: #ff79b0;
+    --violet: #7b4dff;
+    --violet-light: #a78bfa;
+    --gold: #f5b935;
+    --gold-soft: #ffe8a3;
+    --ok: #10b981;
+    --bad: #ef4444;
+    --radius: 22px;
+    --shadow: 0 18px 40px -16px rgba(34, 29, 43, 0.24);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(255, 121, 176, 0.22), transparent 36%),
+      radial-gradient(circle at 90% 18%, rgba(123, 77, 255, 0.16), transparent 38%),
+      radial-gradient(circle at 75% 88%, rgba(255, 91, 55, 0.14), transparent 40%),
+      var(--cream);
+    color: var(--ink);
+    line-height: 1.78;
+    overflow-x: hidden;
+  }
+
+  /* Reading progress bar */
+  #progress-wrap {
+    position: fixed; top: 0; left: 0; width: 100%; height: 5px;
+    background: rgba(34, 29, 43, 0.08); z-index: 999;
+  }
+  #progress-bar {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--coral), var(--sakura), var(--violet), var(--gold));
+    transition: width 0.12s linear;
+  }
+
+  /* Sticky nav */
+  .top-nav {
+    position: sticky; top: 5px; z-index: 100;
+    margin: 12px auto 0; max-width: 1080px; width: calc(100% - 24px);
+    padding: 8px 14px;
+    background: rgba(34, 29, 43, 0.90);
+    backdrop-filter: blur(12px);
+    border-radius: 999px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.4);
+  }
+  .nav-brand {
+    color: #fff; font-weight: 800; font-size: 13px; white-space: nowrap;
+    display: flex; align-items: center; gap: 6px; padding-left: 6px;
+  }
+  .nav-links {
+    display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.82); text-decoration: none; font-size: 12px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px; white-space: nowrap; transition: all .2s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    background: linear-gradient(135deg, var(--coral), var(--sakura));
+    color: #fff;
+  }
+
+  .container { max-width: 1040px; margin: 0 auto; padding: 24px 18px 80px; }
+
+  /* Hero magazine cover */
+  .hero {
+    background: var(--charcoal);
+    color: #fff;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    position: relative;
+    margin-bottom: 28px;
+    border: 2px solid rgba(255,255,255,0.12);
+  }
+  .hero-media { position: relative; aspect-ratio: 16/9; max-height: 520px; width: 100%; overflow: hidden; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.8s ease; }
+  .hero:hover .hero-media img { transform: scale(1.03); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(34,29,43,0.1) 0%, rgba(34,29,43,0.5) 55%, rgba(34,29,43,0.96) 100%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 28px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .badge {
+    font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.16); backdrop-filter: blur(6px); color: #fff;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .badge.coral { background: var(--coral); border-color: transparent; }
+  .badge.violet { background: var(--violet); border-color: transparent; }
+  .badge.gold { background: var(--gold); color: var(--charcoal); border-color: transparent; }
+
+  .hero h1 {
+    font-size: clamp(26px, 4.4vw, 44px);
+    line-height: 1.22; font-weight: 900; letter-spacing: -0.02em;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .hero-sub { font-size: clamp(14px, 1.9vw, 17px); color: rgba(255,246,236,0.9); max-width: 780px; }
+  .hero-bar {
+    padding: 18px 26px;
+    background: var(--charcoal-2);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; color: rgba(255,255,255,0.8); }
+  .meta-row b { color: var(--gold-soft); }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 13px;
+    text-decoration: none; cursor: pointer; border: none; transition: all .2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--coral), var(--sakura)); color: #fff;
+    box-shadow: 0 8px 20px -8px rgba(255, 91, 55, 0.7);
+  }
+  .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.06); }
+  .btn-ghost {
+    background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+  }
+  .btn-ghost:hover { background: rgba(255,255,255,0.2); }
+
+  /* Quote carousel */
+  .quote-card {
+    background: linear-gradient(135deg, var(--charcoal) 0%, #3b2454 60%, #5c2841 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-card::after {
+    content: "”"; position: absolute; right: 22px; top: -18px;
+    font-size: 130px; font-weight: 900; color: rgba(245,185,53,0.18); pointer-events: none; line-height: 1;
+  }
+  .quote-label {
+    display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
+    color: var(--gold-soft); margin-bottom: 10px;
+  }
+  .quote-text {
+    font-size: clamp(18px, 2.5vw, 24px); font-weight: 800; line-height: 1.5;
+    min-height: 72px; transition: opacity 0.25s ease;
+  }
+  .quote-controls {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    margin-top: 16px; gap: 12px;
+  }
+  .quote-dots { display: flex; gap: 6px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.28);
+    cursor: pointer; border: none; transition: all .2s;
+  }
+  .dot.active { width: 28px; border-radius: 999px; background: var(--gold); }
+
+  /* Two-layer Magazine Cards */
+  .section-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--cream-2);
+    position: relative;
+  }
+  .section-card.dark {
+    background: var(--charcoal);
+    color: #fff;
+    border-color: rgba(123,77,255,0.35);
+  }
+  .sec-header {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+  }
+  .sec-num {
+    width: 42px; height: 42px; border-radius: 14px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--coral), var(--sakura));
+    color: #fff; font-weight: 900; font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px -8px rgba(255,91,55,0.7);
+  }
+  .sec-num.violet { background: linear-gradient(135deg, var(--violet), var(--sakura)); }
+  .sec-num.gold { background: linear-gradient(135deg, var(--gold), var(--coral)); color: var(--charcoal); }
+  .sec-title { font-size: clamp(20px, 2.8vw, 25px); font-weight: 900; line-height: 1.3; }
+  .sec-time { font-size: 12px; font-weight: 700; color: var(--coral); margin-left: auto; background: var(--cream); padding: 4px 10px; border-radius: 999px; }
+  .section-card.dark .sec-time { background: rgba(255,255,255,0.12); color: var(--gold-soft); }
+
+  .sec-img {
+    width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 16px;
+    margin: 14px 0 18px; display: block;
+    border: 3px solid var(--cream-2);
+    cursor: zoom-in; transition: transform .25s ease;
+  }
+  .section-card.dark .sec-img { border-color: rgba(255,255,255,0.14); }
+  .sec-img:hover { transform: scale(1.01); }
+
+  .sec-body p { margin-bottom: 12px; font-size: 15.5px; color: var(--ink-soft); }
+  .section-card.dark .sec-body p { color: rgba(255,246,236,0.88); }
+  .highlight-box {
+    background: linear-gradient(135deg, #fff1f5, #fff6ec);
+    border-left: 5px solid var(--coral);
+    border-radius: 14px;
+    padding: 15px 18px;
+    margin: 14px 0;
+    font-weight: 600; color: var(--ink);
+  }
+  .section-card.dark .highlight-box {
+    background: rgba(123, 77, 255, 0.16);
+    border-left-color: var(--gold);
+    color: #fff;
+  }
+
+  /* Rules grid */
+  .rules-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-top: 14px;
+  }
+  .rule-tile {
+    background: var(--cream);
+    border-radius: 16px; padding: 18px;
+    border: 2px solid var(--cream-2);
+    transition: transform .2s, border-color .2s;
+  }
+  .rule-tile:hover { transform: translateY(-4px); border-color: var(--sakura); }
+  .rule-tile .emoji { font-size: 26px; margin-bottom: 8px; display: block; }
+  .rule-tile h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; color: var(--charcoal); }
+  .rule-tile p { font-size: 13.5px; color: var(--ink-soft); margin: 0; line-height: 1.6; }
+
+  /* Comparison table */
+  .table-wrap { overflow-x: auto; margin-top: 14px; border-radius: 14px; border: 2px solid var(--cream-2); }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 14px; }
+  th {
+    background: var(--charcoal); color: #fff; text-align: left; padding: 12px 16px; font-weight: 800;
+  }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--cream-2); vertical-align: top; }
+  tr:nth-child(even) td { background: #fffaf4; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Checklist */
+  .check-progress-wrap {
+    background: var(--cream-2); height: 10px; border-radius: 999px; overflow: hidden; margin: 10px 0 18px;
+  }
+  .check-progress-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, var(--coral), var(--violet));
+    transition: width 0.3s ease;
+  }
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 12px 14px; margin-bottom: 10px; border-radius: 14px;
+    background: var(--cream); border: 2px solid transparent;
+    cursor: pointer; transition: all .2s;
+  }
+  .check-item:hover { border-color: var(--sakura); }
+  .check-item.done { background: #ecfdf5; border-color: #6ee7b7; }
+  .check-item input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--violet); cursor: pointer; flex-shrink: 0; }
+  .check-item span { font-size: 14.5px; color: var(--ink); }
+  .check-item.done span { text-decoration: line-through; color: #047857; }
+
+  /* Quiz */
+  .quiz-q {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px; padding: 18px; margin-bottom: 16px;
+  }
+  .quiz-q h4 { font-size: 15.5px; font-weight: 800; margin-bottom: 12px; color: #fff; }
+  .quiz-opt {
+    display: block; width: 100%; text-align: left;
+    background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.92);
+    border: 1.5px solid rgba(255,255,255,0.16); border-radius: 12px;
+    padding: 10px 14px; margin-bottom: 8px; cursor: pointer;
+    font-size: 14px; font-family: inherit; transition: all .18s;
+  }
+  .quiz-opt:hover:not(:disabled) { background: rgba(123,77,255,0.3); border-color: var(--violet-light); }
+  .quiz-opt.correct { background: rgba(16,185,129,0.25); border-color: var(--ok); color: #d1fae5; font-weight: 700; }
+  .quiz-opt.wrong { background: rgba(239,68,68,0.25); border-color: var(--bad); color: #fee2e2; }
+  .quiz-exp {
+    margin-top: 8px; padding: 10px 12px; border-radius: 10px;
+    background: rgba(245,185,53,0.16); color: var(--gold-soft); font-size: 13.5px; display: none;
+  }
+  .quiz-score {
+    display: inline-block; padding: 8px 16px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--gold), var(--coral)); color: var(--charcoal);
+    font-weight: 900; font-size: 14px;
+  }
+
+  /* Transcript collapsible */
+  details.transcript-box summary {
+    cursor: pointer; list-style: none;
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--charcoal); color: #fff; padding: 16px 22px; border-radius: 16px;
+    font-weight: 800; font-size: 16px;
+  }
+  details.transcript-box summary::-webkit-details-marker { display: none; }
+  .transcript-tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
+  .search-input {
+    flex: 1; min-width: 220px; padding: 10px 16px; border-radius: 999px;
+    border: 2px solid var(--cream-2); font-size: 14px; outline: none; font-family: inherit;
+  }
+  .search-input:focus { border-color: var(--violet); }
+  .transcript-content {
+    background: #fffaf4; border: 2px solid var(--cream-2); border-radius: 16px;
+    padding: 20px; max-height: 520px; overflow-y: auto; font-size: 14.5px; line-height: 1.9;
+  }
+  .transcript-content p { margin-bottom: 12px; }
+  .ts { display: inline-block; font-size: 11px; font-weight: 800; color: #fff; background: var(--violet); padding: 2px 7px; border-radius: 6px; margin-right: 6px; }
+  mark { background: var(--gold-soft); color: var(--charcoal); padding: 0 2px; border-radius: 4px; }
+
+  /* Toast & Lightbox */
+  #toast {
+    position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--charcoal); color: #fff; padding: 10px 20px; border-radius: 999px;
+    font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all .25s; z-index: 9999;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  #lightbox {
+    position: fixed; inset: 0; background: rgba(18,14,24,0.92); display: none;
+    align-items: center; justify-content: center; z-index: 9998; padding: 20px; cursor: zoom-out;
+  }
+  #lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+
+  footer {
+    text-align: center; color: var(--ink-soft); font-size: 13px; padding-top: 18px;
+  }
+  footer a { color: var(--violet); font-weight: 700; text-decoration: none; }
+
+  @media (max-width: 640px) {
+    .hero-overlay { padding: 18px; }
+    .section-card { padding: 20px 18px; }
+    .sec-header { flex-wrap: wrap; }
+    .sec-time { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div id="progress-wrap"><div id="progress-bar"></div></div>
+
+<nav class="top-nav">
+  <div class="nav-brand">🌸 无情破全局</div>
+  <div class="nav-links">
+    <a href="#quotes">金句</a>
+    <a href="#sec1">缘分</a>
+    <a href="#sec2">空船</a>
+    <a href="#sec3">鲁仲连</a>
+    <a href="#sec4">释怀</a>
+    <a href="#rules">铁律</a>
+    <a href="#check">打卡</a>
+    <a href="#quiz">自测</a>
+    <a href="#transcript">原稿</a>
+  </div>
+</nav>
+
+<main class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-media">
+      <img src="images/01_cover.jpg" alt="无情破全局封面" onclick="openLightbox(this.src)" />
+      <div class="hero-overlay">
+        <div class="badges">
+          <span class="badge coral">🌸 绯樱霓虹 · 杂志撞色版</span>
+          <span class="badge violet">心性修养</span>
+          <span class="badge gold">06:12 逐字精校</span>
+        </div>
+        <h1>无情破全局：活在缘分中，而非关系里</h1>
+        <p class="hero-sub">我们要修的这颗「无情心」，不是冷漠，更不是刻薄，而是把过多的期待收回来 —— 我以真心待你，但我不执着于你。</p>
+      </div>
+    </div>
+    <div class="hero-bar">
+      <div class="meta-row">
+        <span>🎬 原创：<b>坐忘道元恒</b></span>
+        <span>📺 转载：<b>念佛學佛行佛</b></span>
+        <span>📅 归档：<b>2026-12-31</b></span>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://www.facebook.com/share/v/1EMrpDhrt9/" target="_blank" rel="noopener">▶ 打开原视频</a>
+        <a class="btn btn-ghost" href="#transcript">📜 逐字原稿</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE CAROUSEL -->
+  <section id="quotes" class="quote-card">
+    <span class="quote-label">✨ 核心金句轮播</span>
+    <div id="quote-text" class="quote-text"></div>
+    <div class="quote-controls">
+      <div class="quote-dots" id="quote-dots"></div>
+      <div class="btn-group">
+        <button class="btn btn-ghost" onclick="prevQuote()">← 上一句</button>
+        <button class="btn btn-ghost" onclick="nextQuote()">下一句 →</button>
+        <button class="btn btn-primary" onclick="copyCurrentQuote()">📋 复制金句</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1 -->
+  <section id="sec1" class="section-card">
+    <div class="sec-header">
+      <div class="sec-num">01</div>
+      <h2 class="sec-title">风来疏竹，雁度寒潭：活在缘分里</h2>
+      <span class="sec-time">00:00 – 01:31</span>
+    </div>
+    <img class="sec-img" src="images/02_bamboo.jpg" alt="风来疏竹，雁度寒潭" onclick="openLightbox(this.src)" />
+    <div class="sec-body">
+      <p>一个人内在觉醒，最大的外在表现就是再也不会过分地执着。只要你放弃不要了，这道题就解了——<strong>无情可破全局</strong>。</p>
+      <div class="highlight-box">
+        《菜根谭》：<b>风来疏竹，风过而竹不留声；雁度寒潭，雁去而潭不留影。</b><br />
+        你来的时候，我真心对你；你要走，我也不拿曾经的付出拴着你。
+      </div>
+      <p>真心和执着的区别，从来不是你付出了多少，而是<strong>你的付出后面，有没有偷偷附加条件</strong>。一旦把「我对你好」和「你必须对我好」绑在一起，情分就变成了债务；债务收不回来就生委屈，委屈没人看见就生怨恨，最后只剩一本算不清的烂账。</p>
+      <p>最隐蔽的一把刀叫作<strong>「本该」</strong>：发消息你本该秒回、帮过你你本该永远站我这边、我牺牲这么多你本该懂我。痛苦的根源，往往不是付出太多，而是期待落空后的不甘。</p>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="sec2" class="section-card dark">
+    <div class="sec-header">
+      <div class="sec-num violet">02</div>
+      <h2 class="sec-title">庄子空船：卸下「他本该」这把刀</h2>
+      <span class="sec-time">01:31 – 02:58</span>
+    </div>
+    <img class="sec-img" src="images/03_boat.jpg" alt="庄子空船" onclick="openLightbox(this.src)" />
+    <div class="sec-body">
+      <p>一个人划船过河，迎面来船快撞上，他喊破喉咙没人理，火气直冲头顶；直到真撞上才发现是条<strong>空船</strong>——那股火瞬间就散了。力道一点没变，变的只是「船上应该有人负责」的预设。</p>
+      <div class="highlight-box">
+        真正折磨你的，往往不是已经发生的事，而是你脑子里那句<b>「他不该这样」</b>。把「他本该」卸下来，很多情绪当场就没了。
+      </div>
+      <p>不执着的人，反而活得更真：想对你好时从不藏着掖着；发现走不下去时，也不会耗尽自己站在冷风里等一个不回头的人。</p>
+      <p>成年人大张旗鼓的离开（删了又加、走了又回）往往只是试探；<strong>真正决定离开的人很安静</strong>——联系方式还在，记录也没删，只是心里那扇门彻底关上了。</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="sec3" class="section-card">
+    <div class="sec-header">
+      <div class="sec-num gold">03</div>
+      <h2 class="sec-title">鲁仲连不受千金：尽心帮忙，不签债务</h2>
+      <span class="sec-time">02:58 – 04:01</span>
+    </div>
+    <img class="sec-img" src="images/04_scholar.jpg" alt="鲁仲连不受千金" onclick="openLightbox(this.src)" />
+    <div class="sec-body">
+      <p>秦军围困邯郸时，鲁仲连出面驳得魏国使者哑口无言。秦军退去后，平原君三次封赏、千金酬谢，他全拒绝了。</p>
+      <div class="highlight-box">
+        鲁仲连：<b>「替别人排忧解难，却不从中索取什么；做完就伸手要报酬，那不过是桩生意罢了。」</b>
+      </div>
+      <p>说完他起身离开，终身不再见平原君。这不是清高，而是他从一开始就没打算拿付出换筹码——<strong>我帮你，只因为此刻我愿意帮</strong>。事情结束，这段缘分也就完整了。</p>
+      <p>缘分从来不是签了字就永久有效，它有自己的时辰。<strong>来的时候认真，走的时候放手，这才是真随性。</strong></p>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="sec4" class="section-card dark">
+    <div class="sec-header">
+      <div class="sec-num">04</div>
+      <h2 class="sec-title">真正的释怀与庄子废树：别跟每一页较真</h2>
+      <span class="sec-time">04:01 – 06:12</span>
+    </div>
+    <img class="sec-img" src="images/05_tree.jpg" alt="庄子大树与风吹书页" onclick="openLightbox(this.src)" />
+    <div class="sec-body">
+      <p>真正的释怀不是强迫忘记，也不是反复说「我放下了」。<strong>释怀是承认</strong>：承认已经尽力却不如愿、承认对方没那么爱你、承认自己也有贪婪与笨拙——完美的人要么挂在墙上，要么刻在碑上。不必给过去的自己判刑，当时只有那时的见识。</p>
+      <div class="highlight-box">
+        惠子嫌大树疙疙瘩瘩「大而无用」，庄子却说：<b>正因为它不成材，才保住了自己，累了还能在树下乘凉。</b><br />
+        今天让你咬牙切齿的事，可能正是三年后你最庆幸没有得到的东西。
+      </div>
+      <p>人生这本书，慢慢翻，认真读，但<strong>别跟每一页较真</strong>。风吹到哪一页就读哪一页，哪一页实在难读就翻过去——别抱着上一页不放，耽误了后面的故事。</p>
+    </div>
+  </section>
+
+  <!-- RULES & COMPARISON TABLE -->
+  <section id="rules" class="section-card">
+    <div class="sec-header">
+      <div class="sec-num violet">⚡</div>
+      <h2 class="sec-title">四条破局铁律 &amp; 真心 vs 执着对照表</h2>
+    </div>
+    <div class="rules-grid">
+      <div class="rule-tile"><span class="emoji">🎋</span><h4>来时真心，去时不拴</h4><p>如疏竹留风、寒潭映雁，相处不敷衍，分开不拿付出道德绑架。</p></div>
+      <div class="rule-tile"><span class="emoji">🗡️</span><h4>卸下「他本该」</h4><p>识别关系里最隐蔽的刀，先问自己是不是撞上了「空船」。</p></div>
+      <div class="rule-tile"><span class="emoji">🎁</span><h4>付出不签债权书</h4><p>帮忙只因当下愿意，把情分当生意迟早变成委屈与烂账。</p></div>
+      <div class="rule-tile"><span class="emoji">📖</span><h4>承认过去，翻开下页</h4><p>允许事与愿违，允许自己曾笨拙，不抱残页耽误后面的故事。</p></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>维度</th><th>活在「关系执着」里</th><th>活在「缘分无情心」中</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>付出动机</strong></td><td>心甘情愿背后偷偷附带「你必须回报」</td><td>只因为此刻我愿意，完事即圆满</td></tr>
+          <tr><td><strong>情绪开关</strong></td><td>喜怒哀乐交给对方的态度与回消息速度</td><td>收回过度期待，稳定掌控内心秩序</td></tr>
+          <tr><td><strong>面对冲突</strong></td><td>认定「船上有人故意撞我」，愤怒不甘</td><td>先看清是不是空船，卸下「他本该」</td></tr>
+          <tr><td><strong>面对离开</strong></td><td>大张旗鼓试探、删加反复、纠缠烂账</td><td>安静关门、体面翻页，不消耗余生</td></tr>
+          <tr><td><strong>看待失去</strong></td><td>急着盖棺定论，怨恨自己和对方</td><td>拉长时间维度，如「无用之树」留有余地</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section id="check" class="section-card">
+    <div class="sec-header">
+      <div class="sec-num gold">✓</div>
+      <h2 class="sec-title">今日自省打卡（自动本地保存）</h2>
+      <span class="sec-time" id="check-status">0 / 6</span>
+    </div>
+    <div class="check-progress-wrap"><div class="check-progress-fill" id="check-progress"></div></div>
+    <div id="checklist-container"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="section-card dark">
+    <div class="sec-header">
+      <div class="sec-num">?</div>
+      <h2 class="sec-title">5 题互动自测（点击即时解析）</h2>
+      <span class="quiz-score" id="quiz-score">得分：0 / 5</span>
+    </div>
+    <div id="quiz-container"></div>
+  </section>
+
+  <!-- TRANSCRIPT -->
+  <section id="transcript" class="section-card">
+    <details class="transcript-box" open>
+      <summary>
+        <span>📜 校对版逐字原稿（06:12 完整全文）</span>
+        <span>展开 / 收起 ▾</span>
+      </summary>
+      <div class="transcript-tools">
+        <input id="transcript-search" class="search-input" type="text" placeholder="🔍 输入关键词高亮检索（如：空船、鲁仲连、本该、翻过去）…" oninput="filterTranscript()" />
+        <button class="btn btn-primary" onclick="copyTranscript()">📋 复制全文</button>
+      </div>
+      <div id="transcript-content" class="transcript-content"></div>
+    </details>
+  </section>
+
+  <footer>
+    风格 B：绯樱霓虹 · 现代杂志撞色风 ｜ 数据归档：2026-12-31 ｜
+    <a href="https://www.facebook.com/share/v/1EMrpDhrt9/" target="_blank" rel="noopener">Facebook 原视频</a> ·
+    <a href="逐字原稿.md" target="_blank" rel="noopener">查看 Markdown 原稿</a>
+  </footer>
+</main>
+
+<div id="toast"></div>
+<div id="lightbox" onclick="closeLightbox()"><img id="lightbox-img" src="" alt="大图预览" /></div>
+
+<script>
+// Sandbox-safe memory fallback for localStorage & clipboard
+const memStore = {};
+function safeGet(k) {
+  try { return localStorage.getItem(k); } catch (e) { return memStore[k] || null; }
+}
+function safeSet(k, v) {
+  try { localStorage.setItem(k, v); } catch (e) { memStore[k] = v; }
+}
+function safeCopy(text, okMsg) {
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+      return;
+    }
+  } catch (e) {}
+  fallbackCopy(text, okMsg);
+}
+function fallbackCopy(text, okMsg) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast(okMsg);
+  } catch (e) { showToast('复制受限，请手动选择复制'); }
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// Progress bar
+window.addEventListener('scroll', () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0;
+  document.getElementById('progress-bar').style.width = pct + '%';
+});
+
+// Quotes
+const quotes = [
+  '我们要修的这颗「无情心」，不是冷漠，更不是刻薄，而是把过多的期待收回来。',
+  '风来疏竹，风过而竹不留声；雁度寒潭，雁去而潭不留影。',
+  '真心和执着的区别，不是你付出了多少，而是你的付出后面有没有偷偷附加条件。',
+  '真正折磨你的，往往不是已经发生的事，而是你脑子里那句「他不该这样」。',
+  '我帮你，只因为此刻我愿意帮。事情结束，这段缘分也就完整了。',
+  '缘分只能证明一个人来过，不能保证他永远留下。',
+  '人生这本书，慢慢翻，认真读，但别跟每一页较真。'
+];
+let qIdx = 0;
+function renderQuote() {
+  const el = document.getElementById('quote-text');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = '「' + quotes[qIdx] + '」';
+    el.style.opacity = 1;
+  }, 150);
+  const dots = document.getElementById('quote-dots');
+  dots.innerHTML = quotes.map((_, i) => `<button class="dot ${i===qIdx?'active':''}" onclick="goQuote(${i})" aria-label="金句${i+1}"></button>`).join('');
+}
+function goQuote(i) { qIdx = i; renderQuote(); }
+function nextQuote() { qIdx = (qIdx + 1) % quotes.length; renderQuote(); }
+function prevQuote() { qIdx = (qIdx - 1 + quotes.length) % quotes.length; renderQuote(); }
+function copyCurrentQuote() { safeCopy('「' + quotes[qIdx] + '」', '✨ 已复制当前金句'); }
+renderQuote();
+
+// Checklist
+const checkItems = [
+  '今天对人好时，先问自己：我是不是偷偷附带了「你必须回报」的条件？',
+  '感到委屈或生气时，立刻捕捉脑海里的「他本该……」并试着卸下来。',
+  '遇到冷淡或没及时回复的消息，先假设对方是一条「空船」，不脑补戏剧。',
+  '帮助别人时尽心尽力，完成后不在心里记账、不拿恩情拴住对方。',
+  '停止给过去的自己判刑，承认当时的自己只有当时的见识。',
+  '今天遇到难读的一页，练习温柔地翻过去，不耽误后面的故事。'
+];
+const checkKey = 'wuqing_check_v1';
+let checkState = JSON.parse(safeGet(checkKey) || '[]');
+if (checkState.length !== checkItems.length) checkState = checkItems.map(() => false);
+function renderChecklist() {
+  const wrap = document.getElementById('checklist-container');
+  wrap.innerHTML = checkItems.map((txt, i) => `
+    <label class="check-item ${checkState[i]?'done':''}">
+      <input type="checkbox" ${checkState[i]?'checked':''} onchange="toggleCheck(${i}, this.checked)" />
+      <span>${txt}</span>
+    </label>
+  `).join('');
+  const doneCnt = checkState.filter(Boolean).length;
+  document.getElementById('check-status').textContent = `${doneCnt} / ${checkItems.length}`;
+  document.getElementById('check-progress').style.width = `${(doneCnt / checkItems.length) * 100}%`;
+}
+function toggleCheck(i, val) {
+  checkState[i] = val;
+  safeSet(checkKey, JSON.stringify(checkState));
+  renderChecklist();
+}
+renderChecklist();
+
+// Quiz
+const quizzes = [
+  {
+    q: '1. 视频中所说的「无情心」本质是什么？',
+    opts: ['对所有人冷漠刻薄，不再付出', '把过多的期待收回来，我以真心待你但不执着于你', '凡事计较得失，提前签好回报协议', '强迫自己忘记所有过去的人和事'],
+    ans: 1,
+    exp: '原话强调：无情心不是冷漠更不是刻薄，而是把过多期待收回来，做到「活在缘分中，而非关系里」。'
+  },
+  {
+    q: '2. 《菜根谭》中形容「活在缘分中」的句子是？',
+    opts: ['山重水复疑无路，柳暗花明又一村', '风来疏竹，风过而竹不留声；雁度寒潭，雁去而潭不留影', '海内存知己，天涯若比邻', '宁可我负天下人，休教天下人负我'],
+    ans: 1,
+    exp: '风来竹响、风过即静；雁来映影、雁去不追，对应来时真心、走时不纠缠。'
+  },
+  {
+    q: '3. 庄子「空船」故事说明了什么情绪真相？',
+    opts: ['划船一定要注意安全', '撞击的力道没变，让你愤怒的是「船上应该有人负责」的预设', '只要发脾气就能解决问题', '朋友不回复一定是背叛了你'],
+    ans: 1,
+    exp: '真正折磨人的往往不是已发生的事，而是脑海里那句「他不该这样」。卸下「他本该」，情绪当场就散了。'
+  },
+  {
+    q: '4. 鲁仲连为何拒绝平原君的封赏与千金？',
+    opts: ['觉得赏赐还不够丰厚', '担心秦国报复', '他认为若做完事就伸手要报酬就变成生意，帮忙只因当下愿意', '他与平原君有私人恩怨'],
+    ans: 2,
+    exp: '帮的时候尽心尽力，帮完不拿恩情拴住对方，事情结束这段缘分就完整了。'
+  },
+  {
+    q: '5. 视频认为「真正的释怀」是什么？',
+    opts: ['嘴上不断重复「我已经放下了」', '强迫自己删除对方并彻底失忆', '承认已经尽力仍不如愿、承认对方没那么爱、不给过去的自己判刑', '永远不再相信任何人'],
+    ans: 2,
+    exp: '越想证明自己放下往往越说明没放下；真正的释怀是承认并接纳，且别急着给眼前的失去下最终结论。'
+  }
+];
+let quizAnswered = {};
+function renderQuiz() {
+  const wrap = document.getElementById('quiz-container');
+  wrap.innerHTML = quizzes.map((item, qi) => `
+    <div class="quiz-q" id="qq-${qi}">
+      <h4>${item.q}</h4>
+      ${item.opts.map((o, oi) => `<button class="quiz-opt" onclick="answerQuiz(${qi}, ${oi}, this)">${String.fromCharCode(65+oi)}. ${o}</button>`).join('')}
+      <div class="quiz-exp" id="qexp-${qi}">💡 解析：${item.exp}</div>
+    </div>
+  `).join('');
+}
+function answerQuiz(qi, oi, btn) {
+  if (quizAnswered[qi] !== undefined) return;
+  quizAnswered[qi] = oi === quizzes[qi].ans;
+  const parent = document.getElementById('qq-' + qi);
+  const buttons = parent.querySelectorAll('.quiz-opt');
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (idx === quizzes[qi].ans) b.classList.add('correct');
+    else if (idx === oi) b.classList.add('wrong');
+  });
+  document.getElementById('qexp-' + qi).style.display = 'block';
+  const score = Object.values(quizAnswered).filter(Boolean).length;
+  document.getElementById('quiz-score').textContent = `得分：${score} / ${quizzes.length}`;
+}
+renderQuiz();
+
+// Transcript paragraphs
+const transcriptParas = [
+  ['00:00', '一个人内在觉醒，最大的外在表现，就是再也不会过分地执着。只要你放弃不要了，这道题就解了。无情可破全局。这样的人，对待任何关系唯一的标尺，就是我以真心待你，但我不执着于你，真正能做到活在缘分中，而非关系里。'],
+  ['00:15', '什么叫活在缘分中？《菜根谭》里有两句话，把这种活法写透了：风来疏竹，风过而竹不留声；雁度寒潭，雁去而潭不留影。风来了，竹林该响就响；风走了，竹林立刻安静。大雁来了，寒潭该映就映；大雁飞远了，水面也不会追着那道影子不放。关系也该是这样：你来的时候，我真心对你；你要走，我也不拿曾经的付出拴着你。相处的时候没有敷衍，分开以后也不反复纠缠，这才叫活在缘分中。'],
+  ['00:41', '可大多数人付出的时候是很真心，付出完了却开始要结果。他嘴上说“我对你好是我心甘情愿”，心里想的却是：“我都对你这么好了，你怎么能不按照我的期待回应？”问题就出在这里。真心和执着的区别，不是你付出了多少，而是你的付出后面，有没有偷偷附加条件。一旦把“我对你好”和“你必须对我好”绑在一起，情分就变成了债务；债务收不回来，人就开始委屈；委屈没人看见，就变成了怨恨。怨着怨着，一段原本很好的关系，最后只剩下一本谁也算不清的烂账。'],
+  ['01:11', '所以你仔细观察，总是在关系里感到痛苦的人，往往不是因为付出得太多，而是付出以后没得到期待的回应，心里积攒了太多不甘：我给你发消息，你本该马上回复；我在你困难的时候帮过你，你本该永远站在我这边；我为这个家牺牲了这么多，你本该懂我、疼我、不能让我失望。“本该”，是关系里最隐蔽的一把刀。'],
+  ['01:31', '《庄子》里讲过一个空船的故事。一个人划船过河，对面来了一条船，眼看就要撞上。他喊了一声，没人回应；又喊几声，还是没有动静。火气一下就上来了，张嘴就要骂人。等两条船真撞到一起，他才发现对面是一条空船，上面根本没人——刚才那股火瞬间就散了。你看，撞他的力道一点没变。为什么船上有人就怒，没人反而不怒？因为让他愤怒的从来不是那一下碰撞，而是他认定船上应该有一个人为这件事负责。'],
+  ['01:58', '生活里很多让你睡不着的人和事，其实也是一条空船。对方半天没有回消息，你拿起手机看了十几次，心里已经从“他在忙”，想到“他不在乎你”，再想到“这段关系是不是要完了”。朋友有一次没替你说话，你立刻觉得他变了，“过去那些好是不是全是假的？”可人家可能只是没看见、顾不上，甚至根本不知道你在等他开口。真正折磨你的，往往不是已经发生的事，而是你脑子里那句“他不该这样”。把“他本该”卸下来，很多情绪当场就没了。'],
+  ['02:24', '那是不是从此不对任何人好了？当然不是。不执着的人，反而活得更真。因为他对你好，不是为了获取你的回报；他愿意留下，也不是因为害怕失去以后没人陪。想对你好时，他不会藏着掖着；发现这段关系已经走不下去，也不会耗尽自己以后，还站在冷风里等一个根本不会回头的人。成年人那些大张旗鼓的离开，很多时候只是在试探——删了又加，走了又回，无非是想看看对方会不会挽留。真正决定离开的人，反而很安静：没有长篇大论，也没有最后一次歇斯底里。联系方式可能还在，聊天记录也没删，只是心里那扇门已经彻底关上了。'],
+  ['02:58', '战国时期的鲁仲连，把这种活法做到了极致。秦军围困邯郸，魏国派人劝赵国尊秦王为帝，想用低头换取平安。鲁仲连当时正好在赵国，他站出来与魏国使者辩论，硬是把他给驳得哑口无言。后来秦军退去，赵国的平原君三次想封赏他，他都不肯接受；又拿出千金酬谢，他还是不要。鲁仲连说：“天下之士最可贵的地方，是替别人排忧解难，却不从中索取什么。如果做完事情就伸手要报酬，那不过是桩生意罢了。”说完以后，他起身离开，终身没有再见平原君。'],
+  ['03:29', '帮你的时候尽心尽力，帮完以后不拿这份恩情拴住你——不是清高，是他从一开始就没打算用付出换筹码。我帮你，只因为此刻我愿意帮。事情结束，这段缘分也就完整了。再追着要一句感谢、一个位置、一辈子的亏欠，味道就变了。我们身边却有太多人，付出一分就惦记一分：帮过别人一次，恨不得对方记一辈子；爱过一个人几年，就觉得对方余生都欠自己一个交代。可缘分从来不是签了字就永久有效，它有自己的时辰。来的时候认真，走的时候放手，这才是真随性。'],
+  ['04:01', '真正的释怀，也不是强迫自己忘记，更不是嘴上不停地说“我已经放下了”。你越想证明自己放下，往往越说明你还没有。释怀是承认：承认你已经尽力了，结果依然不如愿；承认有些人就是没有那么爱你；承认自己当时也有贪婪、嫉妒和不甘，甚至做过一些现在想起来都觉得愚蠢的事。承认了，又能怎么样？完美的人要么挂在墙上，要么刻在碑上。活在烟火人间的人，谁身上没有几个难看的地方？你不必给过去的自己判刑——那时的你只有那时的见识，能走到那里，已经是当时全部的本事。'],
+  ['04:31', '释怀再往深一层，是别急着给一件事下结论。《庄子》里，惠子嫌弃自己有一棵大树，树干疙疙瘩瘩，枝条弯弯曲曲，木匠走过连看都不看，觉得它大而无用。庄子却说：“正因为它不成材，斧头才抡不到它。你为什么不把它种在空旷的地方，累了就在树下躺一会？”那些笔直好用的木头，往往刚长成就被砍走；这棵人人嫌弃的废树，反而因为无用保住了自己。同样的事，站的位置不同，结果就完全不同。你嫌自己嘴笨，可嘴笨的人少惹了多少口舌之祸；你恨自己错过了那个机会，可你根本不知道那条没走成的路上埋着什么。所以别急着给眼前的失去盖棺定论——今天让你咬牙切齿的事，可能正是三年以后你最庆幸没有得到的东西。'],
+  ['05:13', '不信你回头看看自己的人生：小时候那些形影不离、觉得一辈子都不会走散的人，如今还有几个留在你的生活里？有些名字还躺在通讯录里，可你已经想不出一句可以发给他的话。不是谁背叛了谁，只是那段同行已经结束了。我们这一生会遇见很多人，有人陪你一程，有人只陪你几站。缘分最残忍也最公平的地方就在这里：它只能证明一个人来过，不能保证他永远留下。'],
+  ['05:36', '所以，我们要修的这颗「无情心」，不是冷漠，更不是刻薄，而是把过多的期待收回来。不再要求眼前人必须按照你的剧本生活，不再把自己的喜怒哀乐交给别人的态度决定，也能坦然接受拼尽全力之后依然事与愿违。来的人好好珍惜，走的人不必强留。事情发生时认真面对，事情结束后让心慢慢空下来。你还是可以爱人，可以付出，可以热烈，只是别再用执着证明深情，也别拿舍不得折磨自己。'],
+  ['06:02', '人生这本书，慢慢翻，认真读，但别跟每一页较真。风吹到哪一页，就读哪一页；哪一页实在难读，就翻过去。别抱着上一页不放，耽误了后面的故事。']
+];
+function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+function filterTranscript() {
+  const kw = document.getElementById('transcript-search').value.trim();
+  const box = document.getElementById('transcript-content');
+  const re = kw ? new RegExp('(' + escapeRegExp(kw) + ')', 'gi') : null;
+  box.innerHTML = transcriptParas.map(([ts, txt]) => {
+    const html = re ? txt.replace(re, '<mark>$1</mark>') : txt;
+    return `<p><span class="ts">${ts}</span>${html}</p>`;
+  }).join('');
+}
+function copyTranscript() {
+  const full = transcriptParas.map(([ts, txt]) => `[${ts}] ${txt}`).join('\n\n');
+  safeCopy(full, '📜 已复制完整逐字原稿');
+}
+filterTranscript();
+
+// Lightbox
+function openLightbox(src) {
+  document.getElementById('lightbox-img').src = src;
+  document.getElementById('lightbox').style.display = 'flex';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').style.display = 'none';
+}
+</script>
+</body>
+</html>
